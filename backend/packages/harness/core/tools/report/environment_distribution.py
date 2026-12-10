@@ -234,7 +234,17 @@ def environment_distribution(
 ) -> tuple[str, dict | None]:
     """查询自定义环境区间的监测数量和占比，支持一维分布、二维联合分组。
 
-    用户未明确区间时先用 ask_clarification 追问，不自行编造默认区间。
+    用户只给下限时，上限传 null；只给上限时，下限传 null，不为此追问。
+    区间未说明、存在歧义或冲突时，调用 ask_clarification，不自行补齐边界。
+    已明确的条件不重复询问。默认范围必须由用户明确约定，不能从历史查询中推断。
+    axes 按环境指标分组，同一个指标的所有区间放在同一个轴的 intervals 中，不能每个区间各建一个轴。
+    例如温度分为 [0,15)、[15,25)、[25,35) 时，只传一个温度轴：
+    {"axes": [{"sensor_type": "temp", "intervals": [
+        {"id": "t1", "lower": 0, "upper": 15},
+        {"id": "t2", "lower": 15, "upper": 25},
+        {"id": "t3", "lower": 25, "upper": 35}
+    ]}]}。
+    只有同时按温度、湿度等两个不同指标联合分组时，才传两个轴。
     axes 的区间 id 是本次请求的区间标识，可自行命名；不同于地区、生境和蚊种字典代码。
     默认左闭右开，null 表示无界，各指标内部区间不能重叠，不对边界取整。
     地区全称精确校验后取编码；生境、蚊种代码分别取自 dictionaries、mosquito_dictionaries。
@@ -244,7 +254,7 @@ def environment_distribution(
     Args:
         start_time: 开始日期 YYYY-MM-DD，北京时间，包含当天；缺少时间先追问。
         end_time: 结束日期 YYYY-MM-DD，包含当天，内部转为次日零点且不包含该时刻。
-        axes: 1至2个不同环境指标，每个提供 sensor_type 和 intervals；区间提供唯一 id、lower、upper 及可选边界标记。
+        axes: 1至2个不同环境指标，每个指标仅一个轴；该指标的所有区间放入同一个 intervals 列表。区间提供唯一 id、lower、upper 及可选边界标记。
         province: 可选省级全称，如广东省。
         city: 可选城市全称，如深圳市，不能写深圳；可补全上级。
         district: 可选区县全称，重名时补充上级。

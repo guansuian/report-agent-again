@@ -1,7 +1,8 @@
 # 前端使用说明
 
 React + Vite。保留公司 SVG Logo 和原页面样式，已经接入后端真实聊天接口。
-支持新建对话、流式回复、历史消息、工具结果、运行记录和运行详情。
+支持新建对话、流式回复、历史消息、工具结果、运行记录和运行详情，
+也支持图表报表、导出文件、推荐问题、Token 用量和用户长期记忆。
 AI 回复通过 `react-markdown` 和 `remark-gfm` 渲染，支持表格、标题、列表、引用、链接和代码块。
 宽表格与代码块可在消息内部横向滚动；模型消息中的原始 HTML 不执行。
 
@@ -30,6 +31,21 @@ Token 输入默认隐藏，支持粘贴纯 Token 或带 `Bearer` 前缀的内容
 刷新后从回答消息恢复字段值，界面只显示易读摘要，不展示提交内容中的字段 JSON。
 这沿用现有后端的做法：回答会交给模型继续判断，再决定是否调用工具。
 
+## 评测中心
+
+顶部“评测中心”可选择“意图与行动决策”下的“基础工具覆盖”、“易混淆意图对照”、“行动决策”或“多轮意图”。
+对应产物分别位于项目的 `artifacts/evals/intent/base_cases/`、`artifacts/evals/intent/contrast_cases/`、`artifacts/evals/intent/action_cases/`、`artifacts/evals/intent/context_cases/`。
+选择其中一次运行的文件夹，页面本地读取 `results.json`、`graded_results.json`、`metrics.json`，展示指标和用例详情。
+所选项目必须与文件中记录的用例集名称一致；文件不会上传到后端。切换项目会清空当前展示，刷新后需要重新选择文件夹。
+
+多轮意图用例展开后，先展示固定的前序对话，再展示本次评测的当前输入及判分依据。历史不重新运行，只评最后一轮的行动和工具选择，不检查参数继承值。
+
+“槽位填充与条件继承”下支持“基础参数提取”和第三层“追问参数合理性”。后者从 `artifacts/evals/slots/clarification_cases/` 中拖入或选择一次运行文件夹，仍只在浏览器本地读取三个结果文件。
+
+追问合理性页面展示得分率、可评题目占比、被测模型和判分模型。左侧选择用例，右侧展示用户问题、应该补问和不应重复询问的信息、AI实际追问、表单字段、必填标记、选项及判分理由。默认选中未通过或无法评估的题目。
+
+如果AI直接请求业务查询，页面展示实际工具及参数，并标明结论来自代码检查、未进入模型判分。发生判分请求错误时仍按保存的 `not_evaluable` 展示；前端不自行重判，也不会调用模型。可以展开查看本次提示词全文及原始输出。此模块读取带 `judge_model`、`judge_prompt` 的模型判分结果，判分文件和指标文件的判分模型必须一致。
+
 ## 接入的接口
 
 | 接口 | 页面功能 |
@@ -42,8 +58,17 @@ Token 输入默认隐藏，支持粘贴纯 Token 或带 `Bearer` 前缀的内容
 | `GET /api/threads/{thread_id}/messages` | 读取历史消息，每页 50 条，可加载更早的消息 |
 | `GET /api/threads/{thread_id}/runs` | 查看当前会话最近 50 次运行 |
 | `GET /api/runs/{run_id}` | 查看状态、失败原因和时间 |
+| `GET /api/exports/{export_id}` | 导出卡片轮询导出任务状态 |
+| `GET /api/exports/{export_id}/download` | 下载状态为 ready 的导出文件 |
+| `GET /api/threads/{thread_id}/token-usage` | 当前会话 Token 用量指示器和用量页 |
+| `GET /api/suggestions/config` | 读取推荐问题的开关和条数 |
+| `POST /api/threads/{thread_id}/suggestions` | 成功运行结束后生成推荐问题 |
+| `GET /api/memories?user_id=...` | 用户管理页的长期记忆列表 |
+| `GET /api/regions` | 输入框的地区快捷选择 |
 
 流结束后会查询运行详情，确认成功或失败，再读取已保存的消息。
+运行成功结束后，会根据最近的几条对话生成推荐问题，点击填入输入框；
+后端关闭推荐功能时不显示。
 刷新页面时，如果任务还在运行，会每隔 2 秒同步历史消息和运行状态。
 网络断开不会自动重发问题，以免执行两次；可以点击“重新同步”确认结果。
 
@@ -52,7 +77,7 @@ Token 输入默认隐藏，支持粘贴纯 Token 或带 `Bearer` 前缀的内容
 旧版本没有用户归属的浏览器会话列表不自动导入；消息和会话仍以服务器数据为准。
 当前用户 ID 只是后端的归属标签与筛选条件，服务端尚未接入登录鉴权。
 
-后端暂未提供取消、附件上传、重新生成、推荐问题等接口，页面不会模拟这些能力。
+后端已提供推荐问题接口（见上表）；取消、附件上传、重新生成等接口尚未提供，页面不会模拟这些能力。
 
 ## 第一次安装
 
@@ -116,6 +141,15 @@ npm install
 | `src/lib/messages.js` | 消息格式转换和增量合并 |
 | `src/components/RunHistory.jsx` | 运行记录和详情弹窗 |
 | `src/components/ClarificationCard.jsx` | 问题卡片、选择和填写回答 |
+| `src/components/ReportPanel.jsx` | 图表报表面板（含 ReportCard、ReportChart） |
+| `src/components/ExportCard.jsx` | 导出任务卡片，轮询状态并下载 |
+| `src/components/FollowupSuggestions.jsx` | 推荐问题 |
+| `src/components/QuickInputCapsules.jsx` | 快捷输入（地区等） |
+| `src/components/TokenUsageIndicator.jsx` | 当前会话 Token 用量指示器 |
+| `src/components/RunUsagePage.jsx` | 按运行查看 Token 用量的页面 |
+| `src/components/UserManagementPage.jsx` | 用户长期记忆页 |
+| `src/hooks/useSuggestions.js` | 推荐问题的配置读取与生成 |
+| `src/hooks/useRegions.js` | 地区数据加载 |
 | `src/lib/humanInput.js` | 追问协议和历史回答状态 |
 | `src/Icons.jsx` | 页面小图标 |
 | `src/styles.css` | 页面样式 |
@@ -134,5 +168,5 @@ npm test
 npm run build
 ```
 
-测试覆盖 SSE 分块、中文解码、消息去重、追问表单历史、用户 ID 传递、会话归属核对和接口错误处理。
+测试覆盖 SSE 分块、中文解码、消息去重、追问表单历史、报表产物解析、用户 ID 传递、会话归属核对和接口错误处理。
 如需连接其他端口，可运行 `REPORT_AGENT_BACKEND_URL=http://127.0.0.1:8001 npm run dev`。

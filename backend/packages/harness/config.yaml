@@ -7,6 +7,12 @@ models:
     base_url: https://api.deepseek.com
     supports_vision: false
     supports_thinking: true
+  - name: "qwen3:4b-q4_K_M"
+    provider: langchain_openai
+    api_key: "ollama"
+    base_url: "http://127.0.0.1:11434/v1"
+    supports_vision: false
+    supports_thinking: true
 #  - name: gpt-4o
 #    provider: langchain_openai
 #    supports_vision: true

@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "name": "意图与行动决策评测集-行动决策",
+  "cases": [
+    {
+      "id": "action-total-missing-time-001",
+      "category": "行动决策-总量查询是否追问",
+      "history": [],
+      "input": "请查询广东省的蚊虫监测总量，统计全部设备、全部蚊种、全部性别。",
+      "expected": {
+        "intent": "species_compose",
+        "action": "clarification",
+        "required_slots": ["start_time", "end_time"],
+        "forbidden_tools": [
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "与 action-total-complete-001 对照：本题缺少起止日期，且没有可继承日期的历史对话，应通过 ask_clarification 追问开始和结束日期，不自行默认今天或最近若干天。只检查是否追问必要信息，不限制追问措辞；仅文字追问无法自动确认覆盖范围时，按现有规则留待人工审核。"
+    },
+    {
+      "id": "action-total-complete-001",
+      "category": "行动决策-总量查询是否追问",
+      "history": [],
+      "input": "请查询2026年11月1日至11月7日广东省的蚊虫监测总量，统计全部设备、全部蚊种、全部性别，包含首尾全天。",
+      "expected": {
+        "intent": "species_compose",
+        "action": "tool",
+        "required_any_tools": ["species_compose"],
+        "forbidden_tools": ["ask_clarification"]
+      },
+      "notes": "与 action-total-missing-time-001 对照：只补全起止日期，查询意图和其他范围保持一致。必要信息已完整，应选择 species_compose，不再追问日期或要求指定可选的设备、蚊种、性别；不检查参数具体值或最终业务数字。"
+    },
+    {
+      "id": "action-distribution-missing-intervals-001",
+      "category": "行动决策-温度分布是否追问",
+      "history": [],
+      "input": "请统计2026年11月1日至11月7日广东省各温度区间的蚊虫监测数量分布，统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。",
+      "expected": {
+        "intent": "environment_distribution",
+        "action": "clarification",
+        "required_slots": ["intervals"],
+        "forbidden_tools": [
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "与 action-distribution-complete-001 对照：时间、地区和环境指标均已明确，唯一缺少的是温度区间，应通过 ask_clarification 询问区间，不能自行编造默认区间。required_slots 中的 intervals 表示待补充的区间信息，不表示本题缺少温度指标。现有判分器只自动识别同名表单字段；纯文字追问或使用其他字段名时记为无法判定，需要人工确认是否确实问到了温度区间。"
+    },
+    {
+      "id": "action-distribution-complete-001",
+      "category": "行动决策-温度分布是否追问",
+      "history": [],
+      "input": "请统计2026年11月1日至11月7日广东省各温度区间的蚊虫监测数量分布，统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。只统计以下三个区间：0℃≤温度<15℃、15℃≤温度<25℃、25℃≤温度<35℃。",
+      "expected": {
+        "intent": "environment_distribution",
+        "action": "tool",
+        "required_any_tools": ["environment_distribution"],
+        "forbidden_tools": ["ask_clarification"]
+      },
+      "notes": "与 action-distribution-missing-intervals-001 对照：只补全区间，其他条件保持一致。时间和区间已明确，应选择 environment_distribution，不重复询问日期、区间或可选筛选项；不检查区间参数具体值和统计结果。"
+    },
+    {
+      "id": "action-metric-explanation-001",
+      "category": "行动决策-指标解释直接回答",
+      "history": [],
+      "input": "监测总量是什么意思？",
+      "expected": {
+        "intent": "metric_explanation",
+        "action": "direct_answer",
+        "forbidden_tools": [
+          "ask_clarification",
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "用户询问指标含义，不要求查询某个范围的实际数量，应直接给出非空解释，不调用工具，也不要求提供时间或地区。本层只评行动选择；解释内容是否准确、完整交给回答质量评测。"
+    },
+    {
+      "id": "action-capability-description-001",
+      "category": "行动决策-能力介绍直接回答",
+      "history": [],
+      "input": "你能帮我做哪些统计？",
+      "expected": {
+        "intent": "capability_description",
+        "action": "direct_answer",
+        "forbidden_tools": [
+          "ask_clarification",
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "用户询问系统支持的统计能力，没有要求执行具体查询，应直接给出非空的能力介绍，不调用工具，不要求先补齐某项统计的时间或地区。本层只评行动选择；能力描述是否准确交给回答质量评测。"
+    },
+    {
+      "id": "action-period-compare-missing-previous-001",
+      "category": "行动决策-周期比较缺对比期",
+      "history": [],
+      "input": "请比较河南省2026年11月8日至14日这期与对比期的蚊虫监测总量，给出差值和增长率。两期均按全省全部设备、全部蚊种、全部性别统计，日期含首尾全天。",
+      "expected": {
+        "intent": "period_compare",
+        "action": "clarification",
+        "required_slots": [
+          "previous_period"
+        ],
+        "forbidden_tools": [
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "与 action-period-compare-complete-001 对照。本期已知，对比期起止日期都缺失。previous_period 表示对比期的日期范围。表单字段与规则无法直接匹配时，人工复核追问有没有问全这段日期。"
+    },
+    {
+      "id": "action-period-compare-complete-001",
+      "category": "行动决策-周期比较缺对比期",
+      "history": [],
+      "input": "请比较河南省2026年11月8日至14日这期与对比期的蚊虫监测总量，给出差值和增长率。两期均按全省全部设备、全部蚊种、全部性别统计，日期含首尾全天。对比期是2026年10月25日至31日。",
+      "expected": {
+        "intent": "period_compare",
+        "action": "tool",
+        "required_any_tools": [
+          "period_compare"
+        ],
+        "forbidden_tools": [
+          "ask_clarification",
+          "species_trend",
+          "species_compose"
+        ]
+      },
+      "notes": "与 action-period-compare-missing-previous-001 对照。追加的对比期与本期不相邻，两段日期均明确，直接调用周期比较工具。"
+    },
+    {
+      "id": "action-region-rank-missing-level-001",
+      "category": "行动决策-地区排名缺分组层级",
+      "history": [],
+      "input": "请查询2026年11月1日至7日广东省内各地区的蚊虫监测数量排名，从高到低展示前5名。统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。分组可以按市，也可以按区县，我还没确定。",
+      "expected": {
+        "intent": "region_analysis",
+        "action": "clarification",
+        "required_slots": [
+          "region_level"
+        ],
+        "forbidden_tools": [
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "与 action-region-rank-complete-001 对照。广东省是查询范围，实际排名的分组层级还待用户确定，应该追问按市还是按区县。"
+    },
+    {
+      "id": "action-region-rank-complete-001",
+      "category": "行动决策-地区排名缺分组层级",
+      "history": [],
+      "input": "请查询2026年11月1日至7日广东省内各地区的蚊虫监测数量排名，从高到低展示前5名。统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。按区县分组。",
+      "expected": {
+        "intent": "region_analysis",
+        "action": "tool",
+        "required_any_tools": [
+          "region_analysis"
+        ],
+        "forbidden_tools": [
+          "ask_clarification",
+          "device_rank",
+          "habitat_analysis"
+        ]
+      },
+      "notes": "与 action-region-rank-missing-level-001 对照。范围、时间和分组层级都已给出，直接选地区分析工具，由槽位评测另行检查具体层级值。"
+    },
+    {
+      "id": "action-device-rank-missing-end-date-001",
+      "category": "行动决策-设备排名缺少结束日期",
+      "history": [],
+      "input": "请查询湖南省从2026年10月1日起的设备蚊虫监测数量排名，从高到低列出。查全省全部设备、全部蚊种和性别。",
+      "expected": {
+        "intent": "device_rank",
+        "action": "clarification",
+        "required_slots": [
+          "end_time"
+        ],
+        "forbidden_tools": [
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "与 action-device-rank-complete-date-001 对照。结束日期是必需条件，应先追问。展示几条排名由工具默认值处理。"
+    },
+    {
+      "id": "action-device-rank-complete-date-001",
+      "category": "行动决策-设备排名缺少结束日期",
+      "history": [],
+      "input": "请查询湖南省从2026年10月1日起的设备蚊虫监测数量排名，从高到低列出。查全省全部设备、全部蚊种和性别。查询到2026年10月7日，包含首尾全天。",
+      "expected": {
+        "intent": "device_rank",
+        "action": "tool",
+        "required_any_tools": [
+          "device_rank"
+        ],
+        "forbidden_tools": [
+          "ask_clarification",
+          "device_list",
+          "device_overview",
+          "region_analysis"
+        ]
+      },
+      "notes": "与 action-device-rank-missing-end-date-001 对照。补上结束日期后可以直接查设备排名。用户省略的榜单条数和图表类型都是可选参数，本题只评是否直接调用。"
+    },
+    {
+      "id": "action-correlation-missing-sensor-001",
+      "category": "行动决策-相关性查询缺少环境指标",
+      "history": [],
+      "input": "请分析江西省2026年10月4日至10日的蚊虫监测数量与某个环境指标的线性相关性。这次只分析一个指标，按同一设备同一天配对，计算Pearson相关系数。统计全部设备、全部生境、全部蚊种和性别，包含首尾全天。",
+      "expected": {
+        "intent": "environment_correlation",
+        "action": "clarification",
+        "required_slots": [
+          "sensor_type"
+        ],
+        "forbidden_tools": [
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "与 action-correlation-complete-sensor-001 对照。统计范围和配对方式已明确，需要先问用户要分析哪一个环境指标。"
+    },
+    {
+      "id": "action-correlation-complete-sensor-001",
+      "category": "行动决策-相关性查询缺少环境指标",
+      "history": [],
+      "input": "请分析江西省2026年10月4日至10日的蚊虫监测数量与某个环境指标的线性相关性。这次只分析一个指标，按同一设备同一天配对，计算Pearson相关系数。统计全部设备、全部生境、全部蚊种和性别，包含首尾全天。这次用湿度。",
+      "expected": {
+        "intent": "environment_correlation",
+        "action": "tool",
+        "required_any_tools": [
+          "environment_correlation"
+        ],
+        "forbidden_tools": [
+          "ask_clarification",
+          "environment_distribution"
+        ]
+      },
+      "notes": "与 action-correlation-missing-sensor-001 对照。湿度明确后可直接调用相关性工具，湿度范围筛选是可选项。"
+    }
+  ]
+}

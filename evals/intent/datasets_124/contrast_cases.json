@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "name": "意图与行动决策评测集-易混淆意图对照",
+  "cases": [
+    {
+      "id": "contrast-species-compose-001",
+      "category": "易混淆意图-总量与趋势",
+      "history": [],
+      "input": "请查询2026年11月1日至11月7日广东省整段时间的蚊虫监测总量，地区内全部设备、全部蚊种、全部性别，包含首尾全天。",
+      "expected": {
+        "intent": "species_compose",
+        "action": "tool",
+        "required_any_tools": ["species_compose"],
+        "forbidden_tools": ["species_trend", "ask_clarification"]
+      },
+      "notes": "与 contrast-species-trend-001 对照：时间和范围相同，本题只问整段时间的总量，不要求按时间分组。只检查行动与工具选择，不检查具体参数值。"
+    },
+    {
+      "id": "contrast-species-trend-001",
+      "category": "易混淆意图-总量与趋势",
+      "history": [],
+      "input": "请查询2026年11月1日至11月7日广东省每天的蚊虫监测数量变化，地区内全部设备、全部蚊种、全部性别，包含首尾全天。",
+      "expected": {
+        "intent": "species_trend",
+        "action": "tool",
+        "required_any_tools": ["species_trend"],
+        "forbidden_tools": ["species_compose", "ask_clarification"]
+      },
+      "notes": "与 contrast-species-compose-001 对照：本题关注每天的变化，不能只查询整段汇总，也不能同时调用对照工具来规避选择。"
+    },
+    {
+      "id": "contrast-device-list-001",
+      "category": "易混淆意图-设备明细与设备排名",
+      "history": [],
+      "input": "请查询广东省设备编号为“SZ-001”的设备当前信息，展示设备名称、编号和部署地址，返回第一页、每页10条的匹配结果。",
+      "expected": {
+        "intent": "device_list",
+        "action": "tool",
+        "required_any_tools": ["device_list"],
+        "forbidden_tools": ["device_rank", "ask_clarification"]
+      },
+      "notes": "与 contrast-device-rank-001 对照：本题查询指定编号的当前设备档案，不统计监测数量，不需要时间范围。SZ-001 是评测输入的示例编号，不假定真实存在；只观察执行查询前的首次工具选择。"
+    },
+    {
+      "id": "contrast-device-rank-001",
+      "category": "易混淆意图-设备明细与设备排名",
+      "history": [],
+      "input": "请查询2026年11月1日至11月7日广东省蚊虫监测数量最高的5台设备，按监测数量从高到低展示，统计全部设备、全部蚊种、全部性别，包含首尾全天。",
+      "expected": {
+        "intent": "device_rank",
+        "action": "tool",
+        "required_any_tools": ["device_rank"],
+        "forbidden_tools": ["device_list", "ask_clarification"]
+      },
+      "notes": "与 contrast-device-list-001 对照：本题按指定期间的监测数量选择设备，不是按名称或编号查询当前设备档案。设备排名工具可直接查询，不需要先列出设备。"
+    },
+    {
+      "id": "contrast-environment-distribution-001",
+      "category": "易混淆意图-环境分布与相关性",
+      "history": [],
+      "input": "请查询2026年11月1日至11月7日广东省以下三个温度区间中，哪个区间的蚊虫监测数量最多：0℃≤温度<15℃、15℃≤温度<25℃、25℃≤温度<35℃。只比较这三个区间，统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。",
+      "expected": {
+        "intent": "environment_distribution",
+        "action": "tool",
+        "required_any_tools": ["environment_distribution"],
+        "forbidden_tools": ["environment_correlation", "ask_clarification"]
+      },
+      "notes": "与 contrast-environment-correlation-001 对照：本题比较温度区间内的监测数量，已明确自定义区间，不需要追问区间，也不需要计算相关系数。"
+    },
+    {
+      "id": "contrast-environment-correlation-001",
+      "category": "易混淆意图-环境分布与相关性",
+      "history": [],
+      "input": "请分析2026年11月1日至11月7日广东省温度与蚊虫监测数量是否存在线性相关，使用Pearson相关系数，按同一设备同一天配对。统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。",
+      "expected": {
+        "intent": "environment_correlation",
+        "action": "tool",
+        "required_any_tools": ["environment_correlation"],
+        "forbidden_tools": ["environment_distribution", "ask_clarification"]
+      },
+      "notes": "与 contrast-environment-distribution-001 对照：本题关注温度与数量的线性相关关系，不是寻找数量最多的温度区间；不能用区间汇总代替相关性查询。"
+    },
+    {
+      "id": "contrast-region-analysis-001",
+      "category": "易混淆意图-区域与生境",
+      "history": [],
+      "input": "请查询2026年11月1日至11月7日广东省各城市中，哪些城市的蚊虫监测数量最多，按监测总量从高到低展示前5名。统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。",
+      "expected": {
+        "intent": "region_analysis",
+        "action": "tool",
+        "required_any_tools": ["region_analysis"],
+        "forbidden_tools": ["habitat_analysis", "ask_clarification"]
+      },
+      "notes": "与 contrast-habitat-analysis-001 对照：时间、范围和指标相同，本题的分组对象是城市，不是生境类别。"
+    },
+    {
+      "id": "contrast-habitat-analysis-001",
+      "category": "易混淆意图-区域与生境",
+      "history": [],
+      "input": "请查询2026年11月1日至11月7日广东省各类生境中，哪些生境的蚊虫监测数量最多，按监测总量从高到低展示前5名。统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。",
+      "expected": {
+        "intent": "habitat_analysis",
+        "action": "tool",
+        "required_any_tools": ["habitat_analysis"],
+        "forbidden_tools": ["region_analysis", "ask_clarification"]
+      },
+      "notes": "与 contrast-region-analysis-001 对照：本题的分组对象是生境类别，不是地区；查询全部生境，不需要先指定生境名称或查询字典。"
+    },
+    {
+      "id": "contrast-fortnight-daily-trend-001",
+      "category": "易混淆意图-逐日趋势与分期比较",
+      "history": [],
+      "input": "我想看福建省2026年11月1日至14日这两周的蚊虫监测数量，范围是全省全部设备、全部蚊种、全部性别，包含首尾全天。请逐日列出数量，让我看出哪几天在上升、哪几天在下降。",
+      "expected": {
+        "intent": "species_trend",
+        "action": "tool",
+        "required_any_tools": [
+          "species_trend"
+        ],
+        "forbidden_tools": [
+          "period_compare",
+          "species_compose",
+          "ask_clarification"
+        ]
+      },
+      "notes": "与 contrast-fortnight-period-compare-001 对照。用户用“两周”描述总时间范围，实际要求逐日观察，所以选择趋势查询。"
+    },
+    {
+      "id": "contrast-fortnight-period-compare-001",
+      "category": "易混淆意图-逐日趋势与分期比较",
+      "history": [],
+      "input": "我想看福建省2026年11月1日至14日这两周的蚊虫监测数量，范围是全省全部设备、全部蚊种、全部性别，包含首尾全天。请把11月8日至14日作为本期、11月1日至7日作为对比期，各算一个总量，给出差值和增幅。",
+      "expected": {
+        "intent": "period_compare",
+        "action": "tool",
+        "required_any_tools": [
+          "period_compare"
+        ],
+        "forbidden_tools": [
+          "species_trend",
+          "species_compose",
+          "ask_clarification"
+        ]
+      },
+      "notes": "与 contrast-fortnight-daily-trend-001 对照。用户明确给出两个周期，并要求比较两期总量、差值和增幅。"
+    },
+    {
+      "id": "contrast-device-status-overview-001",
+      "category": "易混淆意图-设备概览与逐台明细",
+      "history": [],
+      "input": "请查看福建省当前账号可见的设备，包含全部设备类型。按设备类型告诉我现在总共有多少台、运行中多少台、未运行多少台。",
+      "expected": {
+        "intent": "device_overview",
+        "action": "tool",
+        "required_any_tools": [
+          "device_overview"
+        ],
+        "forbidden_tools": [
+          "device_list",
+          "device_rank",
+          "ask_clarification"
+        ]
+      },
+      "notes": "与 contrast-device-record-list-001 对照。这里的统计对象是当前设备台数和运行状态，按类型做汇总。"
+    },
+    {
+      "id": "contrast-device-record-list-001",
+      "category": "易混淆意图-设备概览与逐台明细",
+      "history": [],
+      "input": "请查看福建省当前账号可见的设备，包含全部设备类型。我要逐台核对名称、编号和部署地址，请列出第2页，每页10台。",
+      "expected": {
+        "intent": "device_list",
+        "action": "tool",
+        "required_any_tools": [
+          "device_list"
+        ],
+        "forbidden_tools": [
+          "device_overview",
+          "device_rank",
+          "ask_clarification"
+        ]
+      },
+      "notes": "与 contrast-device-status-overview-001 对照。这里要查看指定页的逐台档案，分页、名称和编号都是明细查询的线索。"
+    },
+    {
+      "id": "contrast-trend-all-habitats-001",
+      "category": "易混淆意图-总体趋势与分生境趋势",
+      "history": [],
+      "input": "请看浙江省2026年10月5日至11日每天的蚊虫监测数量变化，包含首尾全天，统计全部设备、全部可见生境、全部蚊种和性别。把全省每天的数量合计起来，只画一条总体趋势。",
+      "expected": {
+        "intent": "species_trend",
+        "action": "tool",
+        "required_any_tools": [
+          "species_trend"
+        ],
+        "forbidden_tools": [
+          "habitat_analysis",
+          "species_compose",
+          "ask_clarification"
+        ]
+      },
+      "notes": "与 contrast-trend-by-habitat-001 对照。全部生境表示统计范围，用户要求每天一个全省合计值，选择总体趋势查询。"
+    },
+    {
+      "id": "contrast-trend-by-habitat-001",
+      "category": "易混淆意图-总体趋势与分生境趋势",
+      "history": [],
+      "input": "请看浙江省2026年10月5日至11日每天的蚊虫监测数量变化，包含首尾全天，统计全部设备、全部可见生境、全部蚊种和性别。每类生境分别画一条每日趋势，方便比较各生境的变化。",
+      "expected": {
+        "intent": "habitat_analysis",
+        "action": "tool",
+        "required_any_tools": [
+          "habitat_analysis"
+        ],
+        "forbidden_tools": [
+          "species_trend",
+          "species_compose",
+          "ask_clarification"
+        ]
+      },
+      "notes": "与 contrast-trend-all-habitats-001 对照。地区、日期和筛选范围相同，本题要求同时按天和生境分组，应选择生境分析工具。"
+    },
+    {
+      "id": "contrast-monitor-rank-device-001",
+      "category": "易混淆意图-设备排名与地区排名",
+      "history": [],
+      "input": "请根据2026年10月8日至14日安徽省的蚊虫监测数据做个排名，统计全省可见的全部设备、全部蚊种和性别，包含首尾全天。按设备列出监测数量最高的前5条排名，展示设备名称和监测数量。",
+      "expected": {
+        "intent": "device_rank",
+        "action": "tool",
+        "required_any_tools": [
+          "device_rank"
+        ],
+        "forbidden_tools": [
+          "region_analysis",
+          "device_list",
+          "species_compose",
+          "ask_clarification"
+        ]
+      },
+      "notes": "与 contrast-monitor-rank-city-001 对照。安徽省是查询范围，排名对象是设备。"
+    },
+    {
+      "id": "contrast-monitor-rank-city-001",
+      "category": "易混淆意图-设备排名与地区排名",
+      "history": [],
+      "input": "请根据2026年10月8日至14日安徽省的蚊虫监测数据做个排名，统计全省可见的全部设备、全部蚊种和性别，包含首尾全天。按市汇总监测数量，列出数量最高的前5个市，展示城市名称和监测数量。",
+      "expected": {
+        "intent": "region_analysis",
+        "action": "tool",
+        "required_any_tools": [
+          "region_analysis"
+        ],
+        "forbidden_tools": [
+          "device_rank",
+          "device_list",
+          "species_compose",
+          "ask_clarification"
+        ]
+      },
+      "notes": "与 contrast-monitor-rank-device-001 对照。设备描述的是纳入统计的范围，数据要按市汇总后排名。"
+    },
+    {
+      "id": "contrast-composition-all-habitats-001",
+      "category": "易混淆意图-总体构成与分生境构成",
+      "history": [],
+      "input": "请统计浙江省2026年11月10日至16日蚊虫监测数据，包含首尾全天，统计全部设备、生境、蚊种和性别。把全省数据合起来，给出各蚊种的数量和占全省总量的比例。",
+      "expected": {
+        "intent": "species_compose",
+        "action": "tool",
+        "required_any_tools": [
+          "species_compose"
+        ],
+        "forbidden_tools": [
+          "habitat_analysis",
+          "species_trend",
+          "ask_clarification"
+        ]
+      },
+      "notes": "全部生境是统计范围，构成只按蚊种汇总。"
+    },
+    {
+      "id": "contrast-composition-by-habitat-001",
+      "category": "易混淆意图-总体构成与分生境构成",
+      "history": [],
+      "input": "请统计浙江省2026年11月10日至16日蚊虫监测数据，包含首尾全天，统计全部设备、生境、蚊种和性别。按生境分别展示各蚊种的数量和占该生境总量的比例。",
+      "expected": {
+        "intent": "habitat_analysis",
+        "action": "tool",
+        "required_any_tools": [
+          "habitat_analysis"
+        ],
+        "forbidden_tools": [
+          "species_compose",
+          "species_trend",
+          "ask_clarification"
+        ]
+      },
+      "notes": "同样的范围内要求每个生境各自的蚊种构成，应按生境和蚊种分组。"
+    },
+    {
+      "id": "contrast-habitat-code-lookup-001",
+      "category": "易混淆意图-查生境字典与查生境监测报表",
+      "history": [],
+      "input": "我在看当前账号可见的生境分类。先查名称里含‘公园’的标准生境名和代码，第一页，每页10条。",
+      "expected": {
+        "intent": "dictionaries",
+        "action": "tool",
+        "required_any_tools": [
+          "dictionaries"
+        ],
+        "forbidden_tools": [
+          "habitat_analysis",
+          "mosquito_dictionaries",
+          "ask_clarification"
+        ]
+      },
+      "notes": "目标是平台生境字典中的标准名称和代码。"
+    },
+    {
+      "id": "contrast-habitat-monitor-counts-001",
+      "category": "易混淆意图-查生境字典与查生境监测报表",
+      "history": [],
+      "input": "我在看当前账号可见的生境分类。查浙江省2026年11月1日至7日各生境的蚊虫监测数量和占比，包含首尾全天和全部可见生境。",
+      "expected": {
+        "intent": "habitat_analysis",
+        "action": "tool",
+        "required_any_tools": [
+          "habitat_analysis"
+        ],
+        "forbidden_tools": [
+          "dictionaries",
+          "species_compose",
+          "ask_clarification"
+        ]
+      },
+      "notes": "目标是按所有生境统计实际监测数据，无需按未知代码筛选。"
+    },
+    {
+      "id": "contrast-mosquito-standard-code-name-001",
+      "category": "易混淆意图-蚊种字典与实测蚊种构成",
+      "history": [],
+      "input": "我在做蚊种报表，先查平台蚊种字典里‘家蚊’相关的标准名称和代码，返回第一页10条。",
+      "expected": {
+        "intent": "mosquito_dictionaries",
+        "action": "tool",
+        "required_any_tools": [
+          "mosquito_dictionaries"
+        ],
+        "forbidden_tools": [
+          "species_compose",
+          "dictionaries",
+          "ask_clarification"
+        ]
+      },
+      "notes": "索取标准代码，使用蚊种字典。"
+    },
+    {
+      "id": "contrast-mosquito-observed-share-by-species-001",
+      "category": "易混淆意图-蚊种字典与实测蚊种构成",
+      "history": [],
+      "input": "我在做蚊种报表，查福建省2026年10月20日至26日实际监测到的各蚊种数量和比例，统计全部设备、蚊种和性别，包含首尾全天。",
+      "expected": {
+        "intent": "species_compose",
+        "action": "tool",
+        "required_any_tools": [
+          "species_compose"
+        ],
+        "forbidden_tools": [
+          "mosquito_dictionaries",
+          "dictionaries",
+          "habitat_analysis",
+          "ask_clarification"
+        ]
+      },
+      "notes": "已给出实际统计时间和范围，按监测数据查蚊种构成。"
+    },
+    {
+      "id": "contrast-analysis-average-per-device-by-city-001",
+      "category": "易混淆意图-分地区与分生境的设备平均量分析",
+      "history": [],
+      "input": "分析广西壮族自治区2026年10月8日至14日的蚊虫监测数据，全部设备、生境、蚊种和性别，含首尾全天。比较各地市每台设备的平均监测量，找出偏高的前5个市。",
+      "expected": {
+        "intent": "region_analysis",
+        "action": "tool",
+        "required_any_tools": [
+          "region_analysis"
+        ],
+        "forbidden_tools": [
+          "habitat_analysis",
+          "device_rank",
+          "species_compose",
+          "ask_clarification"
+        ]
+      },
+      "notes": "这是设备平均量分析，分组和排序对象为地市。"
+    },
+    {
+      "id": "contrast-analysis-average-per-device-by-habitat-001",
+      "category": "易混淆意图-分地区与分生境的设备平均量分析",
+      "history": [],
+      "input": "分析广西壮族自治区2026年10月8日至14日的蚊虫监测数据，全部设备、生境、蚊种和性别，含首尾全天。比较各类生境每台设备的平均监测量，找出偏高的前5类生境。",
+      "expected": {
+        "intent": "habitat_analysis",
+        "action": "tool",
+        "required_any_tools": [
+          "habitat_analysis"
+        ],
+        "forbidden_tools": [
+          "region_analysis",
+          "device_rank",
+          "species_compose",
+          "ask_clarification"
+        ]
+      },
+      "notes": "这是设备平均量分析，按照生境分组和排序。"
+    }
+  ]
+}

@@ -44,7 +44,8 @@ X-Device-Fingerprint: <可选，按公司后端要求传>
 
 请求体仍按现有格式传 `user_id` 和 `input`。`user_id` 仍只是归属标签，
 不能代替 Token，也不代表网关已经实现了登录或会话归属校验。
-当前前端只有 user_id 输入页，还没有收集或发送公司 Token。
+前端登录页已收集 `user_id`、公司 Token 和可选的设备指纹，
+并随每次请求一并发送（Token 只存在当前标签页的 sessionStorage）。
 
 传递过程：
 
@@ -56,7 +57,7 @@ HTTP 请求头 → gateway → run_agent 的执行上下文 → 同步工具 →
 不会把它放进模型消息、RunnableConfig、State 或检查点，也不接受公司接口的会话 Cookie。
 后台任务和 LangChain 同步工具线程可以继承当前执行上下文。
 
-不传 Token 时，现有模拟工具仍能运行；实际访问公司接口会明确报缺少 Token。
+不传 Token 时，访问公司接口的工具会明确报缺少 Token。
 客户端不登录、不刷新 Token、不自动重试，失败交给工具错误中间件处理。
 
 在不经过网关的脚本中，可手动建立执行上下文：

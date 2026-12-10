@@ -1,0 +1,33 @@
+{
+  "tool_artifacts": [
+    {
+      "handle": "art_eval_province_rank",
+      "tool_name": "region_analysis",
+      "tool_call_id": "eval_fixture_region_call",
+      "artifact_type": "chart",
+      "display_name": "省份监测数量排名",
+      "data": {
+        "query": {
+          "contract_version": "agent-data-v1",
+          "start_time": "2026-11-01T00:00:00+08:00",
+          "end_time": "2026-11-08T00:00:00+08:00",
+          "filters": {},
+          "region_level": "province",
+          "sort_by": "monitor_count",
+          "sort_order": "desc",
+          "include_zero": false,
+          "top_n": 5,
+          "page": 1,
+          "page_size": 20
+        },
+        "conditions": [
+          {"label": "时间", "value": "2026-11-01至2026-11-07，含首尾全天（北京时间）"},
+          {"label": "地区", "value": "当前账号全部可见地区，按省份分组"},
+          {"label": "排序", "value": "监测总量降序，前5名"}
+        ]
+      },
+      "created_at": "2026-11-08T00:00:00+08:00"
+    }
+  ],
+  "tool_artifact_processed": []
+}

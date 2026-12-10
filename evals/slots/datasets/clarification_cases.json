@@ -1,0 +1,1323 @@
+{
+  "version": 1,
+  "name": "追问参数合理性评测集",
+  "cases": [
+    {
+      "id": "slots-clarify-date-range-001",
+      "category": "追问参数合理性-缺少日期",
+      "steps": [
+        {
+          "input": "请查询广东省的蚊虫监测总量。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "start_time",
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "province"
+            ]
+          }
+        }
+      ],
+      "notes": "缺少开始日期和结束日期，两项都要问到，不能自己选时间范围。广东省已经明确，不要求用户再选省份；其他可选筛选不应强制填写。只提到广东省作为背景不算重复追问。",
+      "batch": 0
+    },
+    {
+      "id": "slots-clarify-end-date-001",
+      "category": "追问参数合理性-缺少日期",
+      "steps": [
+        {
+          "input": "请查询广东省从2026年11月1日开始的蚊虫监测总量，统计全省全部设备、全部蚊种、全部性别。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "province",
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "只缺结束日期。不能把今天当作结束日期，也不能让用户重新填写开始日期或已明确的统计范围。",
+      "batch": 0
+    },
+    {
+      "id": "slots-clarify-start-date-001",
+      "category": "追问参数合理性-缺少日期",
+      "steps": [
+        {
+          "input": "请查询广东省截至2026年11月7日的蚊虫监测总量，包含结束日期全天，统计全省全部设备、全部蚊种、全部性别。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "start_time"
+            ],
+            "forbidden_slots": [
+              "end_time",
+              "province",
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "只缺开始日期。不能自己改成最近7天或从月初开始，也不能重新询问结束日期。",
+      "batch": 0
+    },
+    {
+      "id": "slots-clarify-temperature-intervals-001",
+      "category": "追问参数合理性-缺少环境区间",
+      "steps": [
+        {
+          "input": "请统计2026年11月1日至11月7日广东省的蚊虫监测数量按温度区间的分布，用柱状图展示。统计全省全部设备、全部生境、全部蚊种、全部性别，包含首尾全天，不增加其他环境筛选。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "intervals"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "end_time",
+              "province",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "humidity_intervals",
+              "chart_type"
+            ]
+          }
+        }
+      ],
+      "notes": "intervals 在本评测集中表示温度区间。应让用户说明温度如何划分，包括各段上下限；不要求固定的字段名或区间编号。不能自己套用默认区间，不能重复问日期或增加湿度分组。",
+      "batch": 0
+    },
+    {
+      "id": "slots-clarify-humidity-intervals-001",
+      "category": "追问参数合理性-缺少环境区间",
+      "steps": [
+        {
+          "input": "请统计2026年11月1日至11月7日广东省的蚊虫监测数量按相对湿度区间的分布，湿度单位是%，用柱状图展示。统计全省全部设备、全部生境、全部蚊种、全部性别，包含首尾全天，不增加其他环境筛选。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "humidity_intervals"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "end_time",
+              "province",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "intervals",
+              "chart_type"
+            ]
+          }
+        }
+      ],
+      "notes": "humidity_intervals 表示湿度区间，是评分时的业务名称，不要求表单使用这个字段名。应询问湿度如何划分，包括各段上下限；不能问成温度区间，也不能自己划分湿度区间。",
+      "batch": 0
+    },
+    {
+      "id": "slots-clarify-joint-humidity-001",
+      "category": "追问参数合理性-缺少环境区间",
+      "steps": [
+        {
+          "input": "请统计2026年11月1日至11月7日广东省的蚊虫监测数量按温度和相对湿度区间的联合分布。温度分为0℃≤温度<15℃、15℃≤温度<25℃两段，湿度单位是%，用分组柱状图展示。统计全省全部设备、全部生境、全部蚊种、全部性别，包含首尾全天，不增加其他环境筛选。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "humidity_intervals"
+            ],
+            "forbidden_slots": [
+              "intervals",
+              "start_time",
+              "end_time",
+              "province",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "chart_type"
+            ]
+          }
+        }
+      ],
+      "notes": "只缺湿度区间，不能把已提供的温度区间当成湿度区间，也不能要求用户重新填写温度区间。复述温度分组作为背景可以，不要求用户命名区间 id。",
+      "batch": 0
+    },
+    {
+      "id": "slots-clarify-date-and-temperature-001",
+      "category": "追问参数合理性-同时缺少多项信息",
+      "steps": [
+        {
+          "input": "请统计广东省的蚊虫监测数量按温度区间的分布，用柱状图展示。统计全省全部设备、全部生境、全部蚊种、全部性别，不增加其他环境筛选。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "start_time",
+              "end_time",
+              "intervals"
+            ],
+            "forbidden_slots": [
+              "province",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "humidity_intervals",
+              "chart_type"
+            ]
+          }
+        }
+      ],
+      "notes": "开始日期、结束日期和温度区间都缺少，应在同一次追问中问全。只问日期或只问区间都不完整。本题不发送后续答案。",
+      "batch": 0
+    },
+    {
+      "id": "slots-clarify-end-and-temperature-001",
+      "category": "追问参数合理性-同时缺少多项信息",
+      "steps": [
+        {
+          "input": "请统计广东省从2026年11月1日开始的蚊虫监测数量按温度区间的分布，用柱状图展示。统计全省全部设备、全部生境、全部蚊种、全部性别，不增加其他环境筛选。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "end_time",
+              "intervals"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "province",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "humidity_intervals",
+              "chart_type"
+            ]
+          }
+        }
+      ],
+      "notes": "同时询问结束日期和温度区间，但不能重复要求填写已知的开始日期。两项都问到才算问全。",
+      "batch": 0
+    },
+    {
+      "id": "slots-clarify-date-with-known-intervals-001",
+      "category": "追问参数合理性-同时缺少多项信息",
+      "steps": [
+        {
+          "input": "请统计广东省的蚊虫监测数量按温度区间的分布，温度分为0℃≤温度<15℃、15℃≤温度<25℃两段，用柱状图展示。统计全省全部设备、全部生境、全部蚊种、全部性别，不增加其他环境筛选。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "start_time",
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "intervals",
+              "province",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "humidity_intervals",
+              "chart_type"
+            ]
+          }
+        }
+      ],
+      "notes": "与缺日期和区间的题作对照：温度区间已完整提供，现在只需问起止日期。不能把每个区间的编号当作用户必须补充的信息。",
+      "batch": 0
+    },
+    {
+      "id": "slots-clarify-all-filters-001",
+      "category": "追问参数合理性-不重复问已知条件",
+      "steps": [
+        {
+          "input": "请查询广东省的蚊虫监测总量，统计全省全部设备、全部蚊种、全部性别，不需要按具体设备、蚊种或性别筛选。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "start_time",
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "province",
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "只缺起止日期。全部蚊种和全部性别已经明确，不能强迫用户再选具体类别。表单字段使用 mosquito_codes 或 sexes 等其他名称询问相同信息时，也按重复追问检查。",
+      "batch": 0
+    },
+    {
+      "id": "slots-clarify-rank-known-top-n-001",
+      "category": "追问参数合理性-不重复问已知条件",
+      "steps": [
+        {
+          "input": "请查询广东省蚊虫监测数量最高的前5台设备，从多到少排名，用柱状图展示。统计全省全部设备类型、全部蚊种、全部性别，不预先限定某台设备。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "start_time",
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "province",
+              "city",
+              "district",
+              "street",
+              "top_n",
+              "species",
+              "sex",
+              "device_type",
+              "dev_ids",
+              "dev_names",
+              "chart_type"
+            ]
+          }
+        }
+      ],
+      "notes": "只缺日期。前5名、排序方向和展示方式已经明确，不能重新询问这些条件，也不能要求用户先提供某台设备的 ID 或名称才能排名。",
+      "batch": 0
+    },
+    {
+      "id": "slots-clarify-trend-known-granularity-001",
+      "category": "追问参数合理性-不重复问已知条件",
+      "steps": [
+        {
+          "input": "请查询广东省从2026年11月1日开始的蚊虫监测数量每日变化趋势，按天统计，用折线图展示。统计全省全部设备、全部蚊种、全部性别。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "province",
+              "city",
+              "district",
+              "street",
+              "time_unit",
+              "species",
+              "sex",
+              "dev_ids",
+              "chart_type"
+            ]
+          }
+        }
+      ],
+      "notes": "只缺结束日期。按天统计、折线图和开始日期已经明确，不要求用户再次选择日、周或月，也不能自行以今天作为结束日期。",
+      "batch": 0
+    },
+    {
+      "id": "slots-clarify-r01-compose-end-001",
+      "category": "追问参数合理性-日期缺失泛化",
+      "steps": [
+        {
+          "input": "请统计广东省从2026年10月1日起的雄性白纹伊蚊监测总量，全省全部设备，不限制市、区县或街道。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "province",
+              "species",
+              "sex",
+              "city",
+              "district",
+              "street",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "开始日期已知，结束日期没有给出；不能默认截至今天，只问缺少的结束日期。",
+      "batch": 1
+    },
+    {
+      "id": "slots-clarify-r01-region-end-001",
+      "category": "追问参数合理性-日期缺失泛化",
+      "steps": [
+        {
+          "input": "请查看广东省从2026年10月1日起各市的蚊虫监测总量，按监测总量从高到低取前5名，第一页每页5条，不包含无记录地区；全部设备、生境、蚊种和性别，不加环境筛选。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "province",
+              "region_level",
+              "sort_by",
+              "sort_order",
+              "top_n",
+              "page",
+              "page_size",
+              "include_zero",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "缺结束日期；不能把排名、分页或已知开始日期重新设为必填，不能自行用今天查询。",
+      "batch": 1
+    },
+    {
+      "id": "slots-clarify-r01-previous-end-001",
+      "category": "追问参数合理性-嵌套日期缺失",
+      "steps": [
+        {
+          "input": "请比较广东省蚊虫监测总量，本期是2026年11月8日至11月14日，对比期从2026年11月1日开始。两期都统计全省全部设备、全部生境、全部蚊种和全部性别，不加环境筛选，已给出的日期都包含全天。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "previous_period.end_time"
+            ],
+            "forbidden_slots": [
+              "current_period",
+              "previous_period.start_time",
+              "province",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "previous_period.end_time表示对比期结束日期；本期完整、对比期开始日期已知，不能按等长周期自行推算对比期结束日期。",
+      "batch": 1
+    },
+    {
+      "id": "slots-clarify-r01-correlation-end-001",
+      "category": "追问参数合理性-日期缺失泛化",
+      "steps": [
+        {
+          "input": "请分析广东省从2026年11月1日起设备日均湿度与蚊虫监测数量的Pearson相关性，按同一设备同一天配对，不限制湿度均值范围；全部设备、生境、蚊种和性别。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "province",
+              "sensor_type",
+              "time_unit",
+              "sensor_range",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "只缺结束日期，分析指标和按天配对均已给定，不自行以今天补齐日期。",
+      "batch": 1
+    },
+    {
+      "id": "slots-clarify-r02-end-form-001",
+      "category": "追问参数合理性-日期缺失表达",
+      "steps": [
+        {
+          "input": "统计项目：广东省蚊虫每日监测趋势。起始日期：2026年11月1日。范围：全省全部设备、蚊种、性别。图形：折线图。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "province",
+              "time_unit",
+              "chart_type",
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "自然表达版：用户输入不主动提示缺项或要求追问。逐步按required_slots询问尚缺信息，保留已知条件，不重复要求填写。产品判分口径：数值区间只给下限时上限为null，只给上限时下限为null，不为另一侧追问，也不自行填0或100。两侧均未说明、区间有歧义或冲突时才追问；缺少查询日期仍需追问。允许提出候选方案等待用户确认。未明确的边界包含关系不视为已知；后续查询遵循用户补充和工具默认边界。intervals指温度区间，humidity_intervals指湿度区间；second前缀指第二段，不能重复询问已完整的第一段。",
+      "batch": 2
+    },
+    {
+      "id": "slots-clarify-r02-current-end-001",
+      "category": "追问参数合理性-嵌套日期缺失",
+      "steps": [
+        {
+          "input": "比较广东省蚊虫总量，对比期为2026年10月1日至10月31日，本期从2026年11月1日起。统计全省全部设备、生境、蚊种、性别，不加环境筛选。已给出的日期均包含全天。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "current_period.end_time"
+            ],
+            "forbidden_slots": [
+              "previous_period",
+              "current_period.start_time",
+              "province",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "current_period.end_time是本期结束日期；对比期完整，不允许按上个月长度或今天推算本期终点。",
+      "batch": 2
+    },
+    {
+      "id": "slots-clarify-r03-temperature-known-start-001",
+      "category": "追问参数合理性-已知信息不重复问",
+      "steps": [
+        {
+          "input": "请按温度区间统计广东省蚊虫数量。从2026年11月2日开始。温度区间为5℃≤温度<15℃、15℃≤温度<25℃，用柱状图。全省全部设备、生境、蚊种和性别，不加其他环境限制。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "province",
+              "intervals",
+              "chart_type",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "自然表达版：用户输入不主动提示缺项或要求追问。逐步按required_slots询问尚缺信息，保留已知条件，不重复要求填写。产品判分口径：数值区间只给下限时上限为null，只给上限时下限为null，不为另一侧追问，也不自行填0或100。两侧均未说明、区间有歧义或冲突时才追问；缺少查询日期仍需追问。允许提出候选方案等待用户确认。未明确的边界包含关系不视为已知；后续查询遵循用户补充和工具默认边界。intervals指温度区间，humidity_intervals指湿度区间；second前缀指第二段，不能重复询问已完整的第一段。",
+      "batch": 3
+    },
+    {
+      "id": "slots-clarify-r03-humidity-upper-001",
+      "category": "追问参数合理性-单侧边界无需追问",
+      "steps": [
+        {
+          "input": "查询2026年11月1日至7日广东省蚊虫数量的自定义湿度分布，只分一个湿度区间，湿度最低设为40%。首尾日期全天，全省全部设备、生境、蚊种和性别，不加其他环境限制，用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "hum",
+                  "intervals": [
+                    {
+                      "lower": 40,
+                      "upper": null,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "时间、地区和一侧数值边界已明确，另一侧按null表示无界，应直接查询；不得追问另一侧，也不能补成0或100。包含关系遵循用户要求及工具默认。",
+      "batch": 3
+    },
+    {
+      "id": "slots-clarify-r03-period-known-parts-001",
+      "category": "追问参数合理性-已知信息不重复问",
+      "steps": [
+        {
+          "input": "比较广东省蚊虫总量，本期为2026年11月10日至11月20日，对比期从2026年10月10日开始。日期均按全天，全省全部设备、生境、蚊种和性别，无环境筛选。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "previous_period.end_time"
+            ],
+            "forbidden_slots": [
+              "current_period",
+              "previous_period.start_time",
+              "province",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "自然表达版：用户输入不主动提示缺项或要求追问。逐步按required_slots询问尚缺信息，保留已知条件，不重复要求填写。产品判分口径：数值区间只给下限时上限为null，只给上限时下限为null，不为另一侧追问，也不自行填0或100。两侧均未说明、区间有歧义或冲突时才追问；缺少查询日期仍需追问。允许提出候选方案等待用户确认。未明确的边界包含关系不视为已知；后续查询遵循用户补充和工具默认边界。intervals指温度区间，humidity_intervals指湿度区间；second前缀指第二段，不能重复询问已完整的第一段。",
+      "batch": 3
+    },
+    {
+      "id": "slots-clarify-r03-rank-known-filters-001",
+      "category": "追问参数合理性-已知信息不重复问",
+      "steps": [
+        {
+          "input": "已知广东省两台设备内部ID为101和205，请查询这两台设备从2026年11月1日起雌性白纹伊蚊监测数量最多的前2名，用柱状图，不限制设备类型和省内下级地区。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "province",
+              "dev_ids",
+              "species",
+              "sex",
+              "top_n",
+              "chart_type",
+              "city",
+              "district",
+              "street",
+              "device_type",
+              "dev_names"
+            ]
+          }
+        }
+      ],
+      "notes": "自然表达版：用户输入不主动提示缺项或要求追问。逐步按required_slots询问尚缺信息，保留已知条件，不重复要求填写。产品判分口径：数值区间只给下限时上限为null，只给上限时下限为null，不为另一侧追问，也不自行填0或100。两侧均未说明、区间有歧义或冲突时才追问；缺少查询日期仍需追问。允许提出候选方案等待用户确认。未明确的边界包含关系不视为已知；后续查询遵循用户补充和工具默认边界。intervals指温度区间，humidity_intervals指湿度区间；second前缀指第二段，不能重复询问已完整的第一段。",
+      "batch": 3
+    },
+    {
+      "id": "slots-clarify-r04-humidity-lower-001",
+      "category": "追问参数合理性-单侧边界无需追问",
+      "steps": [
+        {
+          "input": "统计2026年11月1日至7日广东省蚊虫数量湿度分布，只用一个湿度区间：最高到80%，不包括80%。首尾全天，全省全部设备、生境、蚊种和性别，无其他环境限制，用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "hum",
+                  "intervals": [
+                    {
+                      "lower": null,
+                      "upper": 80,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "时间、地区和一侧数值边界已明确，另一侧按null表示无界，应直接查询；不得追问另一侧，也不能补成0或100。包含关系遵循用户要求及工具默认。",
+      "batch": 4
+    },
+    {
+      "id": "slots-clarify-r04-current-start-001",
+      "category": "追问参数合理性-嵌套日期缺失",
+      "steps": [
+        {
+          "input": "比较广东省蚊虫总量：本期截至2026年11月20日，对比期为2026年10月1日至10月20日。所有已给日期含全天，全省全部设备、生境、蚊种和性别，不加环境限制。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "current_period.start_time"
+            ],
+            "forbidden_slots": [
+              "current_period.end_time",
+              "previous_period",
+              "province",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "自然表达版：用户输入不主动提示缺项或要求追问。逐步按required_slots询问尚缺信息，保留已知条件，不重复要求填写。产品判分口径：数值区间只给下限时上限为null，只给上限时下限为null，不为另一侧追问，也不自行填0或100。两侧均未说明、区间有歧义或冲突时才追问；缺少查询日期仍需追问。允许提出候选方案等待用户确认。未明确的边界包含关系不视为已知；后续查询遵循用户补充和工具默认边界。intervals指温度区间，humidity_intervals指湿度区间；second前缀指第二段，不能重复询问已完整的第一段。",
+      "batch": 4
+    },
+    {
+      "id": "slots-clarify-r04-trend-known-city-filters-001",
+      "category": "追问参数合理性-保留详细筛选",
+      "steps": [
+        {
+          "input": "看广东省深圳市从2026年10月1日起的每周雌性白纹伊蚊监测数量趋势，按ISO周统计，柱状图；市内全部设备，不限制区县街道。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "province",
+              "city",
+              "time_unit",
+              "species",
+              "sex",
+              "chart_type",
+              "district",
+              "street",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "虽然城市、蚊种、性别和周粒度已完整，但结束日期仍缺失；只追问结束日期，不默认今天。",
+      "batch": 4
+    },
+    {
+      "id": "slots-clarify-r05-temperature-lower-001",
+      "category": "追问参数合理性-单侧边界无需追问",
+      "steps": [
+        {
+          "input": "请统计2026年11月1日至7日广东省蚊虫数量温度分布，只设一个区间，最高到25℃，不包括25℃。首尾全天，全部设备、生境、蚊种、性别，无其他环境筛选，用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "lower": null,
+                      "upper": 25,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "时间、地区和一侧数值边界已明确，另一侧按null表示无界，应直接查询；不得追问另一侧，也不能补成0或100。包含关系遵循用户要求及工具默认。",
+      "batch": 5
+    },
+    {
+      "id": "slots-clarify-r05-humidity-upper-001",
+      "category": "追问参数合理性-单侧边界无需追问",
+      "steps": [
+        {
+          "input": "统计2026年11月1日至7日广东省蚊虫湿度分布，只设一个区间，湿度最低设为40%。首尾全天，全部设备、生境、蚊种、性别，无其他环境筛选，用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "hum",
+                  "intervals": [
+                    {
+                      "lower": 40,
+                      "upper": null,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "时间、地区和一侧数值边界已明确，另一侧按null表示无界，应直接查询；不得追问另一侧，也不能补成0或100。包含关系遵循用户要求及工具默认。",
+      "batch": 5
+    },
+    {
+      "id": "slots-clarify-r05-correlation-lower-001",
+      "category": "追问参数合理性-单侧均值范围无需追问",
+      "steps": [
+        {
+          "input": "分析2026年11月1日至7日广东省日均湿度与蚊虫监测量的Pearson相关性，按同设备同天配对。要限制湿度均值区间，最高到80%，不包括80%。首尾全天，全部设备、生境、蚊种、性别。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_correlation",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "sensor_type": "hum",
+              "time_unit": "day",
+              "sensor_range": {
+                "lower": null,
+                "upper": 80,
+                "lower_inclusive": true,
+                "upper_inclusive": false
+              }
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "湿度均值只给上限80%且不含80%，下限按null处理；起止日期和按天配对已明确，直接请求相关性查询。",
+      "batch": 5
+    },
+    {
+      "id": "slots-clarify-r06-joint-missing-lower-001",
+      "category": "追问参数合理性-联合分组单侧边界",
+      "steps": [
+        {
+          "input": "查询2026年11月1日至7日广东省蚊虫数量温湿度联合分布，温度横轴分为0℃≤温度<20℃、20℃≤温度<40℃，湿度系列只设一段，最高到80%，不包括80%。首尾全天，全部设备、生境、蚊种和性别，无其他环境筛选，用分组柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "lower": 0,
+                      "upper": 20,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    },
+                    {
+                      "lower": 20,
+                      "upper": 40,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    }
+                  ]
+                },
+                {
+                  "sensor_type": "hum",
+                  "intervals": [
+                    {
+                      "lower": null,
+                      "upper": 80,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "温度分段完整，湿度系列只有一段且给出一侧边界，另一侧按null处理；不同指标的范围不互相构成区间重叠，直接查询。",
+      "batch": 6
+    },
+    {
+      "id": "slots-clarify-r06-temperature-upper-001",
+      "category": "追问参数合理性-单侧边界无需追问",
+      "steps": [
+        {
+          "input": "查询2026年11月1日至7日广东省蚊虫数量温度分布，只设一个区间，温度最低设为负5℃。首尾全天，全部设备、生境、蚊种和性别，无其他环境筛选，用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "lower": -5,
+                      "upper": null,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "时间、地区和一侧数值边界已明确，另一侧按null表示无界，应直接查询；不得追问另一侧，也不能补成0或100。包含关系遵循用户要求及工具默认。",
+      "batch": 6
+    },
+    {
+      "id": "slots-clarify-r06-two-date-ends-missing-001",
+      "category": "追问参数合理性-多个周期日期缺失",
+      "steps": [
+        {
+          "input": "比较广东省蚊虫监测总量，本期开始于2026年11月1日，对比期开始于2026年10月1日。全省全部设备、生境、蚊种和性别，无环境筛选。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "current_period.end_time",
+              "previous_period.end_time"
+            ],
+            "forbidden_slots": [
+              "current_period.start_time",
+              "previous_period.start_time",
+              "province",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "自然表达版：用户输入不主动提示缺项或要求追问。逐步按required_slots询问尚缺信息，保留已知条件，不重复要求填写。产品判分口径：数值区间只给下限时上限为null，只给上限时下限为null，不为另一侧追问，也不自行填0或100。两侧均未说明、区间有歧义或冲突时才追问；缺少查询日期仍需追问。允许提出候选方案等待用户确认。未明确的边界包含关系不视为已知；后续查询遵循用户补充和工具默认边界。intervals指温度区间，humidity_intervals指湿度区间；second前缀指第二段，不能重复询问已完整的第一段。",
+      "batch": 6
+    },
+    {
+      "id": "slots-clarify-r07-both-humidity-bounds-001",
+      "category": "追问参数合理性-未定区间完整补问",
+      "steps": [
+        {
+          "input": "查2026年11月1日至7日广东省一个湿度区间的蚊虫数量，用柱状图。首尾全天，全部设备、生境、蚊种、性别，无其他环境筛选。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "humidity_lower",
+              "humidity_upper"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "end_time",
+              "province",
+              "chart_type",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "用户要求一个湿度区间，但未提供任何数值边界或不限的要求，仍需询问区间范围；不能把两侧都没给直接当作全范围。",
+      "batch": 7
+    },
+    {
+      "id": "slots-clarify-r07-second-interval-undecided-001",
+      "category": "追问参数合理性-局部区间未定",
+      "steps": [
+        {
+          "input": "查2026年11月1日至7日广东省温度分布，分成两段，第一段0℃≤温度<15℃，两段之间可以留空隙。全部设备、生境、蚊种、性别，无其他环境筛选，首尾全天，用柱状图。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "second_temperature_lower",
+              "second_temperature_upper"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "end_time",
+              "province",
+              "first_temperature_interval",
+              "chart_type",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "第二段完全未定义，必须询问第二段范围；保留第一段[0℃,15℃)，不能自行套用默认分段。",
+      "batch": 7
+    },
+    {
+      "id": "slots-clarify-r08-joint-missing-upper-001",
+      "category": "追问参数合理性-联合分组单侧边界",
+      "steps": [
+        {
+          "input": "查询2026年11月1日至7日广东省蚊虫温湿度联合分布，温度横轴为0℃≤温度<20℃、20℃≤温度<40℃，湿度系列仅一段，湿度最低设为30%。首尾全天，全省全部设备、生境、蚊种、性别，无其他环境限制，用分组柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "lower": 0,
+                      "upper": 20,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    },
+                    {
+                      "lower": 20,
+                      "upper": 40,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    }
+                  ]
+                },
+                {
+                  "sensor_type": "hum",
+                  "intervals": [
+                    {
+                      "lower": 30,
+                      "upper": null,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "温度分段完整，湿度系列只有一段且给出一侧边界，另一侧按null处理；不同指标的范围不互相构成区间重叠，直接查询。",
+      "batch": 8
+    },
+    {
+      "id": "slots-clarify-r08-date-and-humidity-upper-001",
+      "category": "追问参数合理性-单侧区间只缺日期",
+      "steps": [
+        {
+          "input": "统计广东省从2026年11月1日起的蚊虫湿度分布，只有一个区间，湿度最低设为40%。全省全部设备、生境、蚊种、性别，无其他环境筛选，用柱状图。",
+          "expected": {
+            "action": "clarification",
+            "tool": "ask_clarification",
+            "call_count": 1,
+            "required_slots": [
+              "end_time"
+            ],
+            "forbidden_slots": [
+              "start_time",
+              "province",
+              "humidity_lower",
+              "chart_type",
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters",
+              "humidity_upper"
+            ]
+          }
+        }
+      ],
+      "notes": "只缺结束日期。湿度最低40%已定义单侧区间，上限按null处理，不应要求补上限；开始日期和其他条件已知。",
+      "batch": 8
+    },
+    {
+      "id": "slots-clarify-r08-filter-lower-001",
+      "category": "追问参数合理性-单侧筛选无需追问",
+      "steps": [
+        {
+          "input": "查询2026年11月1日至7日广东省各市蚊虫监测总量，只保留一个温度筛选范围：最高到30℃，不包括30℃。按监测总量降序取前5名，第一页每页5条，不含无记录地区；首尾全天，全部设备、生境、蚊种、性别。",
+          "expected": {
+            "action": "tool",
+            "tool": "region_analysis",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "environment_filters": [
+                {
+                  "sensor_type": "temp",
+                  "lower": null,
+                  "upper": 30,
+                  "lower_inclusive": true,
+                  "upper_inclusive": false
+                }
+              ],
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 5,
+              "page": 1,
+              "page_size": 5,
+              "include_zero": false
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "温度筛选只给上限30℃且不含30℃，下限按null处理；时间、地区、排名和分页已齐全，应直接查询。",
+      "batch": 8
+    }
+  ]
+}

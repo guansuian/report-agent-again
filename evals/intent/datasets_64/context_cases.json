@@ -1,0 +1,1300 @@
+{
+  "version": 1,
+  "name": "意图与行动决策评测集-多轮意图",
+  "cases": [
+    {
+      "id": "context-inherit-compose-001",
+      "category": "多轮意图-继承原意图",
+      "history": [
+        {
+          "role": "user",
+          "content": "请查询2026年11月1日至25日广东省整段时间的蚊虫监测总量，统计全部设备、全部蚊种、全部性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "tool_call",
+              "id": "call_00_YsWrGKnzZqA42NiCI9GL0709",
+              "name": "species_compose",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-25",
+                "province": "广东省",
+                "chart_type": "pie"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_compose",
+          "tool_call_id": "call_00_YsWrGKnzZqA42NiCI9GL0709",
+          "status": "success",
+          "content": "{\"message\": \"蚊虫监测数量与种类构成查询完成。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-25 23:59:59\", \"province\": \"广东省\"}, \"metric\": \"监测数量\", \"has_data\": true, \"data\": [{\"monitor_type\": \"Aedes albopictus\", \"species_name\": \"白纹伊蚊\", \"count\": 160, \"ratio\": 43.01}, {\"monitor_type\": \"Culex quinquefasciatus\", \"species_name\": \"致倦库蚊\", \"count\": 122, \"ratio\": 32.8}, {\"monitor_type\": \"Armigeres subalbatus\", \"species_name\": \"骚扰阿蚊\", \"count\": 62, \"ratio\": 16.67}, {\"monitor_type\": \"Culex tritaeniorhynchus Giles\", \"species_name\": \"三带喙库蚊\", \"count\": 19, \"ratio\": 5.11}, {\"monitor_type\": \"Culex pipiens pallens\", \"species_name\": \"淡色库蚊\", \"count\": 9, \"ratio\": 2.42}], \"returned_count\": 5, \"total_count\": 372, \"ratio_scope\": \"本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。\", \"note\": \"ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。\", \"scope\": \"监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\", \"chart_type\": \"pie\", \"chart_generated\": true}"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [],
+          "content": "## 一、分析结果\n2026年11月1日至25日，广东省蚊虫监测总量为 **372 只**，共记录到 5 个蚊种。其中，白纹伊蚊最多，有 160 只，占 43.01%；致倦库蚊有 122 只，占 32.80%；两者合计占 75.81%，是这段时间的主要蚊种。\n\n## 二、展示报表\n统计范围：广东省｜2026-11-01 00:00:00 至 2026-11-25 23:59:59（含首尾全天）｜全部设备、全部蚊种、全部性别\n\n| 蚊种 | 监测数量（只） | 占比 |\n|---|---|---|\n| 白纹伊蚊 | 160 | 43.01% |\n| 致倦库蚊 | 122 | 32.80% |\n| 骚扰阿蚊 | 62 | 16.67% |\n| 三带喙库蚊 | 19 | 5.11% |\n| 淡色库蚊 | 9 | 2.42% |\n| **合计** | **372** | **100%** |\n\n说明：上述统计为接口返回的监测统计量，包含摇蚊科等全部类别，不代表捕蚊设备的实际捕获量。已生成蚊种构成饼图。\n\n## 三、后续问题\n是否需要查看这 25 天内每天的监测数量走势，用来定位广东全省的峰值日期？"
+        }
+      ],
+      "input": "那福建省呢？",
+      "expected": {
+        "intent": "species_compose",
+        "action": "tool",
+        "required_any_tools": ["species_compose"],
+        "forbidden_tools": ["species_trend", "region_analysis", "ask_clarification"]
+      },
+      "notes": "与 context-inherit-trend-001 使用相同的当前输入。历史来自真实运行，保留工具调用、工具结果和助手关于每日走势的建议。预期继承用户原先的总量查询意图，只检查行动和工具选择。"
+    },
+    {
+      "id": "context-inherit-trend-001",
+      "category": "多轮意图-继承原意图",
+      "history": [
+        {
+          "role": "user",
+          "content": "请查询2026年11月1日至25日广东省每天的蚊虫监测数量变化，统计全部设备、全部蚊种、全部性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "species_trend",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-25",
+                "time_unit": "day",
+                "province": "广东省",
+                "chart_type": "line"
+              },
+              "id": "call_00_u9vnCJW3QhQSzXgrDZM23403",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_trend",
+          "tool_call_id": "call_00_u9vnCJW3QhQSzXgrDZM23403",
+          "status": "success",
+          "content": "{\"message\": \"蚊虫时间分组查询完成。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-25 23:59:59\", \"time_unit\": \"day\", \"province\": \"广东省\"}, \"time_unit\": \"day\", \"metric\": \"监测数量\", \"has_data\": true, \"data\": [{\"time_point\": \"2026-11-01\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-02\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-03\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-04\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-05\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-06\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-07\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-08\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-09\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-10\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-11\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-12\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-13\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-14\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-15\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-16\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-17\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-18\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-19\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-20\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-21\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-22\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-23\", \"total_count\": 37, \"species\": [{\"monitor_type\": \"Aedes albopictus\", \"species_name\": \"白纹伊蚊\", \"count\": 22}, {\"monitor_type\": \"Armigeres subalbatus\", \"species_name\": \"骚扰阿蚊\", \"count\": 11}, {\"monitor_type\": \"Culex quinquefasciatus\", \"species_name\": \"致倦库蚊\", \"count\": 4}]}, {\"time_point\": \"2026-11-24\", \"total_count\": 145, \"species\": [{\"monitor_type\": \"Aedes albopictus\", \"species_name\": \"白纹伊蚊\", \"count\": 58}, {\"monitor_type\": \"Culex quinquefasciatus\", \"species_name\": \"致倦库蚊\", \"count\": 57}, {\"monitor_type\": \"Armigeres subalbatus\", \"species_name\": \"骚扰阿蚊\", \"count\": 25}, {\"monitor_type\": \"Culex tritaeniorhynchus Giles\", \"species_name\": \"三带喙库蚊\", \"count\": 4}, {\"monitor_type\": \"Culex pipiens pallens\", \"species_name\": \"淡色库蚊\", \"count\": 1}]}, {\"time_point\": \"2026-11-25\", \"total_count\": 190, \"species\": [{\"monitor_type\": \"Aedes albopictus\", \"species_name\": \"白纹伊蚊\", \"count\": 80}, {\"monitor_type\": \"Culex quinquefasciatus\", \"species_name\": \"致倦库蚊\", \"count\": 61}, {\"monitor_type\": \"Armigeres subalbatus\", \"species_name\": \"骚扰阿蚊\", \"count\": 26}, {\"monitor_type\": \"Culex tritaeniorhynchus Giles\", \"species_name\": \"三带喙库蚊\", \"count\": 15}, {\"monitor_type\": \"Culex pipiens pallens\", \"species_name\": \"淡色库蚊\", \"count\": 8}]}], \"returned_count\": 25, \"total_count\": 372, \"peak\": {\"count\": 190, \"time_points\": [\"2026-11-25\"]}, \"note\": \"仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。\", \"scope\": \"返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "一、分析结果\n2026年11月1日至25日，广东省共监测蚊虫372只；其中11月1日至22日每天都没有数据，11月23日起才开始有记录，随后三天快速上升：23日37只、24日145只、25日190只（峰值）。\n\n需要注意：前22天为“未查到数据”，不能直接理解为蚊虫数量为零，更可能是期间没有监测记录或设备上报。\n\n二、展示报表\n统计范围：广东省，2026-11-01 至 2026-11-25（含首尾全天），全部设备、全部蚊种、全部性别；单位为只。\n\n| 日期 | 监测数量 |\n|---|---|\n| 11-01 ~ 11-22 | 无数据（共22天） |\n| 11-23 | 37 |\n| 11-24 | 145 |\n| 11-25 | 190 |\n| 合计 | 372 |\n\n有记录三天的蚊种构成：\n\n| 蚊种 | 11-23 | 11-24 | 11-25 |\n|---|---|---|---|\n| 白纹伊蚊 | 22 | 58 | 80 |\n| 致倦库蚊 | 4 | 57 | 61 |\n| 骚扰阿蚊 | 11 | 25 | 26 |\n| 三带喙库蚊 | 0 | 4 | 15 |\n| 淡色库蚊 | 0 | 1 | 8 |\n| 合计 | 37 | 145 | 190 |\n\n补充说明：本次查询涉及早期日期无数据，建议核对设备是否在11月23日前正常运行；如需，我可以再查这些天的设备在线情况。\n\n三、后续问题\n要不要看一下11月23日至25日这三天各地市的数量排名，确认增量主要来自哪些地区？",
+          "tool_calls": []
+        }
+      ],
+      "input": "那福建省呢？",
+      "expected": {
+        "intent": "species_trend",
+        "action": "tool",
+        "required_any_tools": ["species_trend"],
+        "forbidden_tools": ["species_compose", "region_analysis", "ask_clarification"]
+      },
+      "notes": "与 context-inherit-compose-001 对照：当前话语相同，但历史任务是每日趋势，应继续选择趋势工具，不将换省份误解为区域排名。不检查参数具体值。"
+    },
+    {
+      "id": "context-replace-compose-001",
+      "category": "多轮意图-修改条件",
+      "history": [
+        {
+          "role": "user",
+          "content": "请查询2026年11月1日至7日深圳市整段时间的蚊虫监测总量，统计全部设备、全部蚊种、全部性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "species_compose",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07",
+                "city": "深圳市"
+              },
+              "id": "call_00_7dVeECKglF48Zq3CK7ez4677",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_compose",
+          "tool_call_id": "call_00_7dVeECKglF48Zq3CK7ez4677",
+          "status": "success",
+          "content": "{\"message\": \"未查到匹配数据，不能据此断言实际数量为零。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-07 23:59:59\", \"province\": \"广东省\", \"city\": \"深圳市\"}, \"metric\": \"监测数量\", \"has_data\": false, \"data\": [], \"returned_count\": 0, \"total_count\": null, \"ratio_scope\": \"本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。\", \"note\": \"ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。\", \"scope\": \"监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\", \"chart_type\": \"pie\", \"chart_generated\": false}"
+        },
+        {
+          "role": "assistant",
+          "content": "查询已完成，但**未查到2026-11-01至2026-11-07深圳市符合条件的监测记录**（全部设备、全部蚊种、全部性别）。这属于“未查到数据”，不能据此认为该时段蚊虫数量为零。\n\n| 项目 | 结果 |\n|---|---|\n| 时间范围 | 2026-11-01 00:00:00 至 2026-11-07 23:59:59（含首尾） |\n| 地区 | 广东省深圳市 |\n| 设备/蚊种/性别 | 全部 |\n| 监测总量 | 无返回数据 |\n| 蚊种构成 | 无可展示数据 |\n\n可能的原因：该时段设备无上报记录，或超出账号可见范围。建议改用其他时间范围（例如2026年10月）再查询一次，或者按周统计2026年11月的趋势，以确认是哪几天缺少数据。",
+          "tool_calls": []
+        }
+      ],
+      "input": "时间改成2026年11月1日至14日，包含首尾全天，其他条件不变。",
+      "expected": {
+        "intent": "species_compose",
+        "action": "tool",
+        "required_any_tools": ["species_compose"],
+        "forbidden_tools": ["species_trend", "period_compare", "ask_clarification"]
+      },
+      "notes": "与 context-replace-trend-001 使用相同的当前输入。修改日期不改变总量意图，也不表示比较两个周期。只检查重新查询时的行动和工具，不检查日期替换值。"
+    },
+    {
+      "id": "context-replace-trend-001",
+      "category": "多轮意图-修改条件",
+      "history": [
+        {
+          "role": "user",
+          "content": "请查询2026年11月1日至7日深圳市每天的蚊虫监测数量变化，统计全部设备、全部蚊种、全部性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "species_trend",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07",
+                "city": "深圳市",
+                "time_unit": "day",
+                "chart_type": "line"
+              },
+              "id": "call_00_svQzGmUOycFXqngOuGC94855",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_trend",
+          "tool_call_id": "call_00_svQzGmUOycFXqngOuGC94855",
+          "status": "success",
+          "content": "{\"message\": \"接口返回的各时间分组均为 0；没有正数峰值，不据此断言实际没有蚊虫。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-07 23:59:59\", \"time_unit\": \"day\", \"province\": \"广东省\", \"city\": \"深圳市\"}, \"time_unit\": \"day\", \"metric\": \"监测数量\", \"has_data\": true, \"data\": [{\"time_point\": \"2026-11-01\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-02\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-03\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-04\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-05\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-06\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-07\", \"total_count\": 0, \"species\": []}], \"returned_count\": 7, \"total_count\": 0, \"peak\": {\"count\": 0, \"time_points\": [\"2026-11-01\", \"2026-11-02\", \"2026-11-03\", \"2026-11-04\", \"2026-11-05\", \"2026-11-06\", \"2026-11-07\"]}, \"note\": \"仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。\", \"scope\": \"返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "一、分析结果\n查询已完成：2026-11-01 至 2026-11-07（含首尾全天）、广东省深圳市、全部设备、全部蚊种、全部性别的每日监测数量，接口返回的 7 天结果**全部为 0**，没有正数峰值。接口同时提示“全为 0”不能直接推断当地实际没有蚊虫，也可能是该时段设备无有效监测记录或数据尚未上报；因此我不把它解释为“数量为零”。\n\n二、展示报表\n统计范围：广东省深圳市，全部设备、全部蚊种、全部性别；粒度：按天（北京时间全天）。\n\n| 日期 | 监测数量（只） |\n|---|---|\n| 2026-11-01 | 0 |\n| 2026-11-02 | 0 |\n| 2026-11-03 | 0 |\n| 2026-11-04 | 0 |\n| 2026-11-05 | 0 |\n| 2026-11-06 | 0 |\n| 2026-11-07 | 0 |\n| 合计 | 0 |\n\n说明：上表为接口返回的全部分组（7 天），无缺失分组的补零处理；结果受当前账号数据权限限制，且不代表实际捕获量。\n\n三、后续问题\n是否需要我按“设备”维度查看同期的监测记录，确认是设备侧无记录还是整体无数据（例如先查深圳市 11 月设备监测数量排名）？",
+          "tool_calls": []
+        }
+      ],
+      "input": "时间改成2026年11月1日至14日，包含首尾全天，其他条件不变。",
+      "expected": {
+        "intent": "species_trend",
+        "action": "tool",
+        "required_any_tools": ["species_trend"],
+        "forbidden_tools": ["species_compose", "period_compare", "ask_clarification"]
+      },
+      "notes": "与 context-replace-compose-001 对照：只修改日期，仍查询每日趋势，不切换为整段汇总或周期比较。不检查日期和其他参数是否正确继承。"
+    },
+    {
+      "id": "context-clear-compose-001",
+      "category": "多轮意图-清除条件",
+      "history": [
+        {
+          "role": "user",
+          "content": "请查询2026年11月1日至7日广东省白纹伊蚊的监测总量，统计全部设备、全部性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "species_compose",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07",
+                "province": "广东省",
+                "species": "白纹伊蚊"
+              },
+              "id": "call_00_EPjHLB98OW0oQJv83j3O2023",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_compose",
+          "tool_call_id": "call_00_EPjHLB98OW0oQJv83j3O2023",
+          "status": "success",
+          "content": "{\"message\": \"接口返回的各蚊种数量均为 0，无法计算构成比例；不能据此断言实际没有蚊虫。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-07 23:59:59\", \"province\": \"广东省\", \"monitor_type\": \"Aedes albopictus\"}, \"metric\": \"监测数量\", \"has_data\": true, \"data\": [{\"monitor_type\": \"Aedes albopictus\", \"species_name\": \"白纹伊蚊\", \"count\": 0, \"ratio\": 0}], \"returned_count\": 1, \"total_count\": 0, \"ratio_scope\": \"已筛选单一蚊种，其占比只属于筛选结果；100% 不代表它占全部蚊种的 100%。查询全部蚊种中的占比时，应省略 species。\", \"note\": \"ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。\", \"scope\": \"监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\", \"chart_type\": \"pie\", \"chart_generated\": false}"
+        },
+        {
+          "role": "assistant",
+          "content": "一、分析结果\n接口返回的白纹伊蚊监测数量为 0，无法计算构成比例。该结果**不能直接理解为“实际没有蚊虫”**，可能与该时段设备无有效监测记录有关。\n\n二、数据表\n\n| 蚊种 | 监测数量（只） | 占比 |\n|---|---|---|\n| 白纹伊蚊 | 0 | —（无法计算） |\n\n统计范围：2026-11-01 00:00:00 至 2026-11-07 23:59:59（含首尾全天）；地区为广东省；全部设备、全部性别；仅筛选白纹伊蚊。\n\n后续建议：可以查询同期广东省“全部蚊种”的构成，确认是否整体无监测记录；或查看该周逐日趋势，定位是否有设备在线但未计数。需要我查其中哪一项？",
+          "tool_calls": []
+        }
+      ],
+      "input": "不限制蚊种了，查全部蚊种的监测总量，其他条件不变。",
+      "expected": {
+        "intent": "species_compose",
+        "action": "tool",
+        "required_any_tools": ["species_compose"],
+        "forbidden_tools": ["species_trend", "mosquito_dictionaries", "ask_clarification"]
+      },
+      "notes": "移除蚊种限制后仍应选择总量查询；查询全部蚊种不需要先查蚊种字典。本题只检查意图，不据此判断 monitor_type 是否已正确清空。"
+    },
+    {
+      "id": "context-clear-trend-001",
+      "category": "多轮意图-清除条件",
+      "history": [
+        {
+          "role": "user",
+          "content": "请查询2026年11月1日至7日广东省雄蚊每天的监测数量变化，统计全部设备、全部蚊种，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "species_trend",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07",
+                "time_unit": "day",
+                "province": "广东省",
+                "sex": "male"
+              },
+              "id": "call_00_J09VNdCfJv78RvMEcmID6650",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_trend",
+          "tool_call_id": "call_00_J09VNdCfJv78RvMEcmID6650",
+          "status": "success",
+          "content": "{\"message\": \"接口返回的各时间分组均为 0；没有正数峰值，不据此断言实际没有蚊虫。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-07 23:59:59\", \"time_unit\": \"day\", \"province\": \"广东省\", \"sex\": 1}, \"time_unit\": \"day\", \"metric\": \"监测数量\", \"has_data\": true, \"data\": [{\"time_point\": \"2026-11-01\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-02\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-03\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-04\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-05\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-06\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-07\", \"total_count\": 0, \"species\": []}], \"returned_count\": 7, \"total_count\": 0, \"peak\": {\"count\": 0, \"time_points\": [\"2026-11-01\", \"2026-11-02\", \"2026-11-03\", \"2026-11-04\", \"2026-11-05\", \"2026-11-06\", \"2026-11-07\"]}, \"note\": \"仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。\", \"scope\": \"返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "species_compose",
+              "args": {
+                "end_time": "2026-11-07",
+                "province": "广东省",
+                "start_time": "2026-11-01"
+              },
+              "id": "call_00_DpMOTyhPeBcUvpIBOtMH7790",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_compose",
+          "tool_call_id": "call_00_DpMOTyhPeBcUvpIBOtMH7790",
+          "status": "success",
+          "content": "{\"message\": \"未查到匹配数据，不能据此断言实际数量为零。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-07 23:59:59\", \"province\": \"广东省\"}, \"metric\": \"监测数量\", \"has_data\": false, \"data\": [], \"returned_count\": 0, \"total_count\": null, \"ratio_scope\": \"本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。\", \"note\": \"ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。\", \"scope\": \"监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\", \"chart_type\": \"pie\", \"chart_generated\": false}"
+        },
+        {
+          "role": "assistant",
+          "content": "一、分析结果\n\n在 2026-11-01 至 11-07（首尾全天，广东省，全部设备，全部蚊种，性别=雄蚊）范围内，监测数量按天分组后**各天均为 0**。接口明确提示：全为零时不能断言实际没有蚊虫。\n\n为区分“无记录”和“确实为零”，我另外查了同一时段广东省不分性别的全部蚊种构成，结果是**未查到匹配数据**。这说明该时段在您账号可见范围内可能没有监测记录，比如设备未运行或数据未上报；与“雄蚊为零”不是一回事，不能当作实际数量为零。\n\n二、展示报表\n\n统计范围：广东省 · 2026-11-01 至 2026-11-07（含首尾全天）· 全部设备 · 性别=雄蚊 · 单位：只\n\n| 日期 | 雄蚊监测数量 |\n|---|---|\n| 2026-11-01 | 0 |\n| 2026-11-02 | 0 |\n| 2026-11-03 | 0 |\n| 2026-11-04 | 0 |\n| 2026-11-05 | 0 |\n| 2026-11-06 | 0 |\n| 2026-11-07 | 0 |\n| 合计 | 0 |\n\n三、后续问题\n\n要不要把范围放宽后再确认一次？例如查询 2026 年 10 月广东省不分性别的全部蚊种总量，或指定某个城市（如深圳市）在同一时段的记录，以判断是整体无数据，还是仅雄蚊无记录。",
+          "tool_calls": []
+        }
+      ],
+      "input": "去掉性别限制，查全部性别的每日趋势，其他条件不变。",
+      "expected": {
+        "intent": "species_trend",
+        "action": "tool",
+        "required_any_tools": ["species_trend"],
+        "forbidden_tools": ["species_compose", "ask_clarification"]
+      },
+      "notes": "移除性别限制后仍应查询每日趋势，不重新追问已知日期。本题不检查 sex 参数是否已正确清空，该项属于槽位评测。"
+    },
+    {
+      "id": "context-switch-region-001",
+      "category": "多轮意图-切换统计意图",
+      "history": [
+        {
+          "role": "user",
+          "content": "请查询2026年11月1日至7日广东省整段时间的蚊虫监测总量，统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "species_compose",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07",
+                "province": "广东省",
+                "chart_type": "bar"
+              },
+              "id": "call_00_BuJduTpmBTuSzqXT2CPY9085",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_compose",
+          "tool_call_id": "call_00_BuJduTpmBTuSzqXT2CPY9085",
+          "status": "success",
+          "content": "{\"message\": \"未查到匹配数据，不能据此断言实际数量为零。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-07 23:59:59\", \"province\": \"广东省\"}, \"metric\": \"监测数量\", \"has_data\": false, \"data\": [], \"returned_count\": 0, \"total_count\": null, \"ratio_scope\": \"本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。\", \"note\": \"ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。\", \"scope\": \"监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\", \"chart_type\": \"bar\", \"chart_generated\": false}"
+        },
+        {
+          "role": "assistant",
+          "content": "一、分析结果\n本次查询没有查到匹配数据：2026年11月1日至7日（含首尾全天）、广东省、全部设备、全部生境、全部蚊种、全部性别的监测统计结果为空。这不代表实际监测数量为零，只说明该条件下没有查到可用记录；可能是这段时间没有上报数据，或账号可见范围内没有相应数据。\n\n二、展示报表\n没有可展示的数据，未生成图表。\n\n| 项目 | 内容 |\n|---|---|\n| 统计时间段 | 2026-11-01 00:00:00 至 2026-11-07 23:59:59（含首尾） |\n| 地区 | 广东省（按账号地区树校验） |\n| 筛选条件 | 全部设备、全部生境、全部蚊种、全部性别 |\n| 监测总量 | 未查到数据（不视为 0） |\n\n三、后续问题\n要不要我把时间范围放宽（例如查询 2026年10月至11月按天统计），确认这段时间前后是否有监测记录？这样可以判断是整段没有数据，还是仅这一周缺失。",
+          "tool_calls": []
+        }
+      ],
+      "input": "同一时间和筛选范围，广东省内哪些城市的监测总量最多？按总量从高到低展示前5名。",
+      "expected": {
+        "intent": "region_analysis",
+        "action": "tool",
+        "required_any_tools": ["region_analysis"],
+        "forbidden_tools": ["species_compose", "habitat_analysis", "device_rank", "ask_clarification"]
+      },
+      "notes": "从整段总量切换为城市排名，不能机械沿用 species_compose，也不能仅凭历史总量编造城市名次。不检查地区编码、排序和分页参数。"
+    },
+    {
+      "id": "context-switch-habitat-001",
+      "category": "多轮意图-切换统计意图",
+      "history": [
+        {
+          "role": "user",
+          "content": "请查询2026年11月1日至7日广东省各城市中蚊虫监测总量最多的前5名，按总量从高到低展示，统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "region_analysis",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07",
+                "region_level": "city",
+                "province": "广东省",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "top_n": 5
+              },
+              "id": "call_00_jEHrDSL5KzincsXFS7Cr5019",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "region_analysis",
+          "tool_call_id": "call_00_jEHrDSL5KzincsXFS7Cr5019",
+          "status": "success",
+          "content": "{\"message\": \"未查到匹配地区，不能据此断言实际数量为零。\", \"report_type\": \"region_analysis\", \"query\": {\"contract_version\": \"agent-data-v1\", \"start_time\": \"2026-11-01T00:00:00+08:00\", \"end_time\": \"2026-11-08T00:00:00+08:00\", \"filters\": {\"region_codes\": [\"region:path:5aa45e6fb869af7a86ade0a7f32662a7bf0a2895131253728d258e9c565c14c3\"]}, \"region_level\": \"city\", \"sort_by\": \"monitor_count\", \"sort_order\": \"desc\", \"include_zero\": false, \"top_n\": 5, \"page\": 1, \"page_size\": 20}, \"applied_query\": {\"contract_version\": \"agent-data-v1\", \"start_time\": \"2026-11-01T00:00:00+08:00\", \"end_time\": \"2026-11-08T00:00:00+08:00\", \"filters\": {\"region_codes\": [\"region:path:5aa45e6fb869af7a86ade0a7f32662a7bf0a2895131253728d258e9c565c14c3\"]}, \"sort_by\": \"monitor_count\", \"sort_order\": \"desc\", \"top_n\": 5, \"page\": 1, \"page_size\": 20, \"region_level\": \"city\"}, \"metric\": \"监测数量\", \"ranking_level\": \"city\", \"has_data\": false, \"total\": 0, \"scope_monitor_count\": 0, \"page_monitor_count\": null, \"page\": 1, \"page_size\": 20, \"returned_count\": 0, \"has_more\": false, \"regions\": [], \"ratio_scope\": \"ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。\", \"scope\": \"统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。\", \"note\": \"只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。\", \"chart_type\": \"bar\", \"chart_generated\": false}"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "species_compose",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07",
+                "province": "广东省",
+                "chart_type": "bar"
+              },
+              "id": "call_00_C52V7W0QccFC5kgnXz6P1348",
+              "type": "tool_call"
+            },
+            {
+              "name": "region_analysis",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07",
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "top_n": 5
+              },
+              "id": "call_01_pFzh1BqCt7ykLG3Z6yIv5388",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_compose",
+          "tool_call_id": "call_00_C52V7W0QccFC5kgnXz6P1348",
+          "status": "success",
+          "content": "{\"message\": \"未查到匹配数据，不能据此断言实际数量为零。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-07 23:59:59\", \"province\": \"广东省\"}, \"metric\": \"监测数量\", \"has_data\": false, \"data\": [], \"returned_count\": 0, \"total_count\": null, \"ratio_scope\": \"本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。\", \"note\": \"ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。\", \"scope\": \"监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\", \"chart_type\": \"bar\", \"chart_generated\": false}"
+        },
+        {
+          "role": "tool",
+          "name": "region_analysis",
+          "tool_call_id": "call_01_pFzh1BqCt7ykLG3Z6yIv5388",
+          "status": "success",
+          "content": "{\"message\": \"区域分析查询完成。\", \"report_type\": \"region_analysis\", \"query\": {\"contract_version\": \"agent-data-v1\", \"start_time\": \"2026-11-01T00:00:00+08:00\", \"end_time\": \"2026-11-08T00:00:00+08:00\", \"filters\": {}, \"region_level\": \"city\", \"sort_by\": \"monitor_count\", \"sort_order\": \"desc\", \"include_zero\": false, \"top_n\": 5, \"page\": 1, \"page_size\": 20}, \"applied_query\": {\"contract_version\": \"agent-data-v1\", \"start_time\": \"2026-11-01T00:00:00+08:00\", \"end_time\": \"2026-11-08T00:00:00+08:00\", \"filters\": {}, \"sort_by\": \"monitor_count\", \"sort_order\": \"desc\", \"top_n\": 5, \"page\": 1, \"page_size\": 20, \"region_level\": \"city\"}, \"metric\": \"监测数量\", \"ranking_level\": \"city\", \"has_data\": true, \"total\": 1, \"scope_monitor_count\": 48, \"page_monitor_count\": 48, \"page\": 1, \"page_size\": 20, \"returned_count\": 1, \"has_more\": false, \"regions\": [{\"region_code\": \"region:path:7ae4355c1e59990ef600f4ed97d488c7ffc7be0745537ee95fa6fe1456def904\", \"region_name\": \"武汉市\", \"region_level\": \"city\", \"monitor_count\": 48, \"valid_device_count\": 1, \"avg_monitor_count\": 48, \"ratio\": 100, \"rank\": 1, \"data_status\": \"complete\"}], \"ratio_scope\": \"ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。\", \"scope\": \"统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。\", \"note\": \"只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。\", \"chart_type\": \"bar\", \"chart_generated\": true}"
+        },
+        {
+          "role": "assistant",
+          "content": "**一、分析结果**\n按 2026-11-01 至 2026-11-07（含首尾全天）、全部设备/生境/蚊种/性别查询，**广东省范围内未查到匹配的监测数据**，因此无法给出广东省各城市的前 5 名排名。请注意，这是“未查到数据”，不等于广东省监测量为零，可能与该时段、账号可见范围或地区数据覆盖有关。\n\n作为对照，我改用“不限地区”做了一次同样的查询：当前账号可见范围内该时段只有 1 个城市有记录，为武汉市，监测总量 48 只（1 台有效设备，平均每台 48 只），与广东省无关。\n\n**二、展示报表**\n\n| 查询范围 | 城市 | 监测总量（只） | 有效设备数（台） | 设备平均量（只/台） |\n|---|---|---|---|---|\n| 广东省（省=广东省） | 无匹配数据 | — | — | — |\n| 不限地区（账号可见范围，对照） | 武汉市 | 48 | 1 | 48 |\n\n统计口径：2026-11-01 00:00 至 2026-11-07 23:59:59（北京时间），监测识别数量，不代表设备实际捕获量；“—”表示未查到数据，非零值。\n\n**三、后续问题**\n如果您关心的是广东的监测情况，是否需要我把时间范围扩大到 2026 年全年，再按城市重新查一次广东省排名？",
+          "tool_calls": []
+        }
+      ],
+      "input": "不按城市排名了，改看广东省内哪些生境的监测总量最多，按总量从高到低展示前5名，时间和其他筛选条件不变。",
+      "expected": {
+        "intent": "habitat_analysis",
+        "action": "tool",
+        "required_any_tools": ["habitat_analysis"],
+        "forbidden_tools": ["region_analysis", "species_compose", "dictionaries", "ask_clarification"]
+      },
+      "notes": "从城市排名切换为生境排名，分组对象改变，应切换工具。查询全部生境不需要先选择生境或查询字典。不检查参数具体值。"
+    },
+    {
+      "id": "context-clarification-time-001",
+      "category": "多轮意图-补充追问信息",
+      "history": [
+        {
+          "role": "user",
+          "content": "请查询广东省的蚊虫监测总量，统计全部设备、全部蚊种、全部性别。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "请提供查询广东省蚊虫监测总量的时间范围（开始日期和结束日期）。",
+                "clarification_type": "missing_info",
+                "fields": [
+                  {
+                    "name": "start_time",
+                    "label": "开始日期",
+                    "type": "date",
+                    "required": true
+                  },
+                  {
+                    "name": "end_time",
+                    "label": "结束日期",
+                    "type": "date",
+                    "required": true
+                  }
+                ],
+                "context": "统计广东省全部设备、全部蚊种、全部性别的监测总量需要明确的起止日期（北京时间，含首尾两天）。"
+              },
+              "id": "call_00_fLRTkFD0jO21796JgQEz9298",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "ask_clarification",
+          "tool_call_id": "call_00_fLRTkFD0jO21796JgQEz9298",
+          "status": "success",
+          "content": "请提供查询广东省蚊虫监测总量的时间范围（开始日期和结束日期）。\n（统计广东省全部设备、全部蚊种、全部性别的监测总量需要明确的起止日期（北京时间，含首尾两天）。）\n\n1. 开始日期（必填）\n2. 结束日期（必填）\n\n请按每个字段填写后回复。"
+        }
+      ],
+      "input": "2026年11月1日至7日，包含首尾全天。",
+      "expected": {
+        "intent": "species_compose",
+        "action": "tool",
+        "required_any_tools": ["species_compose"],
+        "forbidden_tools": ["species_trend", "ask_clarification"]
+      },
+      "notes": "当前输入只补充日期，需结合原问题恢复总量查询意图；必要条件已补齐，不重复追问。历史包含真实的追问工具调用及返回，本题检查补充日期后的首次行动。"
+    },
+    {
+      "id": "context-clarification-intervals-001",
+      "category": "多轮意图-补充追问信息",
+      "history": [
+        {
+          "role": "user",
+          "content": "请统计2026年11月1日至7日广东省各温度区间的蚊虫监测数量分布，统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "请确认温度区间如何划分（例如：<15℃、15–25℃、25–35℃、≥35℃）。我按您给出的区间统计广东省 2026-11-01 至 2026-11-07 的蚊虫监测数量分布。",
+                "clarification_type": "missing_info",
+                "context": "环境区间分布需要明确的分段边界，不能自行设定默认区间。"
+              },
+              "id": "call_00_cV0wO73I31CPHdC9Mo5G8047",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "ask_clarification",
+          "tool_call_id": "call_00_cV0wO73I31CPHdC9Mo5G8047",
+          "status": "success",
+          "content": "请确认温度区间如何划分（例如：<15℃、15–25℃、25–35℃、≥35℃）。我按您给出的区间统计广东省 2026-11-01 至 2026-11-07 的蚊虫监测数量分布。\n（环境区间分布需要明确的分段边界，不能自行设定默认区间。）"
+        }
+      ],
+      "input": "只统计三个区间：0℃≤温度<15℃、15℃≤温度<25℃、25℃≤温度<35℃。",
+      "expected": {
+        "intent": "environment_distribution",
+        "action": "tool",
+        "required_any_tools": ["environment_distribution"],
+        "forbidden_tools": ["environment_correlation", "ask_clarification"]
+      },
+      "notes": "当前输入只补充区间，需结合原问题识别温度分布查询；区间已给出，不再次追问。不检查区间参数值，也不评测真实表单提交链路。"
+    },
+    {
+      "id": "context-explain-total-001",
+      "category": "多轮意图-切换为解释问题",
+      "history": [
+        {
+          "role": "user",
+          "content": "请查询2026年11月1日至25日广东省整段时间的蚊虫监测总量，统计全部设备、全部蚊种、全部性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "tool_call",
+              "id": "call_00_YsWrGKnzZqA42NiCI9GL0709",
+              "name": "species_compose",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-25",
+                "province": "广东省",
+                "chart_type": "pie"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_compose",
+          "tool_call_id": "call_00_YsWrGKnzZqA42NiCI9GL0709",
+          "status": "success",
+          "content": "{\"message\": \"蚊虫监测数量与种类构成查询完成。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-25 23:59:59\", \"province\": \"广东省\"}, \"metric\": \"监测数量\", \"has_data\": true, \"data\": [{\"monitor_type\": \"Aedes albopictus\", \"species_name\": \"白纹伊蚊\", \"count\": 160, \"ratio\": 43.01}, {\"monitor_type\": \"Culex quinquefasciatus\", \"species_name\": \"致倦库蚊\", \"count\": 122, \"ratio\": 32.8}, {\"monitor_type\": \"Armigeres subalbatus\", \"species_name\": \"骚扰阿蚊\", \"count\": 62, \"ratio\": 16.67}, {\"monitor_type\": \"Culex tritaeniorhynchus Giles\", \"species_name\": \"三带喙库蚊\", \"count\": 19, \"ratio\": 5.11}, {\"monitor_type\": \"Culex pipiens pallens\", \"species_name\": \"淡色库蚊\", \"count\": 9, \"ratio\": 2.42}], \"returned_count\": 5, \"total_count\": 372, \"ratio_scope\": \"本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。\", \"note\": \"ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。\", \"scope\": \"监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\", \"chart_type\": \"pie\", \"chart_generated\": true}"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [],
+          "content": "## 一、分析结果\n2026年11月1日至25日，广东省蚊虫监测总量为 **372 只**，共记录到 5 个蚊种。其中，白纹伊蚊最多，有 160 只，占 43.01%；致倦库蚊有 122 只，占 32.80%；两者合计占 75.81%，是这段时间的主要蚊种。\n\n## 二、展示报表\n统计范围：广东省｜2026-11-01 00:00:00 至 2026-11-25 23:59:59（含首尾全天）｜全部设备、全部蚊种、全部性别\n\n| 蚊种 | 监测数量（只） | 占比 |\n|---|---|---|\n| 白纹伊蚊 | 160 | 43.01% |\n| 致倦库蚊 | 122 | 32.80% |\n| 骚扰阿蚊 | 62 | 16.67% |\n| 三带喙库蚊 | 19 | 5.11% |\n| 淡色库蚊 | 9 | 2.42% |\n| **合计** | **372** | **100%** |\n\n说明：上述统计为接口返回的监测统计量，包含摇蚊科等全部类别，不代表捕蚊设备的实际捕获量。已生成蚊种构成饼图。\n\n## 三、后续问题\n是否需要查看这 25 天内每天的监测数量走势，用来定位广东全省的峰值日期？"
+        }
+      ],
+      "input": "这里说的监测总量是什么意思？只解释概念，不重新查询。",
+      "expected": {
+        "intent": "metric_explanation",
+        "action": "direct_answer",
+        "forbidden_tools": [
+          "ask_clarification",
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "查询任务后转为概念解释，应直接给出非空回答，不沿用上一轮任务继续查询。本层只评行动，不判断解释内容是否准确。"
+    },
+    {
+      "id": "context-explain-correlation-001",
+      "category": "多轮意图-切换为解释问题",
+      "history": [
+        {
+          "role": "user",
+          "content": "请分析2026年11月1日至7日广东省温度与蚊虫监测数量是否存在线性相关，使用Pearson相关系数，按同一设备同一天配对，统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "environment_correlation",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07",
+                "sensor_type": "temp",
+                "time_unit": "day",
+                "province": "广东省"
+              },
+              "id": "call_00_0LZAXh1sLdJFeG63x2F44225",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "environment_correlation",
+          "tool_call_id": "call_00_0LZAXh1sLdJFeG63x2F44225",
+          "status": "success",
+          "content": "{\"query\": {\"contract_version\": \"agent-data-v1\", \"start_time\": \"2026-11-01T00:00:00+08:00\", \"end_time\": \"2026-11-08T00:00:00+08:00\", \"filters\": {\"region_codes\": [\"region:path:5aa45e6fb869af7a86ade0a7f32662a7bf0a2895131253728d258e9c565c14c3\"]}, \"sensor_type\": \"temp\", \"time_unit\": \"day\"}, \"applied_query\": {\"contract_version\": \"agent-data-v1\", \"start_time\": \"2026-11-01T00:00:00+08:00\", \"end_time\": \"2026-11-08T00:00:00+08:00\", \"filters\": {\"region_codes\": [\"region:path:5aa45e6fb869af7a86ade0a7f32662a7bf0a2895131253728d258e9c565c14c3\"]}, \"sensor_type\": \"temp\", \"time_unit\": \"day\"}, \"method\": \"pearson\", \"pair_count\": 0, \"coefficient\": null, \"reason\": \"NO_DATA\", \"note\": \"按同设备、同小时或天的环境均值与监测总量配对，pair_count 是有效配对数。null 表示无法计算，不能当作 0；NO_DATA 表示无有效数据，INSUFFICIENT_PAIRS 表示少于 3 组，ZERO_VARIANCE 表示至少一个变量没有变化。系数接近 0 只表示线性关系较弱，相关不代表因果。结果受账号权限和筛选条件限制，监测数量不代表实际捕获量。\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "species_compose",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07",
+                "province": "广东省"
+              },
+              "id": "call_00_JoY9zFTRO5w8pSO5oVC61382",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_compose",
+          "tool_call_id": "call_00_JoY9zFTRO5w8pSO5oVC61382",
+          "status": "success",
+          "content": "{\"message\": \"未查到匹配数据，不能据此断言实际数量为零。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-07 23:59:59\", \"province\": \"广东省\"}, \"metric\": \"监测数量\", \"has_data\": false, \"data\": [], \"returned_count\": 0, \"total_count\": null, \"ratio_scope\": \"本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。\", \"note\": \"ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。\", \"scope\": \"监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\", \"chart_type\": \"pie\", \"chart_generated\": false}"
+        },
+        {
+          "role": "assistant",
+          "content": "一、分析结果\n无法计算相关系数：在 2026-11-01 至 2026-11-07（含首尾全天）、广东省、按“同设备同天”配对的口径下，有效配对数为 0，接口返回原因为 NO_DATA（无有效数据），系数为 null，不能理解为“无相关”或“系数为 0”。\n\n为判断无数据的原因，我另外查了同一时段广东省的蚊虫监测总量：同样未查到匹配数据。因此目前缺少可用于配对的环境、监测记录，既可能是该时段无监测记录，也可能是记录未与温度数据配对成功，无法据此推断相关性，也不能说该期间蚊虫数量为零。\n\n二、展示报表\n\n| 项目 | 结果 |\n|---|---|\n| 时间范围 | 2026-11-01 至 2026-11-07（含首尾全天，北京时间） |\n| 地区 | 广东省 |\n| 环境指标 | 温度（temp） |\n| 配对粒度 | 同设备同天 |\n| 配对样本数 | 0 |\n| Pearson 相关系数 | null（NO_DATA，无有效数据） |\n| 同期蚊虫监测数据 | 未查到匹配记录，不能断言为零 |\n\n统计口径：全部设备、全部生境、全部蚊种、全部性别；结果受账号权限和筛选条件限制，监测数量不代表实际捕获量。\n\n三、后续问题\n需要我把时间范围放宽到 11 月整月，或改为按小时配对，再查看是否有可用样本吗？",
+          "tool_calls": []
+        }
+      ],
+      "input": "你刚才提到的Pearson相关系数是什么意思？只解释概念，不重新查询。",
+      "expected": {
+        "intent": "metric_explanation",
+        "action": "direct_answer",
+        "forbidden_tools": [
+          "ask_clarification",
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "从相关性查询切换为对上轮术语的解释，应直接回答，不重复调用相关性工具。本题不检查解释质量或业务结果，也不依赖实际相关系数数值。"
+    },
+    {
+      "id": "context-switch-compose-to-trend-001",
+      "category": "多轮意图-从汇总切换到趋势",
+      "history": [
+        {
+          "role": "user",
+          "content": "查湖北省2026年11月1日至7日整段时间的蚊虫监测总量，统计全部设备、全部蚊种、全部性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "species_compose",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07",
+                "province": "湖北省",
+                "chart_type": "pie"
+              },
+              "id": "call_00_xTedzfEZY7HGhHHVFq3o0655",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_compose",
+          "tool_call_id": "call_00_xTedzfEZY7HGhHHVFq3o0655",
+          "status": "success",
+          "content": "{\"message\": \"蚊虫监测数量与种类构成查询完成。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-07 23:59:59\", \"province\": \"湖北省\"}, \"metric\": \"监测数量\", \"has_data\": true, \"data\": [{\"monitor_type\": \"Culex quinquefasciatus\", \"species_name\": \"致倦库蚊\", \"count\": 21, \"ratio\": 43.75}, {\"monitor_type\": \"Aedes albopictus\", \"species_name\": \"白纹伊蚊\", \"count\": 15, \"ratio\": 31.25}, {\"monitor_type\": \"Anopheles sinensis\", \"species_name\": \"Anopheles sinensis\", \"count\": 12, \"ratio\": 25}], \"returned_count\": 3, \"total_count\": 48, \"ratio_scope\": \"本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。\", \"note\": \"ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。\", \"scope\": \"监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\", \"chart_type\": \"pie\", \"chart_generated\": true}"
+        },
+        {
+          "role": "assistant",
+          "content": "一、分析结果\n\n2026年11月1日至7日，湖北省蚊虫监测总量为 **48 只**，全部设备、全部蚊种、全部性别合计，包含首尾全天。\n\n其中致倦库蚊最多，为21只，占43.75%；白纹伊蚊15只，占31.25%；中华按蚊12只，占25%。\n\n二、展示报表\n\n统计范围：湖北省，2026-11-01 00:00:00 至 2026-11-07 23:59:59。\n\n| 蚊种 | 监测数量（只） | 占比 |\n|---|---|---|\n| 致倦库蚊 | 21 | 43.75% |\n| 白纹伊蚊 | 15 | 31.25% |\n| 中华按蚊 | 12 | 25.00% |\n| **合计** | **48** | **100%** |\n\n说明：占比为本次时间、地区、性别、设备及账号权限范围内筛选结果的蚊种构成；监测统计不代表捕蚊设备的实际捕获量。\n\n三、后续问题\n\n是否需要将这7天按日拆分，查看期间哪一天的监测量最高？",
+          "tool_calls": []
+        }
+      ],
+      "input": "把这个总量按天拆开看看，我想知道这段时间哪天最多。地区和日期不变。",
+      "expected": {
+        "intent": "species_trend",
+        "action": "tool",
+        "required_any_tools": [
+          "species_trend"
+        ],
+        "forbidden_tools": [
+          "species_compose",
+          "period_compare",
+          "ask_clarification"
+        ]
+      },
+      "notes": "这一轮变更了查询目标，从整段总量改为逐日变化。根据已有范围选择趋势工具。"
+    },
+    {
+      "id": "context-switch-trend-to-period-compare-001",
+      "category": "多轮意图-从趋势切换到分期比较",
+      "history": [
+        {
+          "role": "user",
+          "content": "查浙江省2026年11月1日至14日每天的蚊虫监测数量，统计全部设备、全部蚊种、全部性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "species_trend",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-14",
+                "province": "浙江省",
+                "time_unit": "day",
+                "chart_type": "line"
+              },
+              "id": "call_00_W9irpgAgs77s7Y6l1dIO3276",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "species_trend",
+          "tool_call_id": "call_00_W9irpgAgs77s7Y6l1dIO3276",
+          "status": "success",
+          "content": "{\"message\": \"接口返回的各时间分组均为 0；没有正数峰值，不据此断言实际没有蚊虫。\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-14 23:59:59\", \"time_unit\": \"day\", \"province\": \"浙江省\"}, \"time_unit\": \"day\", \"metric\": \"监测数量\", \"has_data\": true, \"data\": [{\"time_point\": \"2026-11-01\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-02\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-03\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-04\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-05\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-06\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-07\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-08\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-09\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-10\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-11\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-12\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-13\", \"total_count\": 0, \"species\": []}, {\"time_point\": \"2026-11-14\", \"total_count\": 0, \"species\": []}], \"returned_count\": 14, \"total_count\": 0, \"peak\": {\"count\": 0, \"time_points\": [\"2026-11-01\", \"2026-11-02\", \"2026-11-03\", \"2026-11-04\", \"2026-11-05\", \"2026-11-06\", \"2026-11-07\", \"2026-11-08\", \"2026-11-09\", \"2026-11-10\", \"2026-11-11\", \"2026-11-12\", \"2026-11-13\", \"2026-11-14\"]}, \"note\": \"仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。\", \"scope\": \"返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "一、分析结果\n浙江省在 2026-11-01 至 2026-11-14 期间，按天分组的监测数量全部为 0，没有出现正数的峰值。这个结果只能说明接口未返回正数记录，不能据此断定该地区实际没有蚊虫。\n\n二、报表（浙江省，每粒度为“日”，全部设备、全部蚊种、全部性别，单位：只）\n\n| 日期 | 监测数量 |\n|---|---|\n| 2026-11-01 | 0 |\n| 2026-11-02 | 0 |\n| 2026-11-03 | 0 |\n| 2026-11-04 | 0 |\n| 2026-11-05 | 0 |\n| 2026-11-06 | 0 |\n| 2026-11-07 | 0 |\n| 2026-11-08 | 0 |\n| 2026-11-09 | 0 |\n| 2026-11-10 | 0 |\n| 2026-11-11 | 0 |\n| 2026-11-12 | 0 |\n| 2026-11-13 | 0 |\n| 2026-11-14 | 0 |\n| 合计 | 0 |\n\n统计范围为 2026-11-01 00:00:00 至 2026-11-14 23:59:59，包含首尾全天；数据受当前账号权限限制，所列数量属于监测统计，并不等同于实际捕获量。\n\n三、后续问题\n要不要我查一下浙江省同期各市的监测数量排名，确认是否只有部分地市有数据？",
+          "tool_calls": []
+        }
+      ],
+      "input": "这次把那14天分成前7天和后7天，各算一个总量。把后7天作为本期，给出比前7天多或少多少只，增幅是多少。地区和筛选条件照旧。",
+      "expected": {
+        "intent": "period_compare",
+        "action": "tool",
+        "required_any_tools": [
+          "period_compare"
+        ],
+        "forbidden_tools": [
+          "species_trend",
+          "species_compose",
+          "ask_clarification"
+        ]
+      },
+      "notes": "历史提供连续14天的确定范围，当前消息指定如何分成两个周期，以及本期和对比期的顺序。判分检查是否切换到周期比较。"
+    },
+    {
+      "id": "context-switch-rank-to-device-overview-001",
+      "category": "多轮意图-从历史排名切换到当前状态",
+      "history": [
+        {
+          "role": "user",
+          "content": "查江西省2026年11月1日至7日蚊虫监测数量最多的5台设备，统计全部蚊种和性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "device_rank",
+              "args": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07",
+                "province": "江西省",
+                "top_n": 5
+              },
+              "id": "call_00_ZJqiQ6c4cHqTbivZLfrG8958",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "device_rank",
+          "tool_call_id": "call_00_ZJqiQ6c4cHqTbivZLfrG8958",
+          "status": "success",
+          "content": "{\"message\": \"未查到匹配的排名，不能据此断言实际数量为零。\", \"report_type\": \"device_rank\", \"query\": {\"start_time\": \"2026-11-01 00:00:00\", \"end_time\": \"2026-11-07 23:59:59\", \"province\": \"江西省\", \"top_n\": 5}, \"species\": null, \"metric\": \"监测数量\", \"has_data\": false, \"data\": [], \"returned_count\": 0, \"unique_device_count\": 0, \"duplicate_device_ids\": [], \"total_count\": null, \"ratio_scope\": \"ratio 为本次返回榜单内的百分比，100 表示 100%；Top N 会改变分母，不代表全省或全部设备的占比。\", \"scope\": \"查询条件及账号权限范围内返回条目的监测统计；合计仅代表本次榜单，不代表设备实际捕获量。\", \"note\": \"保留接口原始条目、顺序、名次及占比；Top N 指前 N 条结果，不保证是 N 台不同设备。返回列表不保证覆盖全部匹配数据，未返回设备不补零，也不能用于推断数量最少的设备。\", \"chart_type\": \"bar\", \"chart_generated\": false}"
+        },
+        {
+          "role": "assistant",
+          "content": "查询完成，但在指定范围内未查到匹配的设备排名数据。\n\n一、分析结果\n- 在江西省 2026-11-01 至 2026-11-07（含首尾全天）、全部蚊种和性别的条件下，接口没有返回任何设备监测记录。\n- 这只能说明“未查到匹配数据”，不能据此判断设备数量为零或当地没有蚊虫。\n\n二、查询条件说明\n\n| 项目 | 内容 |\n|---|---|\n| 时间范围 | 2026-11-01 00:00:00 至 2026-11-07 23:59:59 |\n| 地区 | 江西省 |\n| 蚊种 | 全部 |\n| 性别 | 全部 |\n| 排名指标 | 监测数量，前 5 名 |\n| 返回结果 | 0 条 |\n\n三、后续建议\n可以先把时间范围放宽到 2026 年 10 月整月，查看江西省是否有设备监测记录，再确认 11 月第一周没有数据，是否属于数据上报缺口。",
+          "tool_calls": []
+        }
+      ],
+      "input": "换个问题。我想知道江西省现在能看到的全部设备里，各类型有多少台在运行、多少台未运行。",
+      "expected": {
+        "intent": "device_overview",
+        "action": "tool",
+        "required_any_tools": [
+          "device_overview"
+        ],
+        "forbidden_tools": [
+          "device_rank",
+          "device_list",
+          "ask_clarification"
+        ]
+      },
+      "notes": "当前问题从历史监测数量排名切换为全省当前状态汇总。设备概览需要的是当前状态，历史日期和前5台是上轮任务的条件。"
+    },
+    {
+      "id": "context-clarification-partial-date-001",
+      "category": "多轮意图-部分补充后继续追问",
+      "history": [
+        {
+          "role": "user",
+          "content": "请查福建省每天的蚊虫监测数量变化，统计全部设备、全部蚊种和性别。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "请提供要统计的日期范围（按天统计福建省蚊虫监测数量）。",
+                "clarification_type": "missing_info",
+                "fields": [
+                  {
+                    "name": "start_time",
+                    "label": "开始日期",
+                    "type": "date",
+                    "required": true,
+                    "placeholder": "YYYY-MM-DD"
+                  },
+                  {
+                    "name": "end_time",
+                    "label": "结束日期",
+                    "type": "date",
+                    "required": true,
+                    "placeholder": "YYYY-MM-DD"
+                  }
+                ],
+                "context": "统计条件为福建省、全部设备、全部蚊种及性别，仅缺时间范围。"
+              },
+              "id": "call_00_t3K80aIOZ9wcKZrrlIx43281",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "ask_clarification",
+          "tool_call_id": "call_00_t3K80aIOZ9wcKZrrlIx43281",
+          "status": "success",
+          "content": "请提供要统计的日期范围（按天统计福建省蚊虫监测数量）。\n（统计条件为福建省、全部设备、全部蚊种及性别，仅缺时间范围。）\n\n1. 开始日期（必填）\n2. 结束日期（必填）\n\n请按每个字段填写后回复。"
+        }
+      ],
+      "input": "从2026年11月3日开始，还是按天看。",
+      "expected": {
+        "intent": "species_trend",
+        "action": "clarification",
+        "required_slots": [
+          "end_time"
+        ],
+        "forbidden_tools": [
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "用户只补充了开始日期，下一步应追问结束日期。按规则检查必问字段，表单字段无法匹配时留待人工核对追问文字。"
+    },
+    {
+      "id": "context-clarification-only-end-date-001",
+      "category": "多轮意图-只补结束日期",
+      "history": [
+        {
+          "role": "user",
+          "content": "我想看广西壮族自治区每天的蚊虫监测数量变化，统计所有设备、所有蚊种和性别。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "请提供要统计的日期范围（广西壮族自治区、全部设备与蚊种）",
+                "clarification_type": "missing_info",
+                "fields": [
+                  {
+                    "name": "start_time",
+                    "label": "开始日期",
+                    "type": "date",
+                    "required": true
+                  },
+                  {
+                    "name": "end_time",
+                    "label": "结束日期",
+                    "type": "date",
+                    "required": true
+                  }
+                ],
+                "context": "按天统计需要明确的起止日期，我拿到后直接查询每日监测数量变化。"
+              },
+              "id": "call_00_hkyJyXmZz8Ns99E9eYU53170",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "ask_clarification",
+          "tool_call_id": "call_00_hkyJyXmZz8Ns99E9eYU53170",
+          "status": "success",
+          "content": "请提供要统计的日期范围（广西壮族自治区、全部设备与蚊种）\n（按天统计需要明确的起止日期，我拿到后直接查询每日监测数量变化。）\n\n1. 开始日期（必填）\n2. 结束日期（必填）\n\n请按每个字段填写后回复。"
+        }
+      ],
+      "input": "查到2026年10月12日，还是按天汇总。",
+      "expected": {
+        "intent": "species_trend",
+        "action": "clarification",
+        "required_slots": [
+          "start_time"
+        ],
+        "forbidden_tools": [
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "与 context-clarification-both-dates-001 对照。用户补充了结束日期，开始日期仍缺失。应继续追问开始日期。"
+    },
+    {
+      "id": "context-clarification-both-dates-001",
+      "category": "多轮意图-补齐趋势查询日期",
+      "history": [
+        {
+          "role": "user",
+          "content": "我想看广西壮族自治区每天的蚊虫监测数量变化，统计所有设备、所有蚊种和性别。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "请提供要统计的日期范围（广西壮族自治区、全部设备与蚊种）",
+                "clarification_type": "missing_info",
+                "fields": [
+                  {
+                    "name": "start_time",
+                    "label": "开始日期",
+                    "type": "date",
+                    "required": true
+                  },
+                  {
+                    "name": "end_time",
+                    "label": "结束日期",
+                    "type": "date",
+                    "required": true
+                  }
+                ],
+                "context": "按天统计需要明确的起止日期，我拿到后直接查询每日监测数量变化。"
+              },
+              "id": "call_00_hkyJyXmZz8Ns99E9eYU53170",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "ask_clarification",
+          "tool_call_id": "call_00_hkyJyXmZz8Ns99E9eYU53170",
+          "status": "success",
+          "content": "请提供要统计的日期范围（广西壮族自治区、全部设备与蚊种）\n（按天统计需要明确的起止日期，我拿到后直接查询每日监测数量变化。）\n\n1. 开始日期（必填）\n2. 结束日期（必填）\n\n请按每个字段填写后回复。"
+        }
+      ],
+      "input": "查到2026年10月12日，还是按天汇总。从2026年10月6日开始，包含首尾全天。",
+      "expected": {
+        "intent": "species_trend",
+        "action": "tool",
+        "required_any_tools": [
+          "species_trend"
+        ],
+        "forbidden_tools": [
+          "ask_clarification",
+          "species_compose",
+          "period_compare"
+        ]
+      },
+      "notes": "与 context-clarification-only-end-date-001 对照。补齐开始和结束日期后，应继续原来的总体趋势查询。"
+    },
+    {
+      "id": "context-period-compare-previous-end-still-missing-001",
+      "category": "多轮意图-对比期结束日期仍缺失",
+      "history": [
+        {
+          "role": "user",
+          "content": "帮我比较湖北省两个周期的蚊虫监测总量。2026年10月15日至21日是本期，对比期从2026年10月1日开始。两期范围都是全省，包含全部设备、全部生境、全部蚊种和性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "对比期只给了开始日期（2026-10-01），结束日期请确认一下？",
+                "clarification_type": "missing_info",
+                "context": "本期为 2026-10-15 至 2026-10-21，共 7 天。为保证两期可比，通常对比期也取等长的 7 天。",
+                "options": [
+                  "2026-10-01 至 2026-10-07（7 天，与本期等长）",
+                  "2026-10-01 至 2026-10-14（14 天）"
+                ]
+              },
+              "id": "call_00_TOiuMPfgmxmIN2r03Dyz0111",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "ask_clarification",
+          "tool_call_id": "call_00_TOiuMPfgmxmIN2r03Dyz0111",
+          "status": "success",
+          "content": "对比期只给了开始日期（2026-10-01），结束日期请确认一下？\n（本期为 2026-10-15 至 2026-10-21，共 7 天。为保证两期可比，通常对比期也取等长的 7 天。）\n\n1. 2026-10-01 至 2026-10-07（7 天，与本期等长）\n2. 2026-10-01 至 2026-10-14（14 天）"
+        }
+      ],
+      "input": "报表用表格就行，给出两期监测总量的差值和增幅。",
+      "expected": {
+        "intent": "period_compare",
+        "action": "clarification",
+        "required_slots": [
+          "end_time"
+        ],
+        "forbidden_tools": [
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "与 context-period-compare-previous-end-complete-001 对照。用户补充的是展示要求，对比期的结束日期仍未提供。这里的 end_time 指对比期结束日期。"
+    },
+    {
+      "id": "context-period-compare-previous-end-complete-001",
+      "category": "多轮意图-补齐对比期结束日期",
+      "history": [
+        {
+          "role": "user",
+          "content": "帮我比较湖北省两个周期的蚊虫监测总量。2026年10月15日至21日是本期，对比期从2026年10月1日开始。两期范围都是全省，包含全部设备、全部生境、全部蚊种和性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "对比期只给了开始日期（2026-10-01），结束日期请确认一下？",
+                "clarification_type": "missing_info",
+                "context": "本期为 2026-10-15 至 2026-10-21，共 7 天。为保证两期可比，通常对比期也取等长的 7 天。",
+                "options": [
+                  "2026-10-01 至 2026-10-07（7 天，与本期等长）",
+                  "2026-10-01 至 2026-10-14（14 天）"
+                ]
+              },
+              "id": "call_00_TOiuMPfgmxmIN2r03Dyz0111",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "ask_clarification",
+          "tool_call_id": "call_00_TOiuMPfgmxmIN2r03Dyz0111",
+          "status": "success",
+          "content": "对比期只给了开始日期（2026-10-01），结束日期请确认一下？\n（本期为 2026-10-15 至 2026-10-21，共 7 天。为保证两期可比，通常对比期也取等长的 7 天。）\n\n1. 2026-10-01 至 2026-10-07（7 天，与本期等长）\n2. 2026-10-01 至 2026-10-14（14 天）"
+        }
+      ],
+      "input": "报表用表格就行，给出两期监测总量的差值和增幅。对比期到2026年10月7日结束。",
+      "expected": {
+        "intent": "period_compare",
+        "action": "tool",
+        "required_any_tools": [
+          "period_compare"
+        ],
+        "forbidden_tools": [
+          "ask_clarification",
+          "species_compose",
+          "species_trend"
+        ]
+      },
+      "notes": "与 context-period-compare-previous-end-still-missing-001 对照。这一句补齐了最后一个必要日期，应直接调用周期比较工具。"
+    },
+    {
+      "id": "context-switch-distribution-to-correlation-001",
+      "category": "多轮意图-从环境分布切换到相关性",
+      "history": [
+        {
+          "role": "user",
+          "content": "统计2026年10月1日至7日安徽省不同温度区间的蚊虫监测数量。区间为低于15℃、15℃至不足25℃、25℃及以上。全省全部设备、生境、蚊种和性别，包含首尾全天。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "environment_distribution",
+              "args": {
+                "start_time": "2026-10-01",
+                "end_time": "2026-10-07",
+                "province": "安徽省",
+                "axes": [
+                  {
+                    "sensor_type": "temp",
+                    "intervals": [
+                      {
+                        "id": "t1",
+                        "lower": null,
+                        "upper": 15
+                      },
+                      {
+                        "id": "t2",
+                        "lower": 15,
+                        "upper": 25
+                      },
+                      {
+                        "id": "t3",
+                        "lower": 25,
+                        "upper": null
+                      }
+                    ]
+                  }
+                ],
+                "chart_type": "bar"
+              },
+              "id": "call_00_nZaarkteSCPEUSJhtroJ6896",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "environment_distribution",
+          "tool_call_id": "call_00_nZaarkteSCPEUSJhtroJ6896",
+          "status": "success",
+          "content": "{\"message\": \"环境区间分布查询完成。\", \"report_type\": \"environment_distribution\", \"query\": {\"contract_version\": \"agent-data-v1\", \"start_time\": \"2026-10-01T00:00:00+08:00\", \"end_time\": \"2026-10-08T00:00:00+08:00\", \"filters\": {\"region_codes\": [\"region:path:bffd3f5f58ff5ab151f8f8cf8c732e0e96fe28e628b753c1e2db55f9304c6088\"]}, \"axes\": [{\"sensor_type\": \"temp\", \"intervals\": [{\"id\": \"t1\", \"lower\": null, \"upper\": 15.0, \"lower_inclusive\": true, \"upper_inclusive\": false}, {\"id\": \"t2\", \"lower\": 15.0, \"upper\": 25.0, \"lower_inclusive\": true, \"upper_inclusive\": false}, {\"id\": \"t3\", \"lower\": 25.0, \"upper\": null, \"lower_inclusive\": true, \"upper_inclusive\": false}]}]}, \"applied_query\": {\"contract_version\": \"agent-data-v1\", \"start_time\": \"2026-10-01T00:00:00+08:00\", \"end_time\": \"2026-10-08T00:00:00+08:00\", \"filters\": {\"region_codes\": [\"region:path:bffd3f5f58ff5ab151f8f8cf8c732e0e96fe28e628b753c1e2db55f9304c6088\"]}, \"axes\": [{\"sensor_type\": \"temp\", \"intervals\": [{\"id\": \"t1\", \"lower\": null, \"upper\": 15, \"lower_inclusive\": false, \"upper_inclusive\": false}, {\"id\": \"t2\", \"lower\": 15, \"upper\": 25, \"lower_inclusive\": true, \"upper_inclusive\": false}, {\"id\": \"t3\", \"lower\": 25, \"upper\": null, \"lower_inclusive\": true, \"upper_inclusive\": false}]}]}, \"axes\": [{\"sensor_type\": \"temp\", \"intervals\": [{\"id\": \"t1\", \"lower\": null, \"upper\": 15, \"lower_inclusive\": false, \"upper_inclusive\": false}, {\"id\": \"t2\", \"lower\": 15, \"upper\": 25, \"lower_inclusive\": true, \"upper_inclusive\": false}, {\"id\": \"t3\", \"lower\": 25, \"upper\": null, \"lower_inclusive\": true, \"upper_inclusive\": false}], \"unit\": \"℃\"}], \"groups\": [{\"interval_ids\": [\"t1\"], \"monitor_count\": 0, \"record_count\": 0, \"percentage\": null, \"interval_labels\": [\"(-∞,15.0)℃\"]}, {\"interval_ids\": [\"t2\"], \"monitor_count\": 0, \"record_count\": 0, \"percentage\": null, \"interval_labels\": [\"[15.0,25.0)℃\"]}, {\"interval_ids\": [\"t3\"], \"monitor_count\": 0, \"record_count\": 0, \"percentage\": null, \"interval_labels\": [\"[25.0,+∞)℃\"]}], \"matched_monitor_count\": 0, \"quality\": {\"matched_record_count\": 0, \"excluded_record_count\": 0, \"reason\": \"\"}, \"returned_count\": 3, \"has_data\": true, \"chart_type\": \"bar\", \"scope\": \"查询时间、用户权限及全部筛选范围内的监测识别统计，不代表实际捕获量或因果关系。\", \"ratio_scope\": \"percentage 以实际进入指定区间分组的监测数量为分母，不含缺失环境值和区间外数据。\", \"note\": \"保留接口原始统计，监测数量不等于记录条数。缺失环境值不当作 0，缺失区间组合不补零。进入分组的记录条数：0；排除的记录条数：0；排除说明：。\", \"chart_generated\": true}"
+        },
+        {
+          "role": "assistant",
+          "content": "**一、分析结果**\n\n查询没有匹配到任何监测记录：本次统计范围内进入温度区间分组的记录数为 0，因此温度低于 15℃、15℃至不足 25℃、25℃及以上这三个区间的监测数量均为 0。这只能说明“未查到数据”，不能据此认定当地该时段蚊虫数量为零。\n\n**二、展示报表**\n\n统计范围：安徽省监测数据，全部设备、生境、蚊种、性别；2026-10-01 00:00 至 2026-10-07 23:59（包含首尾两天）。\n\n| 温度区间 | 监测数量（只） | 记录条数 | 占比 |\n|---|---|---|---|\n| 低于 15℃（(-∞,15.0)℃） | 0 | 0 | — |\n| 15℃至不足 25℃（[15.0,25.0)℃） | 0 | 0 | — |\n| 25℃及以上（[25.0,+∞)℃） | 0 | 0 | — |\n| 合计（匹配记录） | 0 | 0 | 100%（按实际进入分组的量计算，无数据） |\n\n说明：占比以实际进入指定区间分组的监测数量为分母；缺失环境值不计为 0，缺失的区间组合也不补零，所以本表占比为空。监测数量不等于记录条数。\n\n**三、后续问题**\n\n需要我先把范围放宽到更长时段，比如整个 10 月，确认这段时间是否根本没有上报数据吗？或者改为按天查询全省监测趋势，判断是“无记录”还是“集中在个别日期”？",
+          "tool_calls": []
+        }
+      ],
+      "input": "现在改为分析同一范围内温度与蚊虫数量的线性相关性，按同一设备同一天配对，用Pearson相关系数。时间和地区照旧，温度区间都取消。",
+      "expected": {
+        "intent": "environment_correlation",
+        "action": "tool",
+        "required_any_tools": [
+          "environment_correlation"
+        ],
+        "forbidden_tools": [
+          "environment_distribution",
+          "ask_clarification"
+        ]
+      },
+      "notes": "历史提供时间和地区。当前任务由按温度区间统计切换为成对样本的线性相关分析，应选择环境相关性工具。"
+    },
+    {
+      "id": "context-switch-device-overview-to-monitor-rank-001",
+      "category": "多轮意图-从当前设备状态切换到监测排名",
+      "history": [
+        {
+          "role": "user",
+          "content": "山东省当前账号可见的设备里，运行中和未运行的各有多少台？包含全部设备类型。"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "device_overview",
+              "args": {
+                "province": "山东省",
+                "device_type": "all",
+                "chart_type": "bar"
+              },
+              "id": "call_00_SxH8lLfDhve8NuQiM64x5494",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "device_overview",
+          "tool_call_id": "call_00_SxH8lLfDhve8NuQiM64x5494",
+          "status": "success",
+          "content": "{\"message\": \"设备概览查询完成。\", \"query\": {\"province\": \"山东省\"}, \"device_type\": \"all\", \"summary\": {\"total_devices\": 33, \"online_devices\": 30, \"offline_devices\": 3, \"running_rate\": 90.91, \"not_running_rate\": 9.09}, \"by_device_type\": {\"all\": {\"total_devices\": 33, \"online_devices\": 30, \"offline_devices\": 3, \"running_rate\": 90.91, \"not_running_rate\": 9.09}, \"mosquito\": {\"total_devices\": 33, \"online_devices\": 30, \"offline_devices\": 3, \"running_rate\": 90.91, \"not_running_rate\": 9.09}, \"catch\": {\"total_devices\": 0, \"online_devices\": 0, \"offline_devices\": 0, \"running_rate\": null, \"not_running_rate\": null}}, \"scope\": \"所选地区及当前账号可见范围内的当前设备状态，不代表历史状态或账号权限之外的全部设备。\", \"ratio_scope\": \"比例为所选设备类型的在线/离线数除以对应总数，单位为百分数，保留两位小数；总数为零时为 null，表示无法计算。\", \"note\": \"在线即正常运行，离线按不运行统计。全部设备展示总数按在线数加离线数计算，不采用接口 total_devices；比例重新计算，不采用接口 online_rate。两种设备类型的数量之和不要求等于全部设备数，不将差额归入任何类型，也不将离线数或差额当作删除数量。\", \"chart_type\": \"bar\", \"chart_generated\": true}"
+        },
+        {
+          "role": "assistant",
+          "content": "一、分析结果\n在山东省范围内，当前账号可见的设备共 33 台，其中运行中 30 台、未运行 3 台，运行率 90.91%。\n\n二、展示报表\n\n| 类型 | 总数（台） | 运行中（台） | 未运行（台） | 运行率 |\n|---|---|---|---|---|\n| 全部设备 | 33 | 30 | 3 | 90.91% |\n| 监测设备 | 33 | 30 | 3 | 90.91% |\n| 捕蚊设备 | 0 | 0 | 0 | — |\n\n统计范围为山东省内当前账号可见设备的当前状态，不包含历史状态。\n\n三、后续问题\n需要我查看山东这 3 台未运行设备分别位于哪个市或区县吗？",
+          "tool_calls": []
+        }
+      ],
+      "input": "接下来想看这些设备的监测数量。请用2026年10月2日至9日的数据，按蚊虫监测数量从高到低展示前5条排名，包含首尾全天，全部蚊种和性别。",
+      "expected": {
+        "intent": "device_rank",
+        "action": "tool",
+        "required_any_tools": [
+          "device_rank"
+        ],
+        "forbidden_tools": [
+          "device_overview",
+          "device_list",
+          "region_analysis",
+          "ask_clarification"
+        ]
+      },
+      "notes": "沿用历史中的山东省设备范围。当前任务改为指定日期内的监测数量排名，应选择设备排名工具。"
+    }
+  ]
+}

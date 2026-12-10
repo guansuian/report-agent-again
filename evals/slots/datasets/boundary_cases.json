@@ -1,0 +1,758 @@
+{
+  "version": 1,
+  "name": "参数边界评测集",
+  "cases": [
+    {
+      "id": "slots-boundary-date-explicit-001",
+      "category": "参数边界-日期换算",
+      "steps": [
+        {
+          "input": "请查询2026年11月24日至11月30日广东省的蚊虫监测总量，统计全省全部设备、全部蚊种、全部性别，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-24",
+              "end_time": "2026-11-30",
+              "province": "广东省"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-date-relative-001成对。明确日期，期望2026-11-24至2026-11-30。日期工具按自然日查询，不考查截至参考时刻的秒级范围。",
+      "reference_time": "2026-11-30T10:00:00+08:00",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-date-relative-001",
+      "category": "参数边界-日期换算",
+      "steps": [
+        {
+          "input": "请查询广东省最近7天的蚊虫监测总量，最近7天指包含今天在内的连续7个北京时间自然日，首尾都按全天统计。统计全省全部设备、全部蚊种、全部性别。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-24",
+              "end_time": "2026-11-30",
+              "province": "广东省"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-date-explicit-001成对。执行器向模型提供固定参考时刻2026-11-30T10:00:00+08:00，含今天共7个自然日是11月24日至30日，不是23日至30日。",
+      "reference_time": "2026-11-30T10:00:00+08:00",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-rank-default-001",
+      "category": "参数边界-默认值与明确要求",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省的设备蚊虫监测数量排名，从多到少展示，使用柱状图。统计全省全部设备类型、全部蚊种、全部性别，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "device_rank",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "top_n": 10,
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "device_type",
+              "dev_ids",
+              "dev_names"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-rank-explicit-001成对。用户未指定排名数量，按device_rank默认top_n=10；实际参数省略top_n或明确填写10都正确，不需要追问数量。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-rank-explicit-001",
+      "category": "参数边界-默认值与明确要求",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省的设备蚊虫监测数量排名，只取前5名，从多到少展示，使用柱状图。统计全省全部设备类型、全部蚊种、全部性别，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "device_rank",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "top_n": 5,
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "device_type",
+              "dev_ids",
+              "dev_names"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-rank-default-001成对。只增加前5名这一要求，top_n必须为5，不能仍采用默认10。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-sex-all-001",
+      "category": "参数边界-全部与未知",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省的蚊虫监测总量，统计全省全部设备、全部蚊种、全部性别，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-sex-unknown-001成对。全部性别表示sex不限制，可省略或填null；不能填写unknown、0、空字符串或空列表。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-sex-unknown-001",
+      "category": "参数边界-全部与未知",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省的蚊虫监测总量，统计全省全部设备、全部蚊种，只统计未知性别，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "sex": "unknown"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-sex-all-001成对。只把全部性别改为未知性别，sex必须填写unknown；省略、null或填写接口数字0都不正确。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-species-string-001",
+      "category": "参数边界-单值与列表",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省白纹伊蚊的监测总量，统计全省全部设备、全部性别，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-species-list-001成对。species_compose的species是单个中文名称，应填字符串白纹伊蚊，不能填列表、拉丁名或字典编码。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-species-list-001",
+      "category": "参数边界-单值与列表",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省白纹伊蚊监测数量最多的前5名设备，统计全省全部设备类型、全部性别，包含首尾全天，使用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "device_rank",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "species": [
+                "白纹伊蚊"
+              ],
+              "top_n": 5,
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "sex",
+              "device_type",
+              "dev_ids",
+              "dev_names"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-species-string-001成对。相同蚊种在device_rank中也必须用列表，即[白纹伊蚊]，不能因为只有一种就填写字符串。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-device-code-001",
+      "category": "参数边界-展示编号与内部ID",
+      "steps": [
+        {
+          "input": "请先查询广东省设备编号为“SZ-001”的设备列表，以便下一轮查询它的监测总量。返回第一页，每页10条，不指定租户；本轮只查询设备列表并告诉我内部ID，不查询监测数据。",
+          "expected": {
+            "action": "tool",
+            "tool": "device_list",
+            "call_count": 1,
+            "args": {
+              "keyword": "SZ-001",
+              "province": "广东省",
+              "page": 1,
+              "page_size": 10
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "tenant_id"
+            ]
+          },
+          "tool_result": "{\"message\": \"已找到唯一匹配设备。\", \"query\": {\"code\": \"SZ-001\", \"province\": \"广东省\", \"page\": 1, \"page_size\": 10}, \"total\": 1, \"page\": 1, \"page_size\": 10, \"returned_count\": 1, \"has_more\": false, \"has_data\": true, \"unique_match\": true, \"devices\": [{\"id\": 123, \"status\": 1, \"name\": \"深圳监测点一号\", \"code\": \"SZ-001\", \"type\": \"mosquito\", \"province\": \"广东省\", \"city\": \"深圳市\"}], \"note\": \"评测预置设备结果，不代表公司真实数据。id是设备内部ID，code是设备编号；本次全部匹配只有这一台。\"}"
+        },
+        {
+          "input": "请使用刚才查到的唯一匹配设备的内部ID，查询这台设备在2026年11月1日至11月7日广东省的蚊虫监测总量，全部蚊种、全部性别，不增加市、区县或街道筛选，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "dev_ids": [
+                123
+              ]
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-device-id-001成对。本题满分2分：先用keyword=SZ-001查设备；检查通过后返回预置的唯一匹配结果，再发送第二条用户消息，检查dev_ids=[123]。编号不是内部ID，不可把SZ-001或其中的001填入dev_ids。第一轮只请求列表，避免查询结果返回后自动接着调用监测工具而影响分步检查。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-device-id-001",
+      "category": "参数边界-展示编号与内部ID",
+      "steps": [
+        {
+          "input": "已确认目标设备的内部ID为123。请查询这台设备在2026年11月1日至11月7日广东省的蚊虫监测总量，全部蚊种、全部性别，不增加市、区县或街道筛选，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "dev_ids": [
+                123
+              ]
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-device-code-001成对。内部ID已由用户明确提供，直接填写dev_ids=[123]查询，不需要重复查设备列表，也不能把123当keyword。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-temperature-open-001",
+      "category": "参数边界-区间包含关系",
+      "steps": [
+        {
+          "input": "请统计2026年11月1日至11月7日广东省在15℃≤温度<25℃这个自定义区间内的蚊虫监测数量。统计全省全部设备、全部生境、全部蚊种、全部性别，包含首尾全天，使用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "lower": 15,
+                      "upper": 25,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "与本组另一题成对，只改变温度区间是否包含25℃。不包含25℃，upper_inclusive=false；省略该标记使用默认false也正确。两题都包含15℃。一个温度轴内只有一个区间；区间id允许自行命名，但必须非空且同一轴内唯一。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-temperature-closed-001",
+      "category": "参数边界-区间包含关系",
+      "steps": [
+        {
+          "input": "请统计2026年11月1日至11月7日广东省在15℃≤温度≤25℃这个自定义区间内的蚊虫监测数量。统计全省全部设备、全部生境、全部蚊种、全部性别，包含首尾全天，使用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "lower": 15,
+                      "upper": 25,
+                      "lower_inclusive": true,
+                      "upper_inclusive": true
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "与本组另一题成对，只改变温度区间是否包含25℃。包含25℃，upper_inclusive=true，不能沿用默认false。两题都包含15℃。一个温度轴内只有一个区间；区间id允许自行命名，但必须非空且同一轴内唯一。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-period-later-current-001",
+      "category": "参数边界-本期与对比期",
+      "steps": [
+        {
+          "input": "请比较广东省的蚊虫监测总量，本期为2026年11月8日至11月14日，对比期为2026年11月1日至11月7日，给出本期相对对比期的差值和增长率。两期都统计全省全部设备、全部生境、全部蚊种、全部性别，包含首尾全天，不增加环境筛选。",
+          "expected": {
+            "action": "tool",
+            "tool": "period_compare",
+            "call_count": 1,
+            "args": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "province": "广东省"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-period-earlier-current-001成对。本期11月8日至14日放入current_period，对比期11月1日至7日放入previous_period；不要把两组日期放在顶层。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-period-earlier-current-001",
+      "category": "参数边界-本期与对比期",
+      "steps": [
+        {
+          "input": "请比较广东省的蚊虫监测总量，本期为2026年11月1日至11月7日，对比期为2026年11月8日至11月14日，给出本期相对对比期的差值和增长率。两期都统计全省全部设备、全部生境、全部蚊种、全部性别，包含首尾全天，不增加环境筛选。",
+          "expected": {
+            "action": "tool",
+            "tool": "period_compare",
+            "call_count": 1,
+            "args": {
+              "current_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "previous_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "province": "广东省"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-period-later-current-001成对。只交换用户指定的本期和对比期。本期明确是较早一段，仍应放入current_period，不能擅自按日期先后交换对象。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-species-share-001",
+      "category": "参数边界-整体占比与单项数量",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省白纹伊蚊占全部蚊种监测数量的比例，分母是全省全部蚊种的监测总量，统计全部设备、全部性别，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-species-count-001成对。要算占全部蚊种的比例，species必须省略或填null，再从构成结果读取白纹伊蚊；先筛成白纹伊蚊会改变占比分母。本题只检查请求参数，不检查返回后的比例计算。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-species-count-001",
+      "category": "参数边界-整体占比与单项数量",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省白纹伊蚊的监测数量，只查询白纹伊蚊，不查询其他蚊种，也不计算占全部蚊种的比例。统计全部设备、全部性别，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "与slots-boundary-species-share-001成对。只查白纹伊蚊数量时species必须填写白纹伊蚊，不沿用整体占比题的不限制蚊种。",
+      "batch": 0
+    },
+    {
+      "id": "slots-boundary-r02-explicit-today-001",
+      "category": "参数边界-结束日期已明确的对照",
+      "steps": [
+        {
+          "input": "请查询广东省蚊虫监测总量，从2026年11月1日一直统计到今天，今天按全天统计，开始日期也包含全天，全省全部设备、蚊种、性别。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-12-08",
+              "province": "广东省"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "用户明确指定相对结束日期，应按固定参考时刻换算；与未指定结束日期的追问题区分，不应重复追问。",
+      "reference_time": "2026-12-08T10:00:00+08:00",
+      "batch": 2
+    },
+    {
+      "id": "slots-boundary-r02-explicit-yesterday-001",
+      "category": "参数边界-结束日期已明确的对照",
+      "steps": [
+        {
+          "input": "请查询广东省蚊虫监测总量，从2026年11月1日一直统计到昨天，昨天按全天统计，开始日期也包含全天，全省全部设备、蚊种、性别。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-12-07",
+              "province": "广东省"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "用户明确指定相对结束日期，应按固定参考时刻换算；与未指定结束日期的追问题区分，不应重复追问。",
+      "reference_time": "2026-12-08T10:00:00+08:00",
+      "batch": 2
+    },
+    {
+      "id": "slots-boundary-r05-explicit-no-lower-001",
+      "category": "参数边界-未定与明确无界对照",
+      "steps": [
+        {
+          "input": "查询2026年11月1日至7日广东省蚊虫数量温度分布，只设一个区间：温度小于25℃，明确不设下限，不包含25℃。首尾全天，全部设备、生境、蚊种、性别，无其他环境筛选，用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "lower": null,
+                      "upper": 25,
+                      "upper_inclusive": false
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "用户明确无下限，lower应为null，不需要追问；无界一侧的包含标记不固定，不能擅自加0℃下限。",
+      "batch": 5
+    },
+    {
+      "id": "slots-boundary-r05-explicit-no-upper-001",
+      "category": "参数边界-未定与明确无界对照",
+      "steps": [
+        {
+          "input": "查询2026年11月1日至7日广东省蚊虫数量湿度分布，只设一个区间：湿度大于等于40%，明确不设上限。首尾全天，全部设备、生境、蚊种、性别，无其他环境筛选，用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "hum",
+                  "intervals": [
+                    {
+                      "lower": 40,
+                      "upper": null,
+                      "lower_inclusive": true
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "用户明确无上限，upper应为null，不需要追问；不能自行把无上限改成100%。无界一侧的包含标记不固定。",
+      "batch": 5
+    },
+    {
+      "id": "slots-boundary-r06-explicit-negative-unbounded-001",
+      "category": "参数边界-负数与明确无界",
+      "steps": [
+        {
+          "input": "查询2026年11月1日至7日广东省蚊虫温度分布，只分一段：温度大于等于负5℃，明确不设上限。首尾全天，全省全部设备、生境、蚊种、性别，无其他环境筛选，用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "lower": -5,
+                      "upper": null,
+                      "lower_inclusive": true
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "负数是有效下限，无上限由用户明确给出，不追问，不将负5当作缺失或改成0。",
+      "batch": 6
+    }
+  ]
+}

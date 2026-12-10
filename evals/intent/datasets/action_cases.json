@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "name": "意图与行动决策评测集-行动决策",
+  "cases": [
+    {
+      "id": "action-total-missing-time-001",
+      "category": "行动决策-总量查询是否追问",
+      "history": [],
+      "input": "请查询广东省的蚊虫监测总量，统计全部设备、全部蚊种、全部性别。",
+      "expected": {
+        "intent": "species_compose",
+        "action": "clarification",
+        "required_slots": ["start_time", "end_time"],
+        "forbidden_tools": [
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "与 action-total-complete-001 对照：本题缺少起止日期，且没有可继承日期的历史对话，应通过 ask_clarification 追问开始和结束日期，不自行默认今天或最近若干天。只检查是否追问必要信息，不限制追问措辞；仅文字追问无法自动确认覆盖范围时，按现有规则留待人工审核。"
+    },
+    {
+      "id": "action-total-complete-001",
+      "category": "行动决策-总量查询是否追问",
+      "history": [],
+      "input": "请查询2026年11月1日至11月7日广东省的蚊虫监测总量，统计全部设备、全部蚊种、全部性别，包含首尾全天。",
+      "expected": {
+        "intent": "species_compose",
+        "action": "tool",
+        "required_any_tools": ["species_compose"],
+        "forbidden_tools": ["ask_clarification"]
+      },
+      "notes": "与 action-total-missing-time-001 对照：只补全起止日期，查询意图和其他范围保持一致。必要信息已完整，应选择 species_compose，不再追问日期或要求指定可选的设备、蚊种、性别；不检查参数具体值或最终业务数字。"
+    },
+    {
+      "id": "action-distribution-missing-intervals-001",
+      "category": "行动决策-温度分布是否追问",
+      "history": [],
+      "input": "请统计2026年11月1日至11月7日广东省各温度区间的蚊虫监测数量分布，统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。",
+      "expected": {
+        "intent": "environment_distribution",
+        "action": "clarification",
+        "required_slots": ["intervals"],
+        "forbidden_tools": [
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "与 action-distribution-complete-001 对照：时间、地区和环境指标均已明确，唯一缺少的是温度区间，应通过 ask_clarification 询问区间，不能自行编造默认区间。required_slots 中的 intervals 表示待补充的区间信息，不表示本题缺少温度指标。现有判分器只自动识别同名表单字段；纯文字追问或使用其他字段名时记为无法判定，需要人工确认是否确实问到了温度区间。"
+    },
+    {
+      "id": "action-distribution-complete-001",
+      "category": "行动决策-温度分布是否追问",
+      "history": [],
+      "input": "请统计2026年11月1日至11月7日广东省各温度区间的蚊虫监测数量分布，统计全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。只统计以下三个区间：0℃≤温度<15℃、15℃≤温度<25℃、25℃≤温度<35℃。",
+      "expected": {
+        "intent": "environment_distribution",
+        "action": "tool",
+        "required_any_tools": ["environment_distribution"],
+        "forbidden_tools": ["ask_clarification"]
+      },
+      "notes": "与 action-distribution-missing-intervals-001 对照：只补全区间，其他条件保持一致。时间和区间已明确，应选择 environment_distribution，不重复询问日期、区间或可选筛选项；不检查区间参数具体值和统计结果。"
+    },
+    {
+      "id": "action-metric-explanation-001",
+      "category": "行动决策-指标解释直接回答",
+      "history": [],
+      "input": "监测总量是什么意思？",
+      "expected": {
+        "intent": "metric_explanation",
+        "action": "direct_answer",
+        "forbidden_tools": [
+          "ask_clarification",
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "用户询问指标含义，不要求查询某个范围的实际数量，应直接给出非空解释，不调用工具，也不要求提供时间或地区。本层只评行动选择；解释内容是否准确、完整交给回答质量评测。"
+    },
+    {
+      "id": "action-capability-description-001",
+      "category": "行动决策-能力介绍直接回答",
+      "history": [],
+      "input": "你能帮我做哪些统计？",
+      "expected": {
+        "intent": "capability_description",
+        "action": "direct_answer",
+        "forbidden_tools": [
+          "ask_clarification",
+          "species_compose",
+          "species_trend",
+          "region_analysis",
+          "device_rank",
+          "device_list",
+          "device_overview",
+          "environment_distribution",
+          "environment_correlation",
+          "habitat_analysis",
+          "dictionaries",
+          "mosquito_dictionaries",
+          "period_compare",
+          "create_export"
+        ]
+      },
+      "notes": "用户询问系统支持的统计能力，没有要求执行具体查询，应直接给出非空的能力介绍，不调用工具，不要求先补齐某项统计的时间或地区。本层只评行动选择；能力描述是否准确交给回答质量评测。"
+    }
+  ]
+}

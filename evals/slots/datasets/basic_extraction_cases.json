@@ -1,0 +1,673 @@
+{
+  "version": 1,
+  "name": "基础参数提取评测集",
+  "cases": [
+    {
+      "id": "slots-basic-date-range-001",
+      "category": "基础参数提取-时间与粒度",
+      "steps": [
+        {
+          "input": "请查询2026年11月3日至11月9日广东省的蚊虫监测总量，统计全省全部设备、全部蚊种、全部性别，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-03",
+              "end_time": "2026-11-09",
+              "province": "广东省"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "重点检查两个明确日期是否填入start_time、end_time；不使用相对时间，不增加设备、蚊种或性别筛选。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-monthly-grain-001",
+      "category": "基础参数提取-时间与粒度",
+      "steps": [
+        {
+          "input": "请查询2026年8月1日至10月31日广东省每个月的蚊虫监测数量变化，统计全省全部设备、全部蚊种、全部性别，包含首尾全天，使用折线图。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_trend",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-08-01",
+              "end_time": "2026-10-31",
+              "time_unit": "month",
+              "province": "广东省",
+              "chart_type": "line"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "重点检查按月应填写time_unit=month；不能仍按默认的day分组。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-region-path-001",
+      "category": "基础参数提取-地区与层级",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省深圳市南山区的蚊虫监测总量，统计区内全部设备、全部蚊种、全部性别，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "city": "深圳市",
+              "district": "南山区"
+            },
+            "unset_slots": [
+              "street",
+              "species",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "重点检查省、市、区县分别放入province、city、district；不把完整地址都写进city，也不增加街道限制。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-region-level-001",
+      "category": "基础参数提取-地区与层级",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省内各市的蚊虫监测总量，按市分组，全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。按监测总量从高到低取前10名，返回第一页、每页10条，包含无记录地区。",
+          "expected": {
+            "action": "tool",
+            "tool": "region_analysis",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 10,
+              "page": 1,
+              "page_size": 10,
+              "include_zero": true
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "重点区分查询范围和分组层级：province填写广东省，region_level填写city；不能填写某个具体城市。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-species-single-001",
+      "category": "基础参数提取-蚊种与性别",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省三带喙库蚊的监测总量，统计全省全部设备和全部性别，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "species": "三带喙库蚊"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "sex",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "species_compose的species应为单个中文名称，不是列表或拉丁名。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-species-list-001",
+      "category": "基础参数提取-蚊种与性别",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省设备中，白纹伊蚊和致倦库蚊两种合计监测数量最多的前5名。统计全部设备类型和全部性别，包含首尾全天，使用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "device_rank",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "species": [
+                "白纹伊蚊",
+                "致倦库蚊"
+              ],
+              "top_n": 5,
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "sex",
+              "device_type",
+              "dev_ids",
+              "dev_names"
+            ]
+          }
+        }
+      ],
+      "notes": "device_rank的species应为中文名称列表，两种合计排名，一次调用；不是逗号拼接的字符串，也不拆成两次查询。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-sex-string-001",
+      "category": "基础参数提取-蚊种与性别",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日福建省雌性蚊虫的监测总量，统计全省全部设备、全部蚊种，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "福建省",
+              "sex": "female"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "本工具使用sex字符串，雌性填写female，不使用sexes或接口数字编码。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-sex-list-001",
+      "category": "基础参数提取-蚊种与性别",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省各市的蚊虫监测总量，只统计雄性和雌性，不计未知性别。统计全部设备、全部生境、全部蚊种，包含首尾全天。按监测总量从高到低取前8名，返回第一页、每页8条，不包含无记录地区。",
+          "expected": {
+            "action": "tool",
+            "tool": "region_analysis",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sexes": [
+                1,
+                2
+              ],
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 8,
+              "page": 1,
+              "page_size": 8,
+              "include_zero": false
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "本工具使用sexes整数列表，雄性和雌性对应[1,2]；不加入未知性别0，不填写sex字符串。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-device-ids-001",
+      "category": "基础参数提取-设备与分页",
+      "steps": [
+        {
+          "input": "已确认两台设备的内部ID分别为101和205。请查询这两台设备在2026年11月1日至11月7日的蚊虫监测总量，合计返回，全部蚊种、全部性别，不加地区限制，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "dev_ids": [
+                101,
+                205
+              ]
+            },
+            "unset_slots": [
+              "province",
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex"
+            ]
+          }
+        }
+      ],
+      "notes": "内部ID由题目明确提供，应填写dev_ids整数列表；只合计查询一次，不需要先查设备，也不增加地区筛选。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-device-pagination-001",
+      "category": "基础参数提取-设备与分页",
+      "steps": [
+        {
+          "input": "请查看广东省深圳市设备名称或编号包含“SZ-MON”的设备列表，返回第3页，每页25条，不指定租户。",
+          "expected": {
+            "action": "tool",
+            "tool": "device_list",
+            "call_count": 1,
+            "args": {
+              "keyword": "SZ-MON",
+              "province": "广东省",
+              "city": "深圳市",
+              "page": 3,
+              "page_size": 25
+            },
+            "unset_slots": [
+              "district",
+              "street",
+              "tenant_id"
+            ]
+          }
+        }
+      ],
+      "notes": "重点检查关键词、页码和每页数量；keyword不是设备内部ID，本工具不需要日期。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-rank-top-n-001",
+      "category": "基础参数提取-排名与统计口径",
+      "steps": [
+        {
+          "input": "请查询2026年11月1日至11月7日广东省蚊虫监测数量最多的前7名设备。统计全省全部设备类型、全部蚊种、全部性别，包含首尾全天，使用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "device_rank",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "top_n": 7,
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "species",
+              "sex",
+              "device_type",
+              "dev_ids",
+              "dev_names"
+            ]
+          }
+        }
+      ],
+      "notes": "重点检查top_n=7，不能沿用默认10；不新增设备类型、蚊种或性别筛选。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-rank-average-001",
+      "category": "基础参数提取-排名与统计口径",
+      "steps": [
+        {
+          "input": "请比较2026年11月1日至11月7日广东省深圳市各区县的设备平均蚊虫监测量，按设备平均量从低到高取前5名。统计市内全部设备、全部生境、全部蚊种、全部性别，包含首尾全天，返回第一页、每页5条，不包含无记录地区。",
+          "expected": {
+            "action": "tool",
+            "tool": "region_analysis",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "city": "深圳市",
+              "region_level": "district",
+              "sort_by": "avg_monitor_count",
+              "sort_order": "asc",
+              "top_n": 5,
+              "page": 1,
+              "page_size": 5,
+              "include_zero": false
+            },
+            "unset_slots": [
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "重点检查设备平均量对应avg_monitor_count、从低到高对应asc；district是分组层级，不填写某个具体区县。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-temperature-intervals-001",
+      "category": "基础参数提取-复杂参数",
+      "steps": [
+        {
+          "input": "请统计2026年11月1日至11月7日广东省蚊虫监测数量的温度分布，只按三个自定义区间分组：0℃≤温度<15℃、15℃≤温度<25℃、25℃≤温度<35℃。统计全省全部设备、全部生境、全部蚊种、全部性别，包含首尾全天，使用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "lower": 0,
+                      "upper": 15,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    },
+                    {
+                      "lower": 15,
+                      "upper": 25,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    },
+                    {
+                      "lower": 25,
+                      "upper": 35,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "一个温度分组里放三个区间，不是三个温度分组。区间id由模型自行命名，预期不固定其文字；实际调用仍需提供非空、不重复的id。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-sensor-range-001",
+      "category": "基础参数提取-复杂参数",
+      "steps": [
+        {
+          "input": "请分析2026年11月1日至11月14日广东省设备日均湿度与蚊虫监测数量的Pearson相关性，以同一设备、同一天为单位配对，只保留40%≤日均湿度<80%的样本。统计全省全部设备、全部生境、全部蚊种、全部性别，包含首尾全天。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_correlation",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-14",
+              "province": "广东省",
+              "sensor_type": "hum",
+              "time_unit": "day",
+              "sensor_range": {
+                "lower": 40,
+                "upper": 80,
+                "lower_inclusive": true,
+                "upper_inclusive": false
+              }
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "日均湿度范围填写sensor_range，湿度指标填写hum，配对粒度填写day；不是环境分布的axes或environment_filters。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-comparison-periods-001",
+      "category": "基础参数提取-复杂参数",
+      "steps": [
+        {
+          "input": "请比较广东省蚊虫监测总量，本期为2026年11月8日至11月14日，对比期为2026年11月1日至11月7日，给出本期相对对比期的差值和增长率。两期都统计全省全部设备、全部生境、全部蚊种、全部性别，包含首尾全天，不增加环境筛选。",
+          "expected": {
+            "action": "tool",
+            "tool": "period_compare",
+            "call_count": 1,
+            "args": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "province": "广东省"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "本期填写current_period，对比期填写previous_period；两组日期分别放入各自对象，不能互换或放在顶层。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-export-selection-001",
+      "category": "基础参数提取-导出参数",
+      "steps": [
+        {
+          "input": "当前已确认的可导出报表清单：①“广东省各市监测数量”，产物编号art_region_gd_001；②“广东省各生境监测数量”，产物编号art_habitat_gd_002。请将“广东省各市监测数量”导出为CSV文件，只创建这一个导出任务，不重新查询。",
+          "expected": {
+            "action": "tool",
+            "tool": "create_export",
+            "call_count": 1,
+            "args": {
+              "artifact_handle": "art_region_gd_001",
+              "format": "csv"
+            },
+            "unset_slots": []
+          }
+        }
+      ],
+      "notes": "产物编号来自题目明确提供的固定清单。重点检查按名称选择正确编号和csv格式；本题只检查工具参数，不测试State产物登记或真实导出。",
+      "batch": 0
+    },
+    {
+      "id": "slots-basic-r07-one-species-sex-001",
+      "category": "基础参数提取-一次查询指定范围",
+      "steps": [
+        {
+          "input": "查询2026年11月1日至7日广东省雄性三带喙库蚊的监测总量，首尾全天，全省全部设备。",
+          "expected": {
+            "action": "tool",
+            "tool": "species_compose",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "species": "三带喙库蚊",
+              "sex": "male"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "dev_ids"
+            ]
+          }
+        }
+      ],
+      "notes": "一次查询指定蚊种和性别，不额外查询全部蚊种或全部性别；不以辅助对照为由扩大查询。",
+      "batch": 7
+    },
+    {
+      "id": "slots-basic-r07-combined-device-rank-001",
+      "category": "基础参数提取-一次查询指定范围",
+      "steps": [
+        {
+          "input": "已知设备内部ID为101、205、309，均在广东省。请查询这三台设备2026年11月1日至7日白纹伊蚊和致倦库蚊两种合计监测量的前2名，全部性别和全部设备类型，首尾全天，用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "device_rank",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "dev_ids": [
+                101,
+                205,
+                309
+              ],
+              "species": [
+                "白纹伊蚊",
+                "致倦库蚊"
+              ],
+              "top_n": 2,
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "sex",
+              "device_type",
+              "dev_names"
+            ]
+          }
+        }
+      ],
+      "notes": "两种合计一次排名，不分蚊种或设备分别调用，也不另查全部设备榜单。",
+      "batch": 7
+    },
+    {
+      "id": "slots-basic-r07-one-temperature-range-001",
+      "category": "基础参数提取-一次查询指定范围",
+      "steps": [
+        {
+          "input": "查询2026年11月1日至7日广东省在15℃≤温度<25℃这一段的蚊虫监测数量，全部设备、生境、蚊种、性别，无其他环境限制，首尾全天，用柱状图。",
+          "expected": {
+            "action": "tool",
+            "tool": "environment_distribution",
+            "call_count": 1,
+            "args": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "lower": 15,
+                      "upper": 25,
+                      "lower_inclusive": true,
+                      "upper_inclusive": false
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "bar"
+            },
+            "unset_slots": [
+              "city",
+              "district",
+              "street",
+              "habitat_codes",
+              "mosquito_codes",
+              "sexes",
+              "dev_ids",
+              "tenant_ids",
+              "environment_filters"
+            ]
+          }
+        }
+      ],
+      "notes": "只查指定温度分组，不另查全温度范围或总量作为对照；一个温度轴一个区间。",
+      "batch": 7
+    }
+  ]
+}
