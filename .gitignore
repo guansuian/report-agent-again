@@ -1,9 +1,19 @@
 # 密钥和本机环境配置（示例文件可以提交）
 .env
 .env.*
+.env-*
 !.env.example
 !.env.sample
 !.env.template
+.envrc
+.envrc.local
+.direnv/
+config.local.yaml
+config.local.yml
+*.key
+*.pem
+*.p12
+*.pfx
 
 # Python 虚拟环境、缓存和安装产物
 .venv/
@@ -17,6 +27,9 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.cache/
+.uv-cache/
+.ipynb_checkpoints/
 .tox/
 .nox/
 .coverage
@@ -27,28 +40,43 @@ coverage.xml
 # 前端依赖、临时构建文件（保留 package-lock.json 和 backend/static）
 node_modules/
 .vite/
+.vite-temp/
+.eslintcache
+*.tsbuildinfo
+/frontend/playwright-report/
+/frontend/test-results/
 dist/
 build/
 coverage/
 
 # 本地日志、数据库和运行产物
 *.log
+*.log.*
 *.pid
 *.sqlite
 *.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
 *.sqlite-wal
 *.sqlite-shm
 *.sqlite3-wal
 *.sqlite3-shm
 *.db
+*.db-journal
 *.db-wal
 *.db-shm
 *.dump
 /logs/
 /backend/logs/
+/tmp/
+/backend/tmp/
+
+# 评测输出、链路追踪和本地会话（保留 evals 下的题库与 Mock 数据）
 /artifacts/
 /backend/artifacts/
+/.deer-flow/
 /backend/.deer-flow/
+.langgraph_api/
 
 # 编辑器和操作系统文件
 .idea/
