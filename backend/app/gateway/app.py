@@ -32,13 +32,14 @@ from core.agents.memory.manager import MemoryManager
 from core.agents.middlewares.memory_middleware import flush_background_writes
 from core.clients import CompanyClient
 from core.config.app_config import get_app_config
-from core.persistence.engine import close_engine, init_engine_from_config
+from core.persistence.engine import close_engine, get_session_factory, init_engine_from_config
 from core.persistence.thread_meta import make_thread_store
 from core.runtime.checkpointer.provider import make_checkpointer
 from core.runtime.events.store import make_run_event_store
 from core.runtime.runs.manager import RunManager
 from core.runtime.runs.store import make_run_store
 from core.runtime.stream_bridge.memory import MemoryStreamBridge
+from core.tracing.store import SpanStore
 
 # 全局日志开关：root logger 默认是 WARNING 且没有 handler，
 # 业务代码里的 logger.info(...) 会全部被丢掉（uvicorn 只配了自己的 logger）。
@@ -74,6 +75,11 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     # 启动清账：上次进程崩掉后留在库里的 pending/running 记录，这里统一标成 error，
     # 否则前端会把早就不存在的 run 一直显示成「正在生成中」。
     await app.state.run_manager.recover_orphans()
+    # 本次即使关闭了追踪，也要处理上个进程留下的记录。
+    sessions = get_session_factory()
+    if sessions is not None:
+        app.state.span_store = SpanStore(sessions)
+        await app.state.span_store.recover_orphans()
 
     # 长期记忆管理器每个进程共用一份，用户 ID 在每次调用时传入。
     # 关闭功能时不创建 mem0 对象，避免空配置启用它默认的模型和存储。

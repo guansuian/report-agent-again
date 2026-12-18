@@ -64,6 +64,10 @@ memory:
         collection_name: agent_memories_text_embedding_v4  # 与旧模型的记忆表分开。
         embedding_model_dims: 1024  # 与 embedder 的维度一致。
 
+# 调试时开启，重启后生效。完整业务输入输出保存在 PostgreSQL 的 run_spans 表。
+tracing:
+  enabled: true
+
 token_usage_enabled: true
 loop_detection_enabled: true
 token_budget_enabled: false

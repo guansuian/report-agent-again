@@ -124,8 +124,8 @@ function formatFormValue(value) {
   return String(value);
 }
 
-export function buildFormSummary(fields, values) {
-  const parts = [];
+export function buildFormSummary(fields, values, option) {
+  const parts = option ? [option.value] : [];
   for (const field of fields || []) {
     const value = values[field.name];
     if (isEmptyFormValue(value)) continue;
@@ -134,7 +134,7 @@ export function buildFormSummary(fields, values) {
   return parts.join('; ');
 }
 
-export function buildFormSubmissionValue(fields, values) {
+export function buildFormSubmissionValue(fields, values, option) {
   // 只靠「label: value; ...」会有歧义（label 里可能带分号），所以末尾再附一整块
   // 按字段名 key 的 JSON，模型想精确取值就解析这一块，不会认错字段。
   const record = {};
@@ -143,7 +143,15 @@ export function buildFormSubmissionValue(fields, values) {
     if (isEmptyFormValue(value)) continue;
     record[field.name] = value;
   }
-  return `${buildFormSummary(fields, values)} [values: ${JSON.stringify(record)}]`;
+  return `${buildFormSummary(fields, values, option)} [values: ${JSON.stringify(record)}]`;
+}
+
+export function createFormResponse(request, fields, values, option) {
+  const text = buildFormSubmissionValue(fields, values, option);
+  const response = createClarificationResponse(request, text);
+  // 顶层选项独立于表单字段，回显时按 ID 找到选中的按钮。
+  if (option) response.option_id = option.id;
+  return response;
 }
 
 // 提交时的字段 JSON 已经保存在回答消息中，刷新后从这里恢复表单值。

@@ -13,6 +13,7 @@ from langchain.agents.middleware.types import ModelCallResult, ModelRequest, Mod
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from core.agents.thread_state import ThreadState
+from core.tracing.context import trace_step
 
 # 与 create_export 当前支持的来源一致；旧接口产物不列入可导出清单。
 _EXPORT_TOOL_NAMES = {"region_analysis", "habitat_analysis", "environment_distribution"}
@@ -117,6 +118,9 @@ class DurableContextMiddleware(AgentMiddleware[ThreadState]):
         request: ModelRequest,
         handler: Callable[[ModelRequest], Awaitable[ModelResponse]],
     ) -> ModelCallResult:
-        new_request = self._inject(request)
+        # 只测注入，后面的模型调用由模型回调单独记录。
+        async with trace_step("DurableContextMiddleware", request) as step:
+            new_request = self._inject(request)
+            step.output = new_request
         response = await handler(new_request)
         return response

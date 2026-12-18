@@ -1,0 +1,91 @@
+{
+  "version": 3,
+  "name": "生境活跃度",
+  "cases": [
+    {
+      "id": "3.4-02",
+      "batch": 0,
+      "scenario": "生境数量",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "最近7天公园监测了多少只蚊虫？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "给出近 7 天公园生境的监测总只数",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "habitat_total",
+          "params": {
+            "habitat": "公园",
+            "days": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "3.4-07",
+      "batch": 0,
+      "scenario": "生境对比",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "公园和医院哪个地方蚊虫更多？",
+          "expected_action": "clarify_parameters",
+          "required_parameters": [
+            "date"
+          ]
+        },
+        {
+          "question_number": 1,
+          "user": "最近7天",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "须补日期。指出同一范围、同一时段内公园和医院哪个监测量更高",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "habitat_rank",
+          "params": {
+            "habitats": [
+              "公园",
+              "医院"
+            ],
+            "days": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "3.4-09",
+      "batch": 0,
+      "scenario": "多条件",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "广东省最近7天公园生境的白纹伊蚊有多少只？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "给出广东省近 7 天公园生境中白纹伊蚊的监测总只数",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "habitat_total",
+          "params": {
+            "province": "广东省",
+            "habitat": "公园",
+            "species": "白纹伊蚊",
+            "days": 7
+          }
+        }
+      ]
+    }
+  ]
+}

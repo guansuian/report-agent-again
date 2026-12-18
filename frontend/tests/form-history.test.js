@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildFormSubmissionValue, buildFormSummary, clarificationState, createClarificationResponse, parseFormFields, restoreFormValues } from '../src/lib/humanInput.js';
+import { buildFormSubmissionValue, buildFormSummary, clarificationState, createClarificationResponse, createFormResponse, parseFormFields, restoreFormValues } from '../src/lib/humanInput.js';
 import { groupMessagesForDisplay, historyMessages } from '../src/lib/messages.js';
 
 const fields = parseFormFields([
@@ -25,6 +25,21 @@ test('表单回答经过历史保存和读取后，六种控件的值都能恢�
   assert.equal(clarificationState(messages).openRequest, null);
   assert.equal(groupMessagesForDisplay(messages).some(group => group.role === 'user'), false);
   assert.equal(buildFormSummary(fields, restoreFormValues(fields, answer.value)).includes('[values:'), false);
+});
+
+test('顶层选项和表单一起提交并回显，即使下拉字段与选项重复', () => {
+  const option = { id: 'option-1', label: '销售额', value: '销售额' };
+  const request = { request_id: 'mixed', source: 'ask_clarification', input_mode: 'form', options: [option] };
+  const values = { metric: '销售额', limit: '5' };
+  const response = createFormResponse(request, fields, values, option);
+  assert.equal(response.response_kind, 'text');
+  assert.equal(response.option_id, option.id);
+  assert.equal(response.request_id, request.request_id);
+  assert.match(response.value, /^销售额; 条数: 5; 指标: 销售额 /);
+  const restored = restoreFormValues(fields, response.value);
+  assert.equal(restored.metric, '销售额');
+  assert.equal(restored.limit, '5');
+  assert.equal(buildFormSummary([], {}, option), '销售额');
 });
 
 test('恢复时保留未勾选、零和未填写字段，摘要不包含字段 JSON', () => {

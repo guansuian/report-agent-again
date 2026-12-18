@@ -69,6 +69,27 @@ def set_response(client, **changes):
     client.post.side_effect = post
 
 
+def test_default_axes_in_tool_description_match_platform_rounding():
+    # 直接检查模型能看到的示例，防止默认分组和实际工具入参脱节。
+    description = environment_distribution.description
+    start = description.index('{"axes"')
+    example, _ = json.JSONDecoder().raw_decode(description[start:])
+    args = environment_distribution.args_schema.model_validate({**BASE_ARGS, **example})
+    assert [axis.sensor_type for axis in args.axes] == ["temp", "hum"]
+    expected_ranges = {
+        "temp": [(0, 15), (16, 25), (26, 30), (31, 35), (36, 80)],
+        "hum": [(0, 35), (36, 50), (51, 65), (66, 80), (81, 90), (91, 100)],
+    }
+    for axis in args.axes:
+        ranges = expected_ranges[axis.sensor_type]
+        assert len(axis.intervals) == len(ranges)
+        for interval, (low, high) in zip(axis.intervals, ranges):
+            assert interval.lower == low - 0.5
+            assert interval.lower_inclusive == (low > 0)
+            assert interval.upper == high + 0.5
+            assert not interval.upper_inclusive
+
+
 def test_post_passes_all_filters_and_half_open_dates(client):
     result, artifact = call_tool(
         city="深圳市", habitat_codes=["park"], mosquito_codes=["aedes"],

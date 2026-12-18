@@ -21,6 +21,7 @@ import { FollowupSuggestions } from './components/FollowupSuggestions.jsx';
 
 // 独立页面和报表图表按需加载。
 const RunUsagePage = lazy(() => import('./components/RunUsagePage.jsx').then(module => ({ default: module.RunUsagePage })));
+const RunTracePage = lazy(() => import('./components/RunTracePage.jsx'));
 const UserManagementPage = lazy(() => import('./components/UserManagementPage.jsx').then(module => ({ default: module.UserManagementPage })));
 const EvaluationPage = lazy(() => import('./components/EvaluationPage.jsx').then(module => ({ default: module.EvaluationPage })));
 
@@ -147,13 +148,17 @@ export default function App() {
   function logout() { saveLogin(null); setIdentity(null); }
   const usageThreadId = pageHash.match(/^#\/threads\/([\w-]{1,64})\/token-usage$/)?.[1];
   const profileOpen = pageHash === '#/profile';
+  const traceRunId = pageHash.match(/^#\/runs\/([\w-]{1,64})\/trace$/)?.[1];
   const evaluationOpen = pageHash === '#/evals';
-  const secondaryPageOpen = Boolean(usageThreadId) || profileOpen || evaluationOpen;
+  const secondaryPageOpen = Boolean(usageThreadId || traceRunId) || profileOpen || evaluationOpen;
   if (!identity) return <Login onLogin={login} />;
   return <>
     <IconSprite />
     {/* 切换独立页面时保留聊天页，避免中断正在接收的回复和丢失输入。 */}
     <div hidden={secondaryPageOpen}><ChatPage key={identity.userId} userId={identity.userId} active={!secondaryPageOpen} onLogout={logout} /></div>
+    {traceRunId && <Suspense fallback={<div className="run-usage-page"><div className="usage-page-loading" role="status">正在加载链路追踪…</div></div>}>
+      <RunTracePage key={`${identity.userId}:${traceRunId}`} runId={traceRunId} userId={identity.userId} onBack={() => { window.location.hash = ''; }} onLogout={logout} />
+    </Suspense>}
     {usageThreadId && <Suspense fallback={<div className="run-usage-page"><div className="usage-page-loading" role="status">正在加载用量页面…</div></div>}><RunUsagePage key={`${identity.userId}:${usageThreadId}`} threadId={usageThreadId} userId={identity.userId} onBack={() => { window.location.hash = ''; }} onLogout={logout} /></Suspense>}
     {profileOpen && <Suspense fallback={<div className="user-management-page"><div className="usage-page-loading" role="status">正在加载用户管理…</div></div>}><UserManagementPage key={identity.userId} userId={identity.userId} onBack={() => { window.location.hash = ''; }} onLogout={logout} /></Suspense>}
     {evaluationOpen && <Suspense fallback={<div className="evaluation-page"><div className="usage-page-loading" role="status">正在加载评测中心…</div></div>}><EvaluationPage key={identity.userId} userId={identity.userId} onBack={() => { window.location.hash = ''; }} onLogout={logout} /></Suspense>}
@@ -269,7 +274,7 @@ function ChatPage({ userId, active, onLogout }) {
       </div>{!!reports.length && <div className="report-panel-shell" inert={!reportPanelOpen}><ReportPanel key={session.id} reports={reports} selectedId={reportSelection?.threadId === session.id ? reportSelection.id : null} onSelect={toggleReport} onClose={() => setReportSelection(previous => ({ ...previous, open: false }))} onQuestion={questionReport} active={active && Boolean(reportPanelOpen)} /></div>}</div>
     </main>
     <div className={`toast${notice ? ' visible' : ''}`} role="status">{notice}</div>
-    {dialog && <Modal key={dialog.session?.id || dialog.type} title={({ manage: '管理对话', open: '打开已有会话', tasks: '任务记录', help: '帮助中心' })[dialog.type]} wide={dialog.type === 'tasks'} onClose={() => setDialog(null)}>
+    {active && dialog && <Modal key={dialog.session?.id || dialog.type} title={({ manage: '管理对话', open: '打开已有会话', tasks: '任务记录', help: '帮助中心' })[dialog.type]} wide={dialog.type === 'tasks'} onClose={() => setDialog(null)}>
       {dialog.type === 'tasks' ? <RunHistory threadId={session.id} userId={userId} /> : dialog.type === 'manage' ? <ManageSession session={dialog.session} onCopy={() => void copy(dialog.session.id, '已复制会话 ID')} onRename={async title => { const saved = await chat.rename(dialog.session.id, title); if (saved) setDialog(null); return saved; }} onRemove={() => { if (chat.remove(dialog.session.id)) { setDialog(null); toast('已移出本机列表，服务器记录保留。'); } }} /> : dialog.type === 'open' ? <OpenSession onOpen={async id => { const opened = await chat.open(id); if (opened) { setQuery(''); setDialog(null); } return opened; }} /> : dialog.type === 'help' ? <><p>输入问题，按 Enter 发送；Shift + Enter 换行。</p><p>会话列表、名称和聊天记录从服务器读取，重新登录相同的用户 ID 即可找回。</p><p>任务记录可以查看每次运行的状态和失败原因。</p><div className="dialog-note">当前暂不支持停止后台任务、上传附件和删除服务器记录。</div></> : null}
     </Modal>}
   </>;

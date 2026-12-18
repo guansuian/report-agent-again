@@ -56,9 +56,11 @@ def ask_clarification_tool(
 ) -> str:
     """当信息不足或需求有歧义时，先向用户提问，等用户回答后再继续。
 
-    遇到下面这些情况要先问，不要自己猜：
-    - 缺少必要信息：没说时间范围、指标口径、拆分维度
-    - 需求有歧义：同一句话能理解成好几种做法
+    先结合上下文判断查询目标，再检查必要条件。
+    - ambiguous_requirement 用于存在多个合理查询目标的情况。先问用户想查什么，可用 options 列出候选目标。
+      比较或排名时，如果还不清楚要比较哪个指标，先确认指标，不能自行选定指标后只问日期。
+      可以附带询问相关条件。若只有部分候选目标需要日期等条件，表单中这些字段必须设为选填（required=false）。
+    - missing_info 仅用于目标已经明确、仍缺少必要条件的情况。只问尚未提供的必要条件，可设为必填（required=true）。
     - 有多种做法：需要用户选一个方向
     - 有风险的操作：可能要改数据、删东西，先确认
 
@@ -76,7 +78,7 @@ def ask_clarification_tool(
         clarification_type: 问题属于哪一类，取值见上面的类型定义。
         context: 可选的补充说明，解释为什么要问，帮用户理解背景。
         options: 可选的候选项列表。只有「请用户选一个」时才填，最多 10 个。
-        fields: 可选的表单字段定义，一次收集多个值。传了 fields 就优先用它，忽略 options。
+        fields: 可选的表单字段定义，一次收集多个值。与顶层 options 同时传入时，选项和表单一起展示、一起提交。
             每个字段是 {name(唯一标识), label(显示名), type(text/textarea/number/select/multi_select/checkbox/date),
             required(是否必填), options(select/multi_select 必填), placeholder(提示)}。
             最多 16 个字段、每字段 24 个选项、名字/标签/选项/占位符最多 200 字，超了会整体降级成纯文本问题。

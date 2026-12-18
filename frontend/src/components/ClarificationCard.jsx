@@ -5,8 +5,8 @@ import dayjs from 'dayjs';
 import 'dayjs/locale/zh-cn';
 import { Icon } from '../Icons.jsx';
 import {
-  buildFormSubmissionValue, buildFormSummary, buildInitialFormValues,
-  createClarificationResponse, findMissingRequiredFields, parseFormFields, restoreFormValues,
+  buildFormSummary, buildInitialFormValues, createClarificationResponse, createFormResponse,
+  findMissingRequiredFields, parseFormFields, restoreFormValues,
 } from '../lib/humanInput.js';
 
 // 单个表单字段的输入控件。checkbox 由调用方单独渲染（它的 label 布局不一样）。
@@ -49,7 +49,8 @@ export function ClarificationCard({ request, answer, active, disabled, onAnswer 
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
   const options = request.options || [];
-  const option = options.find(item => item.id === selected);
+  const selectedId = answer ? answer.option_id : selected;
+  const option = options.find(item => item.id === selectedId);
   const ready = Boolean(option || text.trim()) && active && !answer && !disabled && !submitting;
   const locked = disabled || submitting || !active || Boolean(answer);
 
@@ -60,7 +61,15 @@ export function ClarificationCard({ request, answer, active, disabled, onAnswer 
   const [formValues, setFormValues] = useState(() => buildInitialFormValues(fields));
   const restoredValues = answer && showForm ? restoreFormValues(fields, answer.value) : null;
   const displayedValues = restoredValues || formValues;
-  const answerText = restoredValues ? buildFormSummary(fields, restoredValues) : answer?.value;
+  const answerText = restoredValues ? buildFormSummary(fields, restoredValues, option) : answer?.value;
+
+  const optionButtons = options.length > 0 && <div className="clarification-options">
+    {options.map(item => <label className={`clarification-option${selectedId === item.id ? ' selected' : ''}`} key={item.id}>
+      <input type="radio" name={`${id}-option`} value={item.id} checked={selectedId === item.id}
+        onChange={() => { setSelected(item.id); setText(''); setFormError(''); }} />
+      <span>{item.label}</span>
+    </label>)}
+  </div>;
 
   function changeField(name, value) {
     setFormError('');
@@ -80,9 +89,9 @@ export function ClarificationCard({ request, answer, active, disabled, onAnswer 
     if (locked) return;
     const missing = findMissingRequiredFields(fields, formValues);
     if (missing.length) { setFormError('请填写必填项：' + missing.map(field => field.label).join('、')); return; }
-    if (!buildFormSummary(fields, formValues).trim()) { setFormError('请至少填写一项后再提交。'); return; }
+    if (!buildFormSummary(fields, formValues, option).trim()) { setFormError('请至少填写一项后再提交。'); return; }
     setSubmitting(true);
-    try { await onAnswer(createClarificationResponse(request, buildFormSubmissionValue(fields, formValues))); }
+    try { await onAnswer(createFormResponse(request, fields, formValues, option)); }
     finally { setSubmitting(false); }
   }
 
@@ -93,6 +102,7 @@ export function ClarificationCard({ request, answer, active, disabled, onAnswer 
     {showForm ? <form className="clarification-form" onSubmit={submitForm}>
       <fieldset disabled={locked}>
         <legend className="sr-only">填写表单补充信息</legend>
+        {optionButtons}
         {fields.map(field => field.type === 'checkbox' ? <label className="clarification-checkbox" key={field.name}>
           <input type="checkbox" checked={displayedValues[field.name] === true} disabled={locked} onChange={event => changeField(field.name, event.target.checked)} />
           <span>{field.label}{field.required ? <em className="required-star">*</em> : null}</span>
@@ -107,7 +117,7 @@ export function ClarificationCard({ request, answer, active, disabled, onAnswer 
     </form> : answer ? <div className="clarification-answer"><span>{answer.pending ? '提交的回答' : '你的回答'}</span><strong>{answer.value}</strong></div> : <form onSubmit={submit}>
       <fieldset disabled={locked}>
         <legend className="sr-only">选择一个选项，或填写自己的回答</legend>
-        {!!options.length && <div className="clarification-options">{options.map(item => <label className={`clarification-option${selected === item.id ? ' selected' : ''}`} key={item.id}><input type="radio" name={`${id}-option`} value={item.id} checked={selected === item.id} onChange={() => { setSelected(item.id); setText(''); }} /><span>{item.label}</span></label>)}</div>}
+        {optionButtons}
         <label className="clarification-input-label" htmlFor={`${id}-answer`}>{options.length ? '也可以填写其他回答' : '你的回答'}</label>
         <textarea id={`${id}-answer`} rows="2" placeholder={options.length ? '没有合适的选项？在这里补充…' : '请在这里填写…'} value={text} onChange={event => { setText(event.target.value); setSelected(''); }} />
       </fieldset>

@@ -1,12 +1,34 @@
-"""追踪回调工厂 —— 对应真实 deer-flow 的 deerflow/tracing/factory.py:build_tracing_callbacks。
+"""参考 DeerFlow，只在根图注册一次追踪回调。"""
 
-真实实现会按配置构造 Langfuse / LangSmith 的 callback handler。
-这里返回空列表占位（相当于 tracing 关闭）。
-"""
+import logging
+from contextlib import contextmanager
 
-from __future__ import annotations
+from core.persistence.engine import get_session_factory
+from core.tracing.context import current_recorder
+from core.tracing.handler import TraceCallbackHandler
+from core.tracing.recorder import TraceRecorder
+from core.tracing.store import SpanStore
+
+logger = logging.getLogger(__name__)
 
 
-def build_tracing_callbacks() -> list:
-    """返回要挂到 graph 根节点的 tracing callback 列表。"""
-    return []
+@contextmanager
+def run_tracing(record, config):
+    """退出时恢复上下文。已创建的记忆任务仍持有本次记录器。"""
+    recorder = None
+    if record.tracing_enabled:
+        sessions = get_session_factory()
+        if sessions is None:
+            logger.warning("运行 %s 没有 PostgreSQL 连接，无法记录链路", record.run_id)
+        else:
+            recorder = TraceRecorder(
+                SpanStore(sessions), record.run_id, record.thread_id, record.user_id
+            )
+            config = dict(config)
+            config["callbacks"] = [*config.get("callbacks", []), TraceCallbackHandler(recorder)]
+
+    marker = current_recorder.set(recorder)
+    try:
+        yield config
+    finally:
+        current_recorder.reset(marker)

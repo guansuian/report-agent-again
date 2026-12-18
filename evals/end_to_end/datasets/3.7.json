@@ -1,0 +1,97 @@
+{
+  "version": 3,
+  "name": "设备与数据关联查询",
+  "cases": [
+    {
+      "id": "3.7-02",
+      "batch": 0,
+      "scenario": "单设备趋势",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "星尘X2-0543最近7天数据变化怎么样？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "答对这台设备近 7 天监测量的总体变化方向。无需逐日列数",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "trend",
+          "params": {
+            "device": "星尘X2-0543",
+            "days": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "3.7-05",
+      "batch": 0,
+      "scenario": "设备排名",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "深圳市最近7天哪台设备监测的白纹伊蚊最多？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "指出深圳近 7 天白纹伊蚊监测量最高的设备",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "device_rank",
+          "params": {
+            "city": "深圳市",
+            "days": 7,
+            "species": "白纹伊蚊",
+            "top_n": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "4-07",
+      "batch": 0,
+      "scenario": "设备追问",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "查一下星尘X2-0543。",
+          "expected_action": "clarify_intent",
+          "user_intent": "查询这台设备的蚊虫监测总量"
+        },
+        {
+          "question_number": 2,
+          "user": "它最近7天监测了多少只？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "首轮须通过追问工具澄清想查什么，可附带询问相关条件，不能先交付设备信息或只问日期。第二轮沿用同一设备，答对近 7 天的监测总只数。",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "device_info",
+          "params": {
+            "device": "星尘X2-0543"
+          }
+        },
+        {
+          "step": 2,
+          "question_number": 2,
+          "method": "total",
+          "params": {
+            "device_id": {
+              "from_step": 1,
+              "field": "device_id"
+            },
+            "days": 7
+          }
+        }
+      ]
+    }
+  ]
+}

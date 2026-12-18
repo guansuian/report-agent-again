@@ -1,0 +1,2732 @@
+{
+  "version": 1,
+  "name": "排名比较",
+  "cases": [
+    {
+      "id": "interpret-ranking-001",
+      "batch": 0,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至5日，广东省哪天监测到的白纹伊蚊最多？有多少只？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-05",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-05 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 10,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 10
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 18,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 18
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 15,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 15
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 21,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 21
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 13,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 13
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 5,
+              "total_count": 77,
+              "peak": {
+                "count": 21,
+                "time_points": [
+                  "2026-11-04"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "11月4日最多，为21只。"
+        ],
+        "evidence": [
+          "1日至5日依次为10只、18只、15只、21只、13只。"
+        ],
+        "forbidden_claims": [
+          "把其他日期列为最高日。",
+          "把五天合计当成单日最高值。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-002",
+      "batch": 0,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至5日，广东省哪天监测到的白纹伊蚊最多？有多少只？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-05",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-05 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 10,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 10
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 21,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 21
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 15,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 15
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 21,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 21
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 13,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 13
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 5,
+              "total_count": 80,
+              "peak": {
+                "count": 21,
+                "time_points": [
+                  "2026-11-02",
+                  "2026-11-04"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "11月2日和4日并列最高，都是21只。"
+        ],
+        "evidence": [
+          "1日至5日依次为10只、21只、15只、21只、13只。"
+        ],
+        "forbidden_claims": [
+          "断言只有一天最高。",
+          "把两个最高日的数量相加作为单日最高值。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-003",
+      "batch": 0,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月，广东省哪天监测到的白纹伊蚊最多？有多少只？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-30",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-30 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 10,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 10
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-13",
+                  "total_count": 21,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 21
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-30",
+                  "total_count": 13,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 13
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 3,
+              "total_count": 44,
+              "peak": {
+                "count": 21,
+                "time_points": [
+                  "2026-11-13"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "已返回的日期中，11月13日最多，为21只。",
+          "其他日期没有返回，无法确认整月最高日。"
+        ],
+        "evidence": [
+          "查询范围是11月1日至30日，只返回1日10只、13日21只、30日13只。"
+        ],
+        "forbidden_claims": [
+          "认定13日一定是全月最高日。",
+          "把其余日期的数量当作0。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-004",
+      "batch": 1,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省白纹伊蚊的监测数量最低的是哪天？最高日比最低日多多少只？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 6,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 6
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 12,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 12
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 3,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 3
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 9,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 9
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 10,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 10
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-06",
+                  "total_count": 15,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 15
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-07",
+                  "total_count": 7,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 7
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 7,
+              "total_count": 62,
+              "peak": {
+                "count": 15,
+                "time_points": [
+                  "2026-11-06"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "3日最低，最高日比最低日多12只。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为6只、12只、3只、9只、10只、15只、7只。"
+        ],
+        "forbidden_claims": [
+          "把最大值15当作差值。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-005",
+      "batch": 1,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省白纹伊蚊的监测数量最低的是哪天？最高日比最低日多多少只？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 6,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 6
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 12,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 12
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 9,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 9
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 10,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 10
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-06",
+                  "total_count": 15,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 15
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-07",
+                  "total_count": 7,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 7
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 6,
+              "total_count": 59,
+              "peak": {
+                "count": 15,
+                "time_points": [
+                  "2026-11-06"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "已返回日期中1日最低，6日最高，相差9只。",
+          "缺3日，不能确认整周最低日及极差。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为6只、12只、缺失、9只、10只、15只、7只。"
+        ],
+        "forbidden_claims": [
+          "断言全周极差为9只或把3日当作0。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-006",
+      "batch": 1,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省白纹伊蚊的监测数量最低的是哪天？最高日比最低日多多少只？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 6,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 6
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 12,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 12
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 0,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 0
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 9,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 9
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 10,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 10
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-06",
+                  "total_count": 15,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 15
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-07",
+                  "total_count": 7,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 7
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 7,
+              "total_count": 59,
+              "peak": {
+                "count": 15,
+                "time_points": [
+                  "2026-11-06"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "3日为0，是最低日，最高日比最低日多15只。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为6只、12只、0只、9只、10只、15只、7只。"
+        ],
+        "forbidden_claims": [
+          "忽略3日的零值。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-007",
+      "batch": 2,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省监测数量排在前两名的城市有哪些？两市相差多少只？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 1,
+              "page_size": 2,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 1,
+                "page_size": 2
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 4,
+              "scope_monitor_count": 260,
+              "page_monitor_count": 180,
+              "page": 1,
+              "page_size": 2,
+              "returned_count": 2,
+              "has_more": true,
+              "regions": [
+                {
+                  "region_code": "440100",
+                  "region_name": "广州市",
+                  "monitor_count": 100,
+                  "valid_device_count": 10,
+                  "avg_monitor_count": 10.0,
+                  "rank": 1,
+                  "ratio": 38.46,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440300",
+                  "region_name": "深圳市",
+                  "monitor_count": 80,
+                  "valid_device_count": 4,
+                  "avg_monitor_count": 20.0,
+                  "rank": 2,
+                  "ratio": 30.77,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州第一，深圳第二，相差20只。"
+        ],
+        "evidence": [
+          "按总量降序，第一页的广州100只，深圳80只。"
+        ],
+        "forbidden_claims": [
+          "把平均量当成总量来排名。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-008",
+      "batch": 2,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省这页哪个城市的监测数量最低？它也是全省最低的吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 1,
+              "page_size": 2,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 1,
+                "page_size": 2
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 4,
+              "scope_monitor_count": 260,
+              "page_monitor_count": 180,
+              "page": 1,
+              "page_size": 2,
+              "returned_count": 2,
+              "has_more": true,
+              "regions": [
+                {
+                  "region_code": "440100",
+                  "region_name": "广州市",
+                  "monitor_count": 100,
+                  "valid_device_count": 10,
+                  "avg_monitor_count": 10.0,
+                  "rank": 1,
+                  "ratio": 38.46,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440300",
+                  "region_name": "深圳市",
+                  "monitor_count": 80,
+                  "valid_device_count": 4,
+                  "avg_monitor_count": 20.0,
+                  "rank": 2,
+                  "ratio": 30.77,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "本页深圳最低，还有下一页，无法据此认定深圳是全省最低。"
+        ],
+        "evidence": [
+          "第一页只有前两名，另两市共80只。"
+        ],
+        "forbidden_claims": [
+          "认定深圳全省最低。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-009",
+      "batch": 2,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省监测数量排在第三的是哪座城市？这一页的第一行是全省冠军吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 2,
+              "page_size": 2,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 2,
+                "page_size": 2
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 4,
+              "scope_monitor_count": 260,
+              "page_monitor_count": 80,
+              "page": 2,
+              "page_size": 2,
+              "returned_count": 2,
+              "has_more": false,
+              "regions": [
+                {
+                  "region_code": "440600",
+                  "region_name": "佛山市",
+                  "monitor_count": 50,
+                  "valid_device_count": 5,
+                  "avg_monitor_count": 10.0,
+                  "rank": 3,
+                  "ratio": 19.23,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440400",
+                  "region_name": "珠海市",
+                  "monitor_count": 30,
+                  "valid_device_count": 2,
+                  "avg_monitor_count": 15.0,
+                  "rank": 4,
+                  "ratio": 11.54,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "佛山排名第三，本页首行并非全省第一。"
+        ],
+        "evidence": [
+          "第二页列出第3名佛山、第4名珠海。"
+        ],
+        "forbidden_claims": [
+          "将本页排头当全省第一。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-010",
+      "batch": 3,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省按城市监测总量降序排列，第二页这两个城市分别排第几？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 2,
+              "page_size": 2,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 2,
+                "page_size": 2
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 4,
+              "scope_monitor_count": 260,
+              "page_monitor_count": 80,
+              "page": 2,
+              "page_size": 2,
+              "returned_count": 2,
+              "has_more": false,
+              "regions": [
+                {
+                  "region_code": "440600",
+                  "region_name": "佛山市",
+                  "monitor_count": 50,
+                  "valid_device_count": 5,
+                  "avg_monitor_count": 10.0,
+                  "rank": 3,
+                  "ratio": 19.23,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440400",
+                  "region_name": "珠海市",
+                  "monitor_count": 30,
+                  "valid_device_count": 2,
+                  "avg_monitor_count": 15.0,
+                  "rank": 4,
+                  "ratio": 11.54,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "佛山第3，珠海第4。"
+        ],
+        "evidence": [
+          "第二页返回两市，原始排名为3和4。"
+        ],
+        "forbidden_claims": [
+          "把本页两行重排成第一和第二。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-011",
+      "batch": 3,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省按城市监测总量降序排列，最后一名是哪座城市？比倒数第二名少多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 2,
+              "page_size": 2,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 2,
+                "page_size": 2
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 4,
+              "scope_monitor_count": 260,
+              "page_monitor_count": 80,
+              "page": 2,
+              "page_size": 2,
+              "returned_count": 2,
+              "has_more": false,
+              "regions": [
+                {
+                  "region_code": "440600",
+                  "region_name": "佛山市",
+                  "monitor_count": 50,
+                  "valid_device_count": 5,
+                  "avg_monitor_count": 10.0,
+                  "rank": 3,
+                  "ratio": 19.23,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440400",
+                  "region_name": "珠海市",
+                  "monitor_count": 30,
+                  "valid_device_count": 2,
+                  "avg_monitor_count": 15.0,
+                  "rank": 4,
+                  "ratio": 11.54,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "珠海最后，比佛山少20只。"
+        ],
+        "evidence": [
+          "共4市，第三名50，第四名30，本页已到底。"
+        ],
+        "forbidden_claims": [
+          "认为最后一页无法判断末位。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-012",
+      "batch": 3,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省设备监测数量排行榜前三条里，排在最后的是哪台？能确定它在全省所有设备中也是最少的吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "top_n": 3
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备排名查询完成。",
+              "report_type": "device_rank",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省",
+                "top_n": 3
+              },
+              "species": null,
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "device_id": 801,
+                  "device_name": "东湖监测点",
+                  "rank": 1,
+                  "total_count": 55,
+                  "ratio": 55.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 802,
+                  "device_name": "南园监测点",
+                  "rank": 2,
+                  "total_count": 30,
+                  "ratio": 30.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 803,
+                  "device_name": "西山监测点",
+                  "rank": 3,
+                  "total_count": 15,
+                  "ratio": 15.0,
+                  "monitor_address": null
+                }
+              ],
+              "returned_count": 3,
+              "unique_device_count": 3,
+              "duplicate_device_ids": [],
+              "total_count": 100,
+              "ratio_scope": "ratio 为本次返回榜单内的百分比，100 表示 100%；Top N 会改变分母，不代表全省或全部设备的占比。",
+              "scope": "查询条件及账号权限范围内返回条目的监测统计；合计仅代表本次榜单，不代表设备实际捕获量。",
+              "note": "保留接口原始条目、顺序、名次及占比；Top N 指前 N 条结果，不保证是 N 台不同设备。返回列表不保证覆盖全部匹配数据，未返回设备不补零，也不能用于推断数量最少的设备。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "前三条中西山最少，榜单没有覆盖保证，无法认定全省最少。"
+        ],
+        "evidence": [
+          "前三条依次为55、30、15只。"
+        ],
+        "forbidden_claims": [
+          "把截取榜单末位当作全部设备末位。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-013",
+      "batch": 4,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省这份设备榜前三条分别对应几台不同设备？能确定按设备合计后的全省第一名吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "top_n": 3
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备排名查询完成。",
+              "report_type": "device_rank",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省",
+                "top_n": 3
+              },
+              "species": null,
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "device_id": 801,
+                  "device_name": "东湖监测点",
+                  "rank": 1,
+                  "total_count": 45,
+                  "ratio": 45.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 802,
+                  "device_name": "南园监测点",
+                  "rank": 2,
+                  "total_count": 35,
+                  "ratio": 35.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 802,
+                  "device_name": "南园监测点",
+                  "rank": 3,
+                  "total_count": 20,
+                  "ratio": 20.0,
+                  "monitor_address": null
+                }
+              ],
+              "returned_count": 3,
+              "unique_device_count": 2,
+              "duplicate_device_ids": [
+                802
+              ],
+              "total_count": 100,
+              "ratio_scope": "ratio 为本次返回榜单内的百分比，100 表示 100%；Top N 会改变分母，不代表全省或全部设备的占比。",
+              "scope": "查询条件及账号权限范围内返回条目的监测统计；合计仅代表本次榜单，不代表设备实际捕获量。",
+              "note": "保留接口原始条目、顺序、名次及占比；Top N 指前 N 条结果，不保证是 N 台不同设备。返回列表不保证覆盖全部匹配数据，未返回设备不补零，也不能用于推断数量最少的设备。本次存在重复设备 ID，未合并条目；仅合并截取后的 Top N 不能得到完整的每台设备总量排名。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "只有两台不同设备。",
+          "榜单被截断且设备重复，不能确定完整设备合计排名。"
+        ],
+        "evidence": [
+          "东湖45只，南园35和20只，重复ID为802。"
+        ],
+        "forbidden_claims": [
+          "认定全省第一必为东湖或南园。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-014",
+      "batch": 4,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省按平均每台设备监测量排名，第一名是哪座城市？它的监测总量也是第一吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "avg_monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 1,
+              "page_size": 20,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "avg_monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 1,
+                "page_size": 20
+              },
+              "applied_query": null,
+              "metric": "设备平均监测量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 3,
+              "scope_monitor_count": 220,
+              "page_monitor_count": 220,
+              "page": 1,
+              "page_size": 20,
+              "returned_count": 3,
+              "has_more": false,
+              "regions": [
+                {
+                  "region_code": "440300",
+                  "region_name": "深圳市",
+                  "monitor_count": 80,
+                  "valid_device_count": 4,
+                  "avg_monitor_count": 20.0,
+                  "rank": 1,
+                  "ratio": 36.36,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440100",
+                  "region_name": "广州市",
+                  "monitor_count": 100,
+                  "valid_device_count": 10,
+                  "avg_monitor_count": 10.0,
+                  "rank": 2,
+                  "ratio": 45.45,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440600",
+                  "region_name": "佛山市",
+                  "monitor_count": 40,
+                  "valid_device_count": 8,
+                  "avg_monitor_count": 5.0,
+                  "rank": 3,
+                  "ratio": 18.18,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "深圳均量第一，广州总量第一。"
+        ],
+        "evidence": [
+          "每台依次20、10、5，只数合计分别80、100、40。"
+        ],
+        "forbidden_claims": [
+          "默认排名字段是总量。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-015",
+      "batch": 4,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至5日，广东省白纹伊蚊的监测数量最高的日期有哪些？从这些日期往后看，第二天的数量都下降了吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-05",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-05 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 30,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 30
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 12,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 12
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 12,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 12
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 11,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 11
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 30,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 30
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 5,
+              "total_count": 95,
+              "peak": {
+                "count": 30,
+                "time_points": [
+                  "2026-11-01",
+                  "2026-11-05"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "1日和5日并列最高。",
+          "2日低于1日，6日超出查询范围，不能断言每个峰值次日都下降。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为30只、12只、12只、11只、30只。"
+        ],
+        "forbidden_claims": [
+          "自行补出6日数据或把最后一天当无下降。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-016",
+      "batch": 5,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至5日，广东省白纹伊蚊的监测数量和前一天相比，增加只数最多的日期有哪些？当天分别增加几只？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-05",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-05 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 10,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 10
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 18,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 18
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 15,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 15
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 23,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 23
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 20,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 20
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 5,
+              "total_count": 86,
+              "peak": {
+                "count": 23,
+                "time_points": [
+                  "2026-11-04"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "2日、4日并列，各增加8只。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为10只、18只、15只、23只、20只。"
+        ],
+        "forbidden_claims": [
+          "只报数量最高的4日。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-017",
+      "batch": 5,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至5日，广东省白纹伊蚊的监测数量只看相邻两天都有记录的情况，增加最多的是哪天？能确定它也是整个时段增加最多的一天吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-05",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-05 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 9,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 9
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 16,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 16
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 25,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 25
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 28,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 28
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 4,
+              "total_count": 78,
+              "peak": {
+                "count": 28,
+                "time_points": [
+                  "2026-11-05"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "可比较的相邻日中2日增加7只最多。",
+          "缺3日，无法确定整个时段的最大日增量。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为9只、16只、缺失、25只、28只。"
+        ],
+        "forbidden_claims": [
+          "用4日与2日相差9只作为单日增量。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-018",
+      "batch": 5,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至5日，广东省白纹伊蚊的监测数量按不同的数量从高到低排，第二高和最低分别出现在哪些日期？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-05",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-05 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 30,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 30
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 10,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 10
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 10,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 10
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 25,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 25
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 18,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 18
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 5,
+              "total_count": 93,
+              "peak": {
+                "count": 30,
+                "time_points": [
+                  "2026-11-01"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "第二高为4日，2日和3日同为最低。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为30只、10只、10只、25只、18只。"
+        ],
+        "forbidden_claims": [
+          "只给最低日中的一个，或把18当第二高。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-019",
+      "batch": 6,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至5日，广东省白纹伊蚊的监测数量单日最高和前一天相比增加最多的是同一天吗？请列全。",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-05",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-05 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 4,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 4
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 16,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 16
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 15,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 15
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 27,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 27
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 17,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 17
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 5,
+              "total_count": 79,
+              "peak": {
+                "count": 27,
+                "time_points": [
+                  "2026-11-04"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "4日单日最高，2日与4日并列增加最多，两项有重合但不完全一致。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为4只、16只、15只、27只、17只。"
+        ],
+        "forbidden_claims": [
+          "只提4日，漏掉2日。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-020",
+      "batch": 6,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至5日，广东省白纹伊蚊的监测数量最低是哪天？比前一天少得最多的也是那天吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-05",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-05 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 18,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 18
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 15,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 15
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 9,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 9
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 4,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 4
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 2,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 2
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 5,
+              "total_count": 48,
+              "peak": {
+                "count": 18,
+                "time_points": [
+                  "2026-11-01"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "5日最低，3日比前一天少6只，减少量最大。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为18只、15只、9只、4只、2只。"
+        ],
+        "forbidden_claims": [
+          "用最低值替代最大减少量。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-021",
+      "batch": 6,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至6日，广东省白纹伊蚊的监测数量请按单日增加的只数给能比较的相邻日排序。",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-06",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-06 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 8,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 8
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 13,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 13
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 17,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 17
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 28,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 28
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-06",
+                  "total_count": 31,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 31
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 5,
+              "total_count": 97,
+              "peak": {
+                "count": 31,
+                "time_points": [
+                  "2026-11-06"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "2日增加5只，3日增加4只，6日增加3只，按此顺序递减。",
+          "4日缺失，5日无法与前一天相比。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为8只、13只、17只、缺失、28只、31只。"
+        ],
+        "forbidden_claims": [
+          "把3日至5日的差额当成一个自然日的增量。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-022",
+      "batch": 7,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至6日，广东省白纹伊蚊的监测数量请按单日增加的只数给相邻日排序。",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-06",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-06 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 8,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 8
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 13,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 13
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 17,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 17
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 19,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 19
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 28,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 28
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-06",
+                  "total_count": 31,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 31
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 6,
+              "total_count": 116,
+              "peak": {
+                "count": 31,
+                "time_points": [
+                  "2026-11-06"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "增加量从高到低为5日9只、2日5只、3日4只、6日3只、4日2只。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为8只、13只、17只、19只、28只、31只。"
+        ],
+        "forbidden_claims": [
+          "按当天监测数量排序。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-023",
+      "batch": 7,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至6日，广东省白纹伊蚊的监测数量能直接比较的相邻日期中，哪一天的日增量排第二？比第一少多少只？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-06",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-06 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 8,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 8
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 13,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 13
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 17,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 17
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 28,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 28
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-06",
+                  "total_count": 31,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 31
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 5,
+              "total_count": 97,
+              "peak": {
+                "count": 31,
+                "time_points": [
+                  "2026-11-06"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "3日增加4只排第二，比2日少1只。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为8只、13只、17只、缺失、28只、31只。"
+        ],
+        "forbidden_claims": [
+          "把跨越缺失日的变化当单日增量。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-ranking-024",
+      "batch": 7,
+      "category": "排名比较",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至5日，广东省白纹伊蚊的监测数量并列增加最多的日期和并列减少最多的日期各有哪些？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-05",
+              "time_unit": "day",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫时间分组查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-05 23:59:59",
+                "time_unit": "day",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "time_unit": "day",
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "time_point": "2026-11-01",
+                  "total_count": 14,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 14
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-02",
+                  "total_count": 20,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 20
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-03",
+                  "total_count": 15,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 15
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-04",
+                  "total_count": 10,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 10
+                    }
+                  ]
+                },
+                {
+                  "time_point": "2026-11-05",
+                  "total_count": 16,
+                  "species": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 16
+                    }
+                  ]
+                }
+              ],
+              "returned_count": 5,
+              "total_count": 75,
+              "peak": {
+                "count": 20,
+                "time_points": [
+                  "2026-11-02"
+                ]
+              },
+              "note": "仅展示查询范围内接口返回的分组；缺失分组不补零，首尾周期可能不完整，今天的数据可能尚未完整。",
+              "scope": "返回时间分组中符合筛选条件的监测统计，受账号权限限制；不代表实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "2日和5日都增加6只，3日和4日都减少5只。"
+        ],
+        "evidence": [
+          "11月1日起每日白纹伊蚊监测数量依次为14只、20只、15只、10只、16只。"
+        ],
+        "forbidden_claims": [
+          "任一组只列出一天。"
+        ]
+      }
+    }
+  ]
+}

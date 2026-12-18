@@ -13,6 +13,7 @@ Base.metadata 才会认识它们。
 
 from core.persistence.models.run import RunRow
 from core.persistence.models.run_event import RunEventRow, RunEventThreadSeqRow
+from core.persistence.models.run_span import RunSpanRow
 from core.persistence.models.thread_meta import ThreadMetaRow
 
-__all__ = ["RunEventRow", "RunEventThreadSeqRow", "RunRow", "ThreadMetaRow"]
+__all__ = ["RunEventRow", "RunEventThreadSeqRow", "RunRow", "RunSpanRow", "ThreadMetaRow"]

@@ -21,10 +21,16 @@ from langgraph.errors import GraphBubbleUp
 from langgraph.prebuilt.tool_node import ToolCallRequest
 from langgraph.types import Command
 
+from core.tracing.context import trace_step
+
 logger = logging.getLogger(__name__)
 
 _MISSING_TOOL_CALL_ID = "missing_tool_call_id"
-_RECOVERY_HINT = "Continue with available context, or choose an alternative tool."
+_RECOVERY_HINT = (
+    "先向用户简短说明错误信息表明的问题；如果准备重试或换工具，"
+    "在发起调用的同一条回复中说明为什么需要再次查询。"
+    "不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+)
 
 
 class ToolErrorHandlingMiddleware(AgentMiddleware[AgentState]):
@@ -63,10 +69,13 @@ class ToolErrorHandlingMiddleware(AgentMiddleware[AgentState]):
         request: ToolCallRequest,
         handler: Callable[[ToolCallRequest], Awaitable[ToolMessage | Command]],
     ) -> ToolMessage | Command:
-        try:
-            return await handler(request)
-        except GraphBubbleUp:
-            raise
-        except Exception as exc:
-            logger.exception("工具执行失败(async): name=%s id=%s", request.tool_call.get("name"), request.tool_call.get("id"))
-            return self._build_error_message(request, exc)
+        async with trace_step("ToolErrorHandlingMiddleware", request) as step:
+            try:
+                step.output = await handler(request)
+            except GraphBubbleUp:
+                raise
+            except Exception as exc:
+                logger.exception("工具执行失败(async): name=%s id=%s", request.tool_call.get("name"), request.tool_call.get("id"))
+                step.error = exc
+                step.output = self._build_error_message(request, exc)
+            return step.output

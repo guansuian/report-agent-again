@@ -76,6 +76,12 @@ export const listMessages = (threadId, { userId, before, signal } = {}) => getJS
 );
 export const listRuns = (threadId, userId, signal, { limit = 50 } = {}) => getJSON(`/api/threads/${encodeURIComponent(threadId)}/runs?${query(userId, { limit })}`, signal, userId);
 export const getRun = (runId, userId, signal) => getJSON(`/api/runs/${encodeURIComponent(runId)}?${query(userId)}`, signal, userId);
+export const listRunSpans = (runId, userId, signal) => getJSON(
+  `/api/runs/${encodeURIComponent(runId)}/spans?${query(userId)}`, signal, userId,
+);
+export const getSpanDetail = (runId, spanId, userId, signal) => getJSON(
+  `/api/runs/${encodeURIComponent(runId)}/spans/${encodeURIComponent(spanId)}?${query(userId)}`, signal, userId,
+);
 export const getThreadTokenUsage = (threadId, userId, signal) => getJSON(
   `/api/threads/${encodeURIComponent(threadId)}/token-usage?${query(userId)}`, signal, userId,
 );

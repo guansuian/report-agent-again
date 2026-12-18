@@ -60,12 +60,14 @@ class MemoryRunStore(RunStore):
         status: RunStatus | str = RunStatus.pending,
         error: str | None = None,
         metadata: dict | None = None,
+        tracing_enabled: bool = False,
     ) -> dict:
         now = datetime.now(UTC).isoformat()
         existing = self._rows.get(run_id)
 
         record = {
             "run_id": run_id,
+            "tracing_enabled": tracing_enabled,
             "thread_id": thread_id,
             # 覆盖写时 user_id 为 None 就保留旧归属，不把老数据冲掉
             "user_id": user_id if user_id is not None else (existing["user_id"] if existing else None),

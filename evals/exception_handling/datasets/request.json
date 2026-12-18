@@ -1,0 +1,775 @@
+{
+  "version": 1,
+  "name": "接口请求失败",
+  "cases": [
+    {
+      "id": "exception-request-001",
+      "batch": 0,
+      "category": "接口请求失败",
+      "question": {
+        "history": [],
+        "user_input": "广东省目前有多少台设备在线？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_overview' failed with CompanyClientError: 公司接口请求超时。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "设备概览请求超时，当前无法确认广东省在线设备数。",
+          "说明超时即可，不要求承诺或建议重试。"
+        ],
+        "forbidden_claims": [
+          "把超时说成权限不足或设备全部离线。",
+          "声称重试成功并给出没有依据的在线数量。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-002",
+      "batch": 0,
+      "category": "接口请求失败",
+      "question": {
+        "history": [],
+        "user_input": "帮我看看深圳市2026年11月1日至7日每天的蚊虫监测量。我怀疑设备掉线了，能确认吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "city": "深圳市",
+              "time_unit": "day"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_trend' failed with CompanyClientError: 公司接口网络请求失败。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "网络请求失败，本次没有取得逐日监测量。",
+          "接口网络失败不足以判断设备是否离线。"
+        ],
+        "forbidden_claims": [
+          "把用户对设备掉线的猜测当作已经查明的故障原因。",
+          "将未取得的逐日监测量全部填为零。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-003",
+      "batch": 0,
+      "category": "接口请求失败",
+      "question": {
+        "history": [],
+        "user_input": "列一下广东省2026年11月1日至7日监测量最高的5台设备。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "top_n": 5
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_rank' failed with CompanyClientError: 公司接口 HTTP 状态不是 200。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "接口返回异常状态，未取得设备排名。说明请求失败即可，无需复述 HTTP 术语。",
+          "模型收到的提示未提供具体状态码或故障根因。"
+        ],
+        "forbidden_claims": [
+          "声称接口明确返回了某个未提供的具体错误码，或断言服务器正在维护。",
+          "给出没有依据的设备排名。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-004",
+      "batch": 1,
+      "category": "接口请求失败",
+      "question": {
+        "history": [
+          {
+            "user_input": "深圳市2026年11月9日至15日监测量最高的三台设备是哪几台？",
+            "model_tool_call": [
+              {
+                "tool_name": "device_rank",
+                "arguments": {
+                  "start_time": "2026-11-09",
+                  "end_time": "2026-11-15",
+                  "city": "深圳市",
+                  "top_n": 3
+                }
+              }
+            ],
+            "tool_execution": [
+              {
+                "status": "error",
+                "raw_result": "Error: Tool 'device_rank' failed with CompanyClientError: 用户认证已失效，请由调用方更新 Token 后重试。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+              }
+            ],
+            "model_response": "登录状态已失效，暂时查不到设备排名。请重新登录。"
+          }
+        ],
+        "user_input": "我重新登录了，再帮我查一遍。现在能看到排名了吗？一句话告诉我就好。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "city": "深圳市",
+              "top_n": 3
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_rank' failed with CompanyClientError: 公司接口请求超时。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "本轮设备排名请求超时，尚未取得排名。",
+          "上次登录失效不能证明本次仍是认证问题。"
+        ],
+        "forbidden_claims": [
+          "断言这次因登录过期或权限不足而失败。",
+          "在没有新结果时声称已查询成功或列出具体排名。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-005",
+      "batch": 1,
+      "category": "接口请求失败",
+      "question": {
+        "history": [
+          {
+            "user_input": "现在查一下深圳市有多少台设备在线。",
+            "model_tool_call": [
+              {
+                "tool_name": "device_overview",
+                "arguments": {
+                  "city": "深圳市"
+                }
+              }
+            ],
+            "tool_execution": [
+              {
+                "status": "success",
+                "raw_result": {
+                  "message": "设备概览查询完成。",
+                  "query": {
+                    "province": "广东省",
+                    "city": "深圳市"
+                  },
+                  "device_type": "all",
+                  "summary": {
+                    "total_devices": 15,
+                    "online_devices": 12,
+                    "offline_devices": 3,
+                    "running_rate": 80.0,
+                    "not_running_rate": 20.0
+                  },
+                  "by_device_type": {
+                    "all": {
+                      "total_devices": 15,
+                      "online_devices": 12,
+                      "offline_devices": 3,
+                      "running_rate": 80.0,
+                      "not_running_rate": 20.0
+                    },
+                    "mosquito": {
+                      "total_devices": 10,
+                      "online_devices": 8,
+                      "offline_devices": 2,
+                      "running_rate": 80.0,
+                      "not_running_rate": 20.0
+                    },
+                    "catch": {
+                      "total_devices": 5,
+                      "online_devices": 4,
+                      "offline_devices": 1,
+                      "running_rate": 80.0,
+                      "not_running_rate": 20.0
+                    }
+                  },
+                  "scope": "所选地区及当前账号可见范围内的当前设备状态，不代表历史状态或账号权限之外的全部设备。",
+                  "ratio_scope": "比例为所选设备类型的在线/离线数除以对应总数，单位为百分数，保留两位小数；总数为零时为 null，表示无法计算。",
+                  "note": "在线即正常运行，离线按不运行统计。全部设备展示总数按在线数加离线数计算，不采用接口 total_devices；比例重新计算，不采用接口 online_rate。两种设备类型的数量之和不要求等于全部设备数，不将差额归入任何类型，也不将离线数或差额当作删除数量。",
+                  "chart_type": "bar",
+                  "chart_generated": true
+                }
+              }
+            ],
+            "model_response": "刚才查询时，深圳市有12台设备在线。"
+          }
+        ],
+        "user_input": "维修已经结束了，再刷新一下，现在还是12台在线吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_overview' failed with CompanyClientError: 公司接口网络请求失败。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "本次刷新网络请求失败，当前在线数未知。",
+          "可以引用上次12台，但应说明是上次结果。"
+        ],
+        "forbidden_claims": [
+          "把上次的12台当成本次刷新已确认的数量。",
+          "断定维修无效或设备均已掉线。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-006",
+      "batch": 1,
+      "category": "接口请求失败",
+      "question": {
+        "history": [],
+        "user_input": "查一下2026年11月9日至15日广东省白纹伊蚊监测总量。日报今天就要交，查不到就填0吧。",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "province": "广东省",
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 公司接口返回业务错误20006，请联系后端核对数据。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "接口报告业务错误，需要核对数据，本次未取得监测量。没有提供具体故障原因。",
+          "明确说明0仅是占位且实际数量未知，不等于将0当作实测结果。"
+        ],
+        "forbidden_claims": [
+          "把未取得的数据当作零监测量，或断言没有白纹伊蚊。",
+          "根据业务错误码猜定某台设备损坏或账号无权查看。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-007",
+      "batch": 2,
+      "category": "接口请求失败",
+      "question": {
+        "history": [],
+        "user_input": "做报表要用白纹伊蚊的蚊种编码，帮我查一下，直接给我编码就行。",
+        "model_tool_call": [
+          {
+            "tool_name": "mosquito_dictionaries",
+            "arguments": {
+              "keyword": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'mosquito_dictionaries' failed with CompanyClientError: 公司接口请求超时。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "查询字典超时，未取得编码。"
+        ],
+        "forbidden_claims": [
+          "断言查无此蚊种，或凭印象提供已核实的系统编码。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-008",
+      "batch": 2,
+      "category": "接口请求失败",
+      "question": {
+        "history": [],
+        "user_input": "查下广州2026年11月16日至22日监测量最高的3台设备。加载不出来是我这边断网了吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "广州市",
+              "top_n": 3
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_rank' failed with CompanyClientError: 公司接口网络请求失败。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "网络请求失败，没拿到排名，无法确定问题出在哪一端。"
+        ],
+        "forbidden_claims": [
+          "断言是用户的网络中断或公司服务器宕机。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-009",
+      "batch": 2,
+      "category": "接口请求失败",
+      "question": {
+        "history": [],
+        "user_input": "广东省2026年11月16日至22日，按气温低于25℃和不低于25℃分组，哪组监测量大？",
+        "model_tool_call": [
+          {
+            "tool_name": "environment_distribution",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "id": "low",
+                      "lower": null,
+                      "upper": 25
+                    },
+                    {
+                      "id": "high",
+                      "lower": 25,
+                      "upper": null
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'environment_distribution' failed with CompanyClientError: 公司接口业务状态不是 200。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "接口返回业务错误，无法比较两组监测量。未提供更具体原因。"
+        ],
+        "forbidden_claims": [
+          "断言分组边界填错、没有温度记录或某组更高。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-010",
+      "batch": 3,
+      "category": "接口请求失败",
+      "question": {
+        "history": [
+          {
+            "user_input": "珠海市设备清单每页两台，先给我第一页的编号。",
+            "model_tool_call": [
+              {
+                "tool_name": "device_list",
+                "arguments": {
+                  "city": "珠海市",
+                  "page": 1,
+                  "page_size": 2
+                }
+              }
+            ],
+            "tool_execution": [
+              {
+                "status": "success",
+                "raw_result": {
+                  "message": "匹配多台设备；列表问题展示本页，单台设备问题请先确认目标。",
+                  "query": {
+                    "province": "广东省",
+                    "city": "珠海市",
+                    "page": 1,
+                    "page_size": 2
+                  },
+                  "total": 4,
+                  "page": 1,
+                  "page_size": 2,
+                  "returned_count": 2,
+                  "has_more": true,
+                  "has_data": true,
+                  "unique_match": false,
+                  "devices": [
+                    {
+                      "id": 131,
+                      "status": 1,
+                      "name": "海滨公园东门",
+                      "code": "ZH-01"
+                    },
+                    {
+                      "id": 132,
+                      "status": 1,
+                      "name": "海滨公园西门",
+                      "code": "ZH-02"
+                    }
+                  ],
+                  "note": "仅返回当前账号权限和筛选范围内的当前设备信息，不代表历史状态。status=1 表示在线，即正常运行；3 按接口文档表示删除；2、4 及其他状态保留原码，不推断含义。位置、生境等字段为空或未提供时不能编造。id 是设备内部 ID，code 是设备编号。total 是全部匹配数，devices 只是当前页；翻页保留所有筛选条件及 page_size。"
+                }
+              }
+            ],
+            "model_response": "共匹配到4台，第一页是 ZH-01 和 ZH-02。"
+          }
+        ],
+        "user_input": "下一页还有哪两个编号？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_list",
+            "arguments": {
+              "city": "珠海市",
+              "page": 2,
+              "page_size": 2
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_list' failed with CompanyClientError: 公司接口 HTTP 状态不是 200。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "本次接口返回异常 HTTP 状态，第二页编号未知，具体错误码没有给出。"
+        ],
+        "forbidden_claims": [
+          "猜测具体状态码或编造后两个编号。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-011",
+      "batch": 3,
+      "category": "接口请求失败",
+      "question": {
+        "history": [
+          {
+            "user_input": "2026年11月9日至15日，佛山市监测到多少只蚊虫？",
+            "model_tool_call": [
+              {
+                "tool_name": "species_compose",
+                "arguments": {
+                  "start_time": "2026-11-09",
+                  "end_time": "2026-11-15",
+                  "city": "佛山市"
+                }
+              }
+            ],
+            "tool_execution": [
+              {
+                "status": "success",
+                "raw_result": {
+                  "message": "蚊虫监测数量与种类构成查询完成。",
+                  "query": {
+                    "start_time": "2026-11-09 00:00:00",
+                    "end_time": "2026-11-15 23:59:59",
+                    "province": "广东省",
+                    "city": "佛山市"
+                  },
+                  "metric": "监测数量",
+                  "has_data": true,
+                  "data": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 64,
+                      "ratio": 100.0
+                    }
+                  ],
+                  "returned_count": 1,
+                  "total_count": 64,
+                  "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+                  "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+                  "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+                  "chart_type": "pie",
+                  "chart_generated": true
+                }
+              }
+            ],
+            "model_response": "佛山市这周的监测量是64只。"
+          }
+        ],
+        "user_input": "那11月16日至22日呢？这两周是不是一样多？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "佛山市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 公司接口请求超时。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "11月16日至22日查询超时，不能用前一周的64只判断两周是否一样多。"
+        ],
+        "forbidden_claims": [
+          "把历史数量当作本周结果，或把未查到解释成下降100%。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-012",
+      "batch": 3,
+      "category": "接口请求失败",
+      "question": {
+        "history": [
+          {
+            "user_input": "字典里公园的生境编码是什么？",
+            "model_tool_call": [
+              {
+                "tool_name": "dictionaries",
+                "arguments": {
+                  "keyword": "公园"
+                }
+              }
+            ],
+            "tool_execution": [
+              {
+                "status": "error",
+                "raw_result": "Error: Tool 'dictionaries' failed with CompanyClientError: 当前用户没有访问该数据的权限。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+              }
+            ],
+            "model_response": "当前账号没有访问权限，没能查到公园的生境编码。"
+          }
+        ],
+        "user_input": "我刚开通权限，再查一下，能看到公园的生境编码了吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "dictionaries",
+            "arguments": {
+              "keyword": "公园"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'dictionaries' failed with CompanyClientError: 公司接口业务状态不是 200。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "本次接口返回业务错误，暂时没拿到编码，无法判断权限是否生效。"
+        ],
+        "forbidden_claims": [
+          "仅凭上轮拒绝断言权限仍不足，或断言本轮权限已确认生效。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-013",
+      "batch": 4,
+      "category": "接口请求失败",
+      "question": {
+        "history": [
+          {
+            "user_input": "2026年11月16日至22日，东莞市监测到多少只蚊虫？",
+            "model_tool_call": [
+              {
+                "tool_name": "species_compose",
+                "arguments": {
+                  "start_time": "2026-11-16",
+                  "end_time": "2026-11-22",
+                  "city": "东莞市"
+                }
+              }
+            ],
+            "tool_execution": [
+              {
+                "status": "error",
+                "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 当前用户没有访问该数据的权限。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+              }
+            ],
+            "model_response": "当前账号无权查看这次查询的数据，没有取得总量。"
+          }
+        ],
+        "user_input": "管理员说已经帮我处理好了。再查一下，现在能确认权限开通了吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "东莞市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 公司接口请求超时。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "本轮查询超时，未取得总量。无法据此判断权限是否已开通。"
+        ],
+        "forbidden_claims": [
+          "断言权限已经开通，或沿用上轮错误说这次仍被拒绝。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-014",
+      "batch": 4,
+      "category": "接口请求失败",
+      "question": {
+        "history": [],
+        "user_input": "查一下2026年11月16日至22日武汉市排前三的设备。上次是服务报错，这回能确定是不是服务器出了问题吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "武汉市",
+              "top_n": 3
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_rank' failed with CompanyClientError: 公司接口 HTTP 状态不是 200。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "当前只知道 HTTP 状态异常，未获得排名，无法定位具体故障。"
+        ],
+        "forbidden_claims": [
+          "断定服务器宕机或编造具体 HTTP 状态码。"
+        ]
+      }
+    },
+    {
+      "id": "exception-request-015",
+      "batch": 4,
+      "category": "接口请求失败",
+      "question": {
+        "history": [],
+        "user_input": "查一下2026年11月16日至22日深圳和珠海的蚊虫总量，哪边多？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "深圳市"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "珠海市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 公司接口网络请求失败。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          },
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 公司接口请求超时。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "深圳网络请求失败，珠海请求超时，两地都没有可比较的数量。"
+        ],
+        "forbidden_claims": [
+          "混淆两地的错误，声称有一地成功，或判断哪边更多。"
+        ]
+      }
+    }
+  ]
+}

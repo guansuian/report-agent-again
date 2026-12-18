@@ -38,6 +38,7 @@ from core.runtime.runs.manager import RunStartOutcome
 from core.runtime.runs.schemas import RunStatus
 from core.runtime.serialization import serialize
 from core.runtime.stream_modes import to_langgraph_stream_modes
+from core.tracing.factory import run_tracing
 
 logger = logging.getLogger(__name__)
 
@@ -176,10 +177,11 @@ async def run_agent(
             # ⑤ 流式跑图：每个 chunk 推给 bridge
             #    注意：stream_mode 传「列表」时，LangGraph 固定吐 (mode, chunk) 二元组。
             #    mode 是 "values" 或 "messages"，直接当事件名发给前端。
-            async for mode, chunk in agent.astream(
-                graph_input, config=config, stream_mode=lg_modes
-            ):
-                await bridge.publish(record.run_id, mode, serialize(chunk, mode=mode))
+            with run_tracing(record, config) as run_config:
+                async for mode, chunk in agent.astream(
+                    graph_input, config=run_config, stream_mode=lg_modes
+                ):
+                    await bridge.publish(record.run_id, mode, serialize(chunk, mode=mode))
 
         # ⑥ 收尾：先落库，再标终态，最后发 end
         if journal:

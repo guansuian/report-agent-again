@@ -33,13 +33,13 @@ class MemoryManager:
         backend_config["custom_instructions"] = instructions
         self._memory = AsyncMemory.from_config(backend_config)
 
-    async def add(self, user_id: str, messages: list[dict[str, str]]) -> None:
+    async def add(self, user_id: str, messages: list[dict[str, str]]) -> dict:
         """保存该用户的对话；调用方先整理为 role/content 格式并排除内部消息。
 
         infer=True 表示让 mem0 按自定义提炼规则生成记忆，不原样存整段对话。
         调用失败时直接抛出异常，由调用方决定如何处理。
         """
-        await self._memory.add(
+        return await self._memory.add(
             messages=messages,
             user_id=user_id,
             infer=True,

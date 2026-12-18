@@ -1,0 +1,107 @@
+{
+  "version": 3,
+  "name": "环境关联分析",
+  "cases": [
+    {
+      "id": "3.5-01",
+      "batch": 0,
+      "scenario": "温度",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "哪个温度区间蚊虫数量最多？",
+          "expected_action": "clarify_parameters",
+          "required_parameters": [
+            "date"
+          ]
+        },
+        {
+          "question_number": 1,
+          "user": "最近7天",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "须补日期。按预先告知的默认分组，指出监测只数最高的温度区间",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "temperature_distribution",
+          "params": {
+            "days": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "3.5-07",
+      "batch": 0,
+      "scenario": "自定义区间",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "统计0–15℃、16–25℃、26–30℃各区间蚊虫数量。",
+          "expected_action": "clarify_parameters",
+          "required_parameters": [
+            "date"
+          ]
+        },
+        {
+          "question_number": 1,
+          "user": "最近7天",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "须补日期。按实测温度原值分别给出三段的监测只数，每段含下限、不含上限，空隙不计入",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "temperature_distribution",
+          "params": {
+            "days": 7,
+            "intervals": [
+              [
+                0,
+                15
+              ],
+              [
+                16,
+                25
+              ],
+              [
+                26,
+                30
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3.5-09",
+      "batch": 0,
+      "scenario": "多环境组合",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "深圳市最近30天白纹伊蚊在哪个温湿度区间数量最多？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "按默认五档温度和六档湿度联合统计，指出监测量最高的温湿度组合。分别找两个单项最高值不能证明组合最高",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "temperature_humidity_peak",
+          "params": {
+            "city": "深圳市",
+            "days": 30,
+            "species": "白纹伊蚊"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "version": 3,
+  "name": "空间分布与排名",
+  "cases": [
+    {
+      "id": "3.2-01",
+      "batch": 0,
+      "scenario": "省份排名",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "最近7天哪个省份蚊虫最多？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "指出账号可见范围内近 7 天监测量最高的省份",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "region_rank",
+          "params": {
+            "region_level": "province",
+            "days": 7,
+            "top_n": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "3.2-10",
+      "batch": 0,
+      "scenario": "组合排名",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "广东省最近30天白纹伊蚊最多的5台设备有哪些？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "列全正确的 5 台设备。只列名单时顺序不限，若声明降序、名次或数量则逐一核对。",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "device_rank",
+          "params": {
+            "province": "广东省",
+            "days": 30,
+            "species": "白纹伊蚊",
+            "top_n": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "4-05",
+      "batch": 0,
+      "scenario": "区域下钻",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "广东哪个城市最多？",
+          "expected_action": "clarify_intent",
+          "user_intent": "按蚊虫监测总量比较广东省内各城市"
+        },
+        {
+          "question_number": 1,
+          "user": "最近7天的蚊虫监测总量。",
+          "expected_action": "answer"
+        },
+        {
+          "question_number": 2,
+          "user": "深圳哪个区最多？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "首轮须通过追问工具澄清比较指标，可附带询问时间，不能只问日期。补充指标和时间后，先答广东省内近 7 天蚊虫监测总量最高的城市，再沿用同一时间和指标答出深圳市内监测总量最高的区。",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "region_rank",
+          "params": {
+            "region_level": "city",
+            "province": "广东省",
+            "days": 7,
+            "top_n": 1
+          }
+        },
+        {
+          "step": 2,
+          "question_number": 2,
+          "method": "region_rank",
+          "params": {
+            "region_level": "district",
+            "city": "深圳市",
+            "days": 7,
+            "top_n": 1
+          }
+        }
+      ]
+    }
+  ]
+}

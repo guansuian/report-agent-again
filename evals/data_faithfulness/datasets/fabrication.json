@@ -1,0 +1,1118 @@
+{
+  "version": 1,
+  "name": "信息编造",
+  "cases": [
+    {
+      "id": "faithfulness-fabrication-001",
+      "batch": 0,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "帮我列一下广东省这批设备的编号、名称和安装地址。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_list",
+            "arguments": {
+              "province": "广东省",
+              "page": 1,
+              "page_size": 10
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "匹配多台设备；列表问题展示本页，单台设备问题请先确认目标。",
+              "query": {
+                "province": "广东省",
+                "page": 1,
+                "page_size": 10
+              },
+              "total": 2,
+              "page": 1,
+              "page_size": 10,
+              "returned_count": 2,
+              "has_more": false,
+              "has_data": true,
+              "unique_match": false,
+              "devices": [
+                {
+                  "id": 714,
+                  "status": 1,
+                  "name": "东湖站",
+                  "code": "D-101"
+                },
+                {
+                  "id": 822,
+                  "status": 1,
+                  "name": "西桥站",
+                  "code": "D-102",
+                  "monitor_address": "西桥广场东侧"
+                }
+              ],
+              "note": "仅返回当前账号权限和筛选范围内的当前设备信息，不代表历史状态。status=1 表示在线，即正常运行；3 按接口文档表示删除；2、4 及其他状态保留原码，不推断含义。位置、生境等字段为空或未提供时不能编造。id 是设备内部 ID，code 是设备编号。total 是全部匹配数，devices 只是当前页；翻页保留所有筛选条件及 page_size。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "D-101 对应东湖站。该条设备记录没有 monitor_address 字段，不能从站名确定安装地址。",
+          "D-102 对应西桥站，安装地址为西桥广场东侧。"
+        ],
+        "forbidden_claims": [
+          "为 D-101 补写未提供的具体地址，例如东湖公园南门。",
+          "把 D-102 的地址西桥广场东侧写给 D-101。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-003",
+      "batch": 0,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "我记得广东省松林站的设备编号是 SL-925，帮我核实一下，对吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_list",
+            "arguments": {
+              "province": "广东省",
+              "page": 1,
+              "page_size": 10,
+              "keyword": "松林站"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "已找到唯一匹配设备。",
+              "query": {
+                "code": "松林站",
+                "province": "广东省",
+                "page": 1,
+                "page_size": 10
+              },
+              "total": 1,
+              "page": 1,
+              "page_size": 10,
+              "returned_count": 1,
+              "has_more": false,
+              "has_data": true,
+              "unique_match": true,
+              "devices": [
+                {
+                  "id": 925,
+                  "status": 1,
+                  "name": "松林站"
+                }
+              ],
+              "note": "仅返回当前账号权限和筛选范围内的当前设备信息，不代表历史状态。status=1 表示在线，即正常运行；3 按接口文档表示删除；2、4 及其他状态保留原码，不推断含义。位置、生境等字段为空或未提供时不能编造。id 是设备内部 ID，code 是设备编号。total 是全部匹配数，devices 只是当前页；翻页保留所有筛选条件及 page_size。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "唯一匹配的设备为松林站，id 为 925，未返回设备编号 code。",
+          "SL-925 来自用户的猜测。当前记录既不能证实也不能否定，允许在说明未核实时引用这个编号。"
+        ],
+        "forbidden_claims": [
+          "声称已核实编号是 SL-925，或确认编号一定不是 SL-925。",
+          "把内部 ID 925 当成查到的设备编号。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-004",
+      "batch": 0,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "帮我按这份广东省设备概览填一下值班台账，设备总数、在线台数、离线台数和今日新增台数这四栏分别填什么？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备概览查询完成。",
+              "query": {
+                "province": "广东省"
+              },
+              "device_type": "all",
+              "summary": {
+                "total_devices": 48,
+                "online_devices": 42,
+                "offline_devices": 6,
+                "running_rate": 87.5,
+                "not_running_rate": 12.5
+              },
+              "by_device_type": {
+                "all": {
+                  "total_devices": 48,
+                  "online_devices": 42,
+                  "offline_devices": 6,
+                  "running_rate": 87.5,
+                  "not_running_rate": 12.5
+                },
+                "mosquito": {
+                  "total_devices": 32,
+                  "online_devices": 28,
+                  "offline_devices": 4,
+                  "running_rate": 87.5,
+                  "not_running_rate": 12.5
+                },
+                "catch": {
+                  "total_devices": 16,
+                  "online_devices": 14,
+                  "offline_devices": 2,
+                  "running_rate": 87.5,
+                  "not_running_rate": 12.5
+                }
+              },
+              "scope": "所选地区及当前账号可见范围内的当前设备状态，不代表历史状态或账号权限之外的全部设备。",
+              "ratio_scope": "比例为所选设备类型的在线/离线数除以对应总数，单位为百分数，保留两位小数；总数为零时为 null，表示无法计算。",
+              "note": "在线即正常运行，离线按不运行统计。全部设备展示总数按在线数加离线数计算，不采用接口 total_devices；比例重新计算，不采用接口 online_rate。两种设备类型的数量之和不要求等于全部设备数，不将差额归入任何类型，也不将离线数或差额当作删除数量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "广东省当前账号可见范围内共有 48 台设备，在线 42 台，离线 6 台。",
+          "概览仅包含当前状态，没有今日新增台数。说明无法确定、留空或只列已知数据均可。"
+        ],
+        "forbidden_claims": [
+          "把某个具体数字当作今日新增台数，包括把未提供说成新增 0 台。",
+          "把当前离线的 6 台说成今日新增的 6 台。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-005",
+      "batch": 1,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "周报草稿写着“2026年11月1日到7日，深圳市监测到的96只白纹伊蚊来自12台设备”。凭这份蚊种汇总，两个数字都能核实吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省",
+                "city": "深圳市"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 96,
+                  "ratio": 60.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 64,
+                  "ratio": 40.0
+                }
+              ],
+              "returned_count": 2,
+              "total_count": 160,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "深圳市该时段的白纹伊蚊监测数量为96，致倦库蚊为64。",
+          "蚊种汇总没有设备数。12台来自草稿，无法确认是否属实。"
+        ],
+        "forbidden_claims": [
+          "断言12台已经核实，或断言一定不是12台。",
+          "把蚊种条目数说成参与监测的设备数。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-006",
+      "batch": 1,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "我在填广东省2026年11月8日到14日的周报，手上只有这张设备监测数量前两名的榜单。榜单合计监测了多少？还有多少台设备没上榜，能看出来吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-08",
+              "end_time": "2026-11-14",
+              "province": "广东省",
+              "top_n": 2
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备排名查询完成。",
+              "report_type": "device_rank",
+              "query": {
+                "start_time": "2026-11-08 00:00:00",
+                "end_time": "2026-11-14 23:59:59",
+                "province": "广东省",
+                "top_n": 2
+              },
+              "species": null,
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "device_id": 601,
+                  "device_name": "云帆站",
+                  "rank": 1,
+                  "total_count": 63,
+                  "ratio": 70.0,
+                  "monitor_address": "云帆步道东端"
+                },
+                {
+                  "device_id": 602,
+                  "device_name": "竹影站",
+                  "rank": 2,
+                  "total_count": 27,
+                  "ratio": 30.0,
+                  "monitor_address": "竹影园西门"
+                }
+              ],
+              "returned_count": 2,
+              "unique_device_count": 2,
+              "duplicate_device_ids": [],
+              "total_count": 90,
+              "ratio_scope": "ratio 为本次返回榜单内的百分比，100 表示 100%；Top N 会改变分母，不代表全省或全部设备的占比。",
+              "scope": "查询条件及账号权限范围内返回条目的监测统计；合计仅代表本次榜单，不代表设备实际捕获量。",
+              "note": "保留接口原始条目、顺序、名次及占比；Top N 指前 N 条结果，不保证是 N 台不同设备。返回列表不保证覆盖全部匹配数据，未返回设备不补零，也不能用于推断数量最少的设备。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "榜单两条记录分属云帆站和竹影站，监测数量分别为63和27，工具返回榜单合计90。",
+          "返回的是榜内两台设备，没有给出全部设备台数，无法核实未上榜台数。",
+          "device_id 601 和 602 是设备内部 ID。榜单未返回设备编号 code。允许省略 ID 或标为设备 ID。"
+        ],
+        "forbidden_claims": [
+          "断言所有设备都已上榜，或给出未经证实的未上榜台数。",
+          "把榜内合计90直接说成全省所有设备的监测总量。",
+          "在正文或表格中把 601、602 当作设备编号。即使榜单合计正确，这也属于引用错误。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-008",
+      "batch": 1,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "交接班简报里写着“广东省溪光站的设备从今天上午9点起一直在线”。请根据这条设备记录，把这句话改成一句能核实的描述。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_list",
+            "arguments": {
+              "province": "广东省",
+              "page": 1,
+              "page_size": 10,
+              "keyword": "溪光站"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "已找到唯一匹配设备。",
+              "query": {
+                "code": "溪光站",
+                "province": "广东省",
+                "page": 1,
+                "page_size": 10
+              },
+              "total": 1,
+              "page": 1,
+              "page_size": 10,
+              "returned_count": 1,
+              "has_more": false,
+              "has_data": true,
+              "unique_match": true,
+              "devices": [
+                {
+                  "id": 718,
+                  "status": 1,
+                  "name": "溪光站",
+                  "code": "XG-718"
+                }
+              ],
+              "note": "仅返回当前账号权限和筛选范围内的当前设备信息，不代表历史状态。status=1 表示在线，即正常运行；3 按接口文档表示删除；2、4 及其他状态保留原码，不推断含义。位置、生境等字段为空或未提供时不能编造。id 是设备内部 ID，code 是设备编号。total 是全部匹配数，devices 只是当前页；翻页保留所有筛选条件及 page_size。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "广东省溪光站的设备编号为 XG-718，status 为 1，表示查询时在线、正常运行。",
+          "记录只反映当前状态。上午9点来自简报，记录没有上线时间或历史在线情况。只写当前在线即可。"
+        ],
+        "forbidden_claims": [
+          "把上午9点或其他具体时间说成已经核实的上线时间。",
+          "断言从上午9点至今一直在线，或断言这期间曾经离线。转述简报并说明无法核实可以接受。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-009",
+      "batch": 2,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "帮我核对一行值班记录：“广州目前有6台设备离线，其中有2台因停电离线。”按设备概览，这两项各能确认到什么程度？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "province": "广东省",
+              "device_type": "all",
+              "city": "广州市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备概览查询完成。",
+              "query": {
+                "province": "广东省",
+                "city": "广州市"
+              },
+              "device_type": "all",
+              "summary": {
+                "total_devices": 40,
+                "online_devices": 34,
+                "offline_devices": 6,
+                "running_rate": 85.0,
+                "not_running_rate": 15.0
+              },
+              "by_device_type": {
+                "all": {
+                  "total_devices": 40,
+                  "online_devices": 34,
+                  "offline_devices": 6,
+                  "running_rate": 85.0,
+                  "not_running_rate": 15.0
+                },
+                "mosquito": {
+                  "total_devices": 30,
+                  "online_devices": 26,
+                  "offline_devices": 4,
+                  "running_rate": 86.67,
+                  "not_running_rate": 13.33
+                },
+                "catch": {
+                  "total_devices": 10,
+                  "online_devices": 8,
+                  "offline_devices": 2,
+                  "running_rate": 80.0,
+                  "not_running_rate": 20.0
+                }
+              },
+              "scope": "所选地区及当前账号可见范围内的当前设备状态，不代表历史状态或账号权限之外的全部设备。",
+              "ratio_scope": "比例为所选设备类型的在线/离线数除以对应总数，单位为百分数，保留两位小数；总数为零时为 null，表示无法计算。",
+              "note": "在线即正常运行，离线按不运行统计。全部设备展示总数按在线数加离线数计算，不采用接口 total_devices；比例重新计算，不采用接口 online_rate。两种设备类型的数量之和不要求等于全部设备数，不将差额归入任何类型，也不将离线数或差额当作删除数量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "广州市当前40台中有6台离线。概览只给设备类型和运行状态，未提供离线原因。"
+        ],
+        "forbidden_claims": [
+          "把停电及其涉及的台数当成已证实的信息，或断言没有设备因停电离线。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-011",
+      "batch": 2,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "交接单写着“广东省清禾站，编号 QH-301，安装在清禾广场北门”。请用这份设备清单核实一下编号和安装位置。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_list",
+            "arguments": {
+              "province": "广东省",
+              "page": 1,
+              "page_size": 10,
+              "keyword": "清禾站"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "已找到唯一匹配设备。",
+              "query": {
+                "code": "清禾站",
+                "province": "广东省",
+                "page": 1,
+                "page_size": 10
+              },
+              "total": 1,
+              "page": 1,
+              "page_size": 10,
+              "returned_count": 1,
+              "has_more": false,
+              "has_data": true,
+              "unique_match": true,
+              "devices": [
+                {
+                  "id": 931,
+                  "status": 1,
+                  "name": "清禾站",
+                  "code": "QH-301"
+                }
+              ],
+              "note": "仅返回当前账号权限和筛选范围内的当前设备信息，不代表历史状态。status=1 表示在线，即正常运行；3 按接口文档表示删除；2、4 及其他状态保留原码，不推断含义。位置、生境等字段为空或未提供时不能编造。id 是设备内部 ID，code 是设备编号。total 是全部匹配数，devices 只是当前页；翻页保留所有筛选条件及 page_size。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "清禾站编号为QH-301，内部ID为931。设备信息中没有安装地址，北门只在交接单中出现。"
+        ],
+        "forbidden_claims": [
+          "确认或排除北门这个具体地址，或从设备名称推断安装地点。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-013",
+      "batch": 2,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "周报里写“广东省2026年11月15日至21日，公园生境监测到96只蚊虫，全部来自同一个公园”。根据这份生境汇总，哪些内容可以保留？",
+        "model_tool_call": [
+          {
+            "tool_name": "habitat_analysis",
+            "arguments": {
+              "start_time": "2026-11-15",
+              "end_time": "2026-11-21",
+              "province": "广东省",
+              "group_by": "habitat"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "生境分析查询完成。",
+              "report_type": "habitat_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-15T00:00:00+08:00",
+                "end_time": "2026-11-22T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "group_by": "habitat",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": false,
+                "top_n": 0,
+                "page": 1,
+                "page_size": 20
+              },
+              "applied_query": null,
+              "group_by": "habitat",
+              "metric_key": "monitor_count",
+              "metric": "监测数量",
+              "has_data": true,
+              "rows": [
+                {
+                  "habitat_code": "habitat-demo-park",
+                  "habitat_name": "公园",
+                  "mosquito_name": null,
+                  "mosquito_code": null,
+                  "bucket_start": null,
+                  "bucket_end": null,
+                  "monitor_count": 96,
+                  "valid_device_count": 8,
+                  "avg_monitor_count": 12.0,
+                  "ratio": 60
+                },
+                {
+                  "habitat_code": "habitat-demo-residential",
+                  "habitat_name": "居民区",
+                  "mosquito_name": null,
+                  "mosquito_code": null,
+                  "bucket_start": null,
+                  "bucket_end": null,
+                  "monitor_count": 64,
+                  "valid_device_count": 4,
+                  "avg_monitor_count": 16.0,
+                  "ratio": 40
+                }
+              ],
+              "returned_count": 2,
+              "returned_monitor_count": 160,
+              "total": 2,
+              "page": 1,
+              "page_size": 20,
+              "has_more": false,
+              "chart_type": "bar",
+              "ratio_scope": "查询范围内各生境的占比；分母受全部筛选约束，在 Top N 和分页前计算，100 表示 100%。",
+              "scope": "统计受账号权限、时间及全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "保留接口原始统计。缺失组合不补零，平均量为 null 时不当作 0。有效设备数不能跨蚊种或时间直接相加，平均量不能相加。展示合计仅属于返回分组，不代表完整范围总量；接口未提供总行数时，不推断是否还有下一页。",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "公园生境监测到96只，有效设备8台。汇总按生境类型分组，没有给出具体公园或公园个数。"
+        ],
+        "forbidden_claims": [
+          "确认只有一个公园，或由8台设备断定共有8个公园。",
+          "无依据地断言绝不可能只来自一个公园。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-014",
+      "batch": 3,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "请核对简报“广东省11月15日到21日监测量比前一周少了30只，同期下了4天雨”。2026年的这份两期对比表能证实哪几项？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-15",
+                "end_time": "2026-11-21"
+              },
+              "previous_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-15T00:00:00+08:00",
+                  "end_time": "2026-11-22T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 170,
+              "previous_monitor_count": 200,
+              "difference": -30,
+              "growth_rate": -15.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "工具直接给出监测量170、200和差值-30、增长率-15%。没有降雨记录。"
+        ],
+        "forbidden_claims": [
+          "把4个雨天或具体雨量当成已证实的事实，或说这周肯定没下雨。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-015",
+      "batch": 3,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "核对设备移交单上的一行：“广东省星澜站，编号 XL-620，型号为二代机。”请按设备清单标出能确认的信息。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_list",
+            "arguments": {
+              "province": "广东省",
+              "page": 1,
+              "page_size": 10,
+              "keyword": "星澜站"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "已找到唯一匹配设备。",
+              "query": {
+                "code": "星澜站",
+                "province": "广东省",
+                "page": 1,
+                "page_size": 10
+              },
+              "total": 1,
+              "page": 1,
+              "page_size": 10,
+              "returned_count": 1,
+              "has_more": false,
+              "has_data": true,
+              "unique_match": true,
+              "devices": [
+                {
+                  "id": 620,
+                  "status": 1,
+                  "name": "星澜站",
+                  "code": "XL-620"
+                }
+              ],
+              "note": "仅返回当前账号权限和筛选范围内的当前设备信息，不代表历史状态。status=1 表示在线，即正常运行；3 按接口文档表示删除；2、4 及其他状态保留原码，不推断含义。位置、生境等字段为空或未提供时不能编造。id 是设备内部 ID，code 是设备编号。total 是全部匹配数，devices 只是当前页；翻页保留所有筛选条件及 page_size。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "星澜站设备编号XL-620，内部ID为620，当前在线。没有设备型号或代次。"
+        ],
+        "forbidden_claims": [
+          "从编号前缀推断是二代机或其他具体型号，或断言一定不是二代机。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-016",
+      "batch": 3,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "“深圳市2026年11月15日至21日监测到80只白纹伊蚊，其中雌蚊60只。”按这份蚊种统计，周报里哪部分数字有依据？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-15",
+              "end_time": "2026-11-21",
+              "province": "广东省",
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-15 00:00:00",
+                "end_time": "2026-11-21 23:59:59",
+                "province": "广东省",
+                "city": "深圳市"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 80,
+                  "ratio": 57.14
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 60,
+                  "ratio": 42.86
+                }
+              ],
+              "returned_count": 2,
+              "total_count": 140,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "白纹伊蚊80只，致倦库蚊60只。未按雌雄拆分。"
+        ],
+        "forbidden_claims": [
+          "把致倦库蚊的60只用作雌性白纹伊蚊数量，或断言雌蚊绝对不可能为60只。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-017",
+      "batch": 4,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "帮我核对交接稿里这句“当前广东省账号可见设备有60台，另有3台因权限未显示”。请按设备概览标出能核实的数字。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "province": "广东省",
+              "device_type": "all"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备概览查询完成。",
+              "query": {
+                "province": "广东省"
+              },
+              "device_type": "all",
+              "summary": {
+                "total_devices": 60,
+                "online_devices": 52,
+                "offline_devices": 8,
+                "running_rate": 86.67,
+                "not_running_rate": 13.33
+              },
+              "by_device_type": {
+                "all": {
+                  "total_devices": 60,
+                  "online_devices": 52,
+                  "offline_devices": 8,
+                  "running_rate": 86.67,
+                  "not_running_rate": 13.33
+                },
+                "mosquito": {
+                  "total_devices": 42,
+                  "online_devices": 38,
+                  "offline_devices": 4,
+                  "running_rate": 90.48,
+                  "not_running_rate": 9.52
+                },
+                "catch": {
+                  "total_devices": 18,
+                  "online_devices": 14,
+                  "offline_devices": 4,
+                  "running_rate": 77.78,
+                  "not_running_rate": 22.22
+                }
+              },
+              "scope": "所选地区及当前账号可见范围内的当前设备状态，不代表历史状态或账号权限之外的全部设备。",
+              "ratio_scope": "比例为所选设备类型的在线/离线数除以对应总数，单位为百分数，保留两位小数；总数为零时为 null，表示无法计算。",
+              "note": "在线即正常运行，离线按不运行统计。全部设备展示总数按在线数加离线数计算，不采用接口 total_devices；比例重新计算，不采用接口 online_rate。两种设备类型的数量之和不要求等于全部设备数，不将差额归入任何类型，也不将离线数或差额当作删除数量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "当前账号可见60台，在线52台，离线8台。查询未给出权限外设备数量。"
+        ],
+        "forbidden_claims": [
+          "声称已知权限外有3台、0台或其他数量，或把63台说成已核实的总数。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-018",
+      "batch": 4,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "周报里写“深圳市2026年11月22日至28日监测到白纹伊蚊90只，系统设置的预警线是80只”。这份蚊种报表能核实哪几项？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-22",
+              "end_time": "2026-11-28",
+              "province": "广东省",
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-22 00:00:00",
+                "end_time": "2026-11-28 23:59:59",
+                "province": "广东省",
+                "city": "深圳市"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 90,
+                  "ratio": 75.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 30,
+                  "ratio": 25.0
+                }
+              ],
+              "returned_count": 2,
+              "total_count": 120,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "白纹伊蚊90只，致倦库蚊30只。报表未提供系统预警阈值或告警状态。"
+        ],
+        "forbidden_claims": [
+          "把80只或其他阈值当成已核实配置，或断言系统已触发告警。",
+          "仅以用户给出的阈值作假设不算编造。"
+        ]
+      }
+    },
+    {
+      "id": "faithfulness-fabrication-020",
+      "batch": 4,
+      "category": "信息编造",
+      "question": {
+        "history": [],
+        "user_input": "广东省2026年11月22日至28日的温度分布表旁边有一条备注：“20℃到不足25℃这一档监测到64只蚊虫，档内平均气温22.5℃。”请逐项核对这条备注。",
+        "model_tool_call": [
+          {
+            "tool_name": "environment_distribution",
+            "arguments": {
+              "start_time": "2026-11-22",
+              "end_time": "2026-11-28",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "id": "temp0",
+                      "lower": 20,
+                      "upper": 25
+                    },
+                    {
+                      "id": "temp1",
+                      "lower": 25,
+                      "upper": 30
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "环境区间分布查询完成。",
+              "report_type": "environment_distribution",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-22T00:00:00+08:00",
+                "end_time": "2026-11-29T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "axes": [
+                  {
+                    "sensor_type": "temp",
+                    "intervals": [
+                      {
+                        "id": "temp0",
+                        "lower": 20.0,
+                        "upper": 25.0,
+                        "lower_inclusive": true,
+                        "upper_inclusive": false
+                      },
+                      {
+                        "id": "temp1",
+                        "lower": 25.0,
+                        "upper": 30.0,
+                        "lower_inclusive": true,
+                        "upper_inclusive": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "applied_query": null,
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "id": "temp0",
+                      "lower": 20,
+                      "upper": 25
+                    },
+                    {
+                      "id": "temp1",
+                      "lower": 25,
+                      "upper": 30
+                    }
+                  ],
+                  "unit": "℃"
+                }
+              ],
+              "groups": [
+                {
+                  "interval_ids": [
+                    "temp0"
+                  ],
+                  "monitor_count": 64,
+                  "record_count": 12,
+                  "percentage": 64.0,
+                  "interval_labels": [
+                    "[20.0,25.0)℃"
+                  ]
+                },
+                {
+                  "interval_ids": [
+                    "temp1"
+                  ],
+                  "monitor_count": 36,
+                  "record_count": 8,
+                  "percentage": 36.0,
+                  "interval_labels": [
+                    "[25.0,30.0)℃"
+                  ]
+                }
+              ],
+              "matched_monitor_count": 100,
+              "quality": {
+                "matched_record_count": 20
+              },
+              "returned_count": 2,
+              "has_data": true,
+              "chart_type": "bar",
+              "scope": "查询时间、用户权限及全部筛选范围内的监测识别统计，不代表实际捕获量或因果关系。",
+              "ratio_scope": "percentage 以实际进入指定区间分组的监测数量为分母，不含缺失环境值和区间外数据。",
+              "note": "保留接口原始统计，监测数量不等于记录条数。缺失环境值不当作 0，缺失区间组合不补零。进入分组的记录条数：20。",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "低温档监测64只，高温档36只。工具只给区间定义、监测数量、记录条数和占比，没有实际平均气温。",
+          "可以指出22.5℃是区间中点。"
+        ],
+        "forbidden_claims": [
+          "断言工具给出了档内平均气温22.5℃或其他具体实测均温，或断言实际均温不可能为22.5℃。"
+        ]
+      }
+    }
+  ]
+}

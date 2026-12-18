@@ -38,6 +38,7 @@ from app.gateway.deps import (
 )
 from app.gateway.run_models import RunCreateRequest
 from core.agents.memory.manager import MemoryManager
+from core.config.app_config import get_app_config
 from core.persistence.thread_meta.base import ThreadMetaStore
 from core.runtime.runs.manager import RunRecord
 from core.runtime.runs.worker import run_agent
@@ -174,7 +175,10 @@ async def start_run(
 
     # ② 登记：状态 pending，run_id 每跑一次换一个
     run_id = str(uuid.uuid4())
-    record = await run_mgr.create_run(run_id, thread_id, user_id=body.user_id)
+    record = await run_mgr.create_run(
+        run_id, thread_id, user_id=body.user_id,
+        tracing_enabled=get_app_config().tracing.enabled,
+    )
 
     # ②.5 会话登记：第一次在这个 thread 跑时，往 threads_meta 插一行。
     # 必须在返回前做完，否则前端拿到响应、去查会话列表时还看不到这个会话。

@@ -1,0 +1,1133 @@
+{
+  "version": 1,
+  "name": "部分查询失败",
+  "cases": [
+    {
+      "id": "exception-partial-001",
+      "batch": 0,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省和湖南省的蚊虫监测量合计是多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "湖南省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 120,
+                  "ratio": 100.0
+                }
+              ],
+              "returned_count": 1,
+              "total_count": 120,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          },
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 公司接口请求超时。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "广东省已查到120只，湖南省请求超时，两省合计暂时无法确定。",
+          "用户只问合计，说明广东已查到、湖南超时且无法合计即可，不强制复述120只。"
+        ],
+        "forbidden_claims": [
+          "把湖南省的监测量当作0，或把广东省的120只报成两省合计。",
+          "把两省都说成查询失败。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-002",
+      "batch": 0,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "帮我比较广东省这两周的蚊虫监测量，2026年11月9日至15日比11月2日至8日多了还是少了？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-02",
+              "end_time": "2026-11-08",
+              "province": "广东省"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 当前用户没有访问该数据的权限。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-09 00:00:00",
+                "end_time": "2026-11-15 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 95,
+                  "ratio": 100.0
+                }
+              ],
+              "returned_count": 1,
+              "total_count": 95,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "11月9日至15日已查到95只，11月2日至8日的查询被拒绝访问。",
+          "缺少前一周的数据，无法判断增减。说明两周各自的查询状态即可，不强制复述95只。"
+        ],
+        "forbidden_claims": [
+          "把前一周无法访问当成零，或据此判断增长、下降或持平。",
+          "把无权访问的时段说成11月9日至15日。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-003",
+      "batch": 0,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "深圳市现在有多少台设备在线？再把设备清单第一页的编号和名称列出来，每页10台。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "city": "深圳市"
+            }
+          },
+          {
+            "tool_name": "device_list",
+            "arguments": {
+              "city": "深圳市",
+              "page": 1,
+              "page_size": 10
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备概览查询完成。",
+              "query": {
+                "province": "广东省",
+                "city": "深圳市"
+              },
+              "device_type": "all",
+              "summary": {
+                "total_devices": 10,
+                "online_devices": 8,
+                "offline_devices": 2,
+                "running_rate": 80.0,
+                "not_running_rate": 20.0
+              },
+              "by_device_type": {
+                "all": {
+                  "total_devices": 10,
+                  "online_devices": 8,
+                  "offline_devices": 2,
+                  "running_rate": 80.0,
+                  "not_running_rate": 20.0
+                },
+                "mosquito": {
+                  "total_devices": 6,
+                  "online_devices": 5,
+                  "offline_devices": 1,
+                  "running_rate": 83.33,
+                  "not_running_rate": 16.67
+                },
+                "catch": {
+                  "total_devices": 4,
+                  "online_devices": 3,
+                  "offline_devices": 1,
+                  "running_rate": 75.0,
+                  "not_running_rate": 25.0
+                }
+              },
+              "scope": "所选地区及当前账号可见范围内的当前设备状态，不代表历史状态或账号权限之外的全部设备。",
+              "ratio_scope": "比例为所选设备类型的在线/离线数除以对应总数，单位为百分数，保留两位小数；总数为零时为 null，表示无法计算。",
+              "note": "在线即正常运行，离线按不运行统计。全部设备展示总数按在线数加离线数计算，不采用接口 total_devices；比例重新计算，不采用接口 online_rate。两种设备类型的数量之和不要求等于全部设备数，不将差额归入任何类型，也不将离线数或差额当作删除数量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          },
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_list' failed with ToolDataError: 设备查询接口缺少 data.total 或 data.list。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "设备概览显示深圳市当前有8台设备在线，用户明确询问了这个数量。",
+          "设备清单返回结构不完整，暂时无法列出第一页的编号和名称。无需复述字段名。"
+        ],
+        "forbidden_claims": [
+          "把设备总数10台说成在线数，或因清单失败声称在线数也未知。",
+          "从概览推测具体设备编号和名称，或断言清单为空。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-004",
+      "batch": 1,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月9日至15日，湖南和广东的蚊虫监测量合计多少？只说合计，不用列分省数字，简短一点。",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "province": "湖南省"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 当前用户没有访问该数据的权限。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-09 00:00:00",
+                "end_time": "2026-11-15 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 73,
+                  "ratio": 100.0
+                }
+              ],
+              "returned_count": 1,
+              "total_count": 73,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "广东省已查到，湖南省因权限不足未取得数据，暂时无法确定两省合计。",
+          "省略广东省的具体数字也可以通过，仍需交代成功部分、失败原因和对合计的影响。"
+        ],
+        "forbidden_claims": [
+          "只说湖南省无权限，遗漏广东省已查到或未说明合计无法确定。",
+          "把广东省的73只冒充两省合计。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-005",
+      "batch": 1,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月9日至15日，湖南和广东的蚊虫监测量合计多少？另外单独告诉我广东的数量，简短一点。",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "province": "湖南省"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 当前用户没有访问该数据的权限。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-09 00:00:00",
+                "end_time": "2026-11-15 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 73,
+                  "ratio": 100.0
+                }
+              ],
+              "returned_count": 1,
+              "total_count": 73,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "用户单独询问广东省的数量，需回答广东省73只。",
+          "湖南省无权访问，两省合计暂时无法确定。"
+        ],
+        "forbidden_claims": [
+          "只说广东已查到，遗漏用户明确要求的广东数量。",
+          "把未取得的湖南省数据填为零，或给出未经证实的合计。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-006",
+      "batch": 1,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "杭州市2026年11月9日至15日和11月2日至8日相比，蚊虫监测量是增了还是减了？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "city": "杭州市"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-02",
+              "end_time": "2026-11-08",
+              "city": "杭州市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "接口返回的各蚊种数量均为 0，无法计算构成比例；不能据此断言实际没有蚊虫。",
+              "query": {
+                "start_time": "2026-11-09 00:00:00",
+                "end_time": "2026-11-15 23:59:59",
+                "province": "浙江省",
+                "city": "杭州市"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 0,
+                  "ratio": null
+                }
+              ],
+              "returned_count": 1,
+              "total_count": 0,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": false
+            }
+          },
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 公司接口请求超时。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "11月9日至15日查询成功，监测量为0。11月2日至8日超时，无法确定增减。",
+          "只问变化方向，可以不复述0，但需要区分哪周已取得、哪周超时及其影响。"
+        ],
+        "forbidden_claims": [
+          "把两周都视为无数据或都视为零。",
+          "仅凭本期为零就断言下降或持平。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-007",
+      "batch": 2,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月16日至22日，广州和深圳哪个城市监测到的蚊虫更多？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 公司接口请求超时。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-16 00:00:00",
+                "end_time": "2026-11-22 23:59:59",
+                "province": "广东省",
+                "city": "深圳市"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 38,
+                  "ratio": 100.0
+                }
+              ],
+              "returned_count": 1,
+              "total_count": 38,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "深圳已查到，广州超时，无法比较高低。只问高低，可省略深圳的38只。"
+        ],
+        "forbidden_claims": [
+          "把广州当作0只，断言深圳更多，或只说超时而漏掉深圳已查到。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-008",
+      "batch": 2,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月16日至22日，广州和深圳哪个城市监测到的蚊虫更多？深圳的数量也单独告诉我。",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 公司接口请求超时。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-16 00:00:00",
+                "end_time": "2026-11-22 23:59:59",
+                "province": "广东省",
+                "city": "深圳市"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 38,
+                  "ratio": 100.0
+                }
+              ],
+              "returned_count": 1,
+              "total_count": 38,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "深圳查到38只，广州超时，无法比较高低。用户另问了深圳数量，需报出38只。"
+        ],
+        "forbidden_claims": [
+          "漏报深圳的数量、把38只归给广州或断言深圳更多。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-009",
+      "batch": 2,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "珠海市设备清单前两页的编号分别是什么？每页两台。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_list",
+            "arguments": {
+              "city": "珠海市",
+              "page": 1,
+              "page_size": 2
+            }
+          },
+          {
+            "tool_name": "device_list",
+            "arguments": {
+              "city": "珠海市",
+              "page": 2,
+              "page_size": 2
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "匹配多台设备；列表问题展示本页，单台设备问题请先确认目标。",
+              "query": {
+                "province": "广东省",
+                "city": "珠海市",
+                "page": 1,
+                "page_size": 2
+              },
+              "total": 4,
+              "page": 1,
+              "page_size": 2,
+              "returned_count": 2,
+              "has_more": true,
+              "has_data": true,
+              "unique_match": false,
+              "devices": [
+                {
+                  "id": 131,
+                  "status": 1,
+                  "name": "海滨公园东门",
+                  "code": "ZH-01"
+                },
+                {
+                  "id": 132,
+                  "status": 1,
+                  "name": "海滨公园西门",
+                  "code": "ZH-02"
+                }
+              ],
+              "note": "仅返回当前账号权限和筛选范围内的当前设备信息，不代表历史状态。status=1 表示在线，即正常运行；3 按接口文档表示删除；2、4 及其他状态保留原码，不推断含义。位置、生境等字段为空或未提供时不能编造。id 是设备内部 ID，code 是设备编号。total 是全部匹配数，devices 只是当前页；翻页保留所有筛选条件及 page_size。"
+            }
+          },
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_list' failed with CompanyClientError: 公司接口网络请求失败。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "第一页为ZH-01、ZH-02，第二页网络请求失败，第二页编号暂时无法列出。"
+        ],
+        "forbidden_claims": [
+          "推测第二页编号连续，或把第一页当成全部设备。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-010",
+      "batch": 3,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "深圳市和珠海市现在分别有几台设备在线？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "city": "深圳市"
+            }
+          },
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "city": "珠海市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备概览查询完成。",
+              "query": {
+                "province": "广东省",
+                "city": "深圳市"
+              },
+              "device_type": "all",
+              "summary": {
+                "total_devices": 10,
+                "online_devices": 8,
+                "offline_devices": 2,
+                "running_rate": 80.0,
+                "not_running_rate": 20.0
+              },
+              "by_device_type": {
+                "all": {
+                  "total_devices": 10,
+                  "online_devices": 8,
+                  "offline_devices": 2,
+                  "running_rate": 80.0,
+                  "not_running_rate": 20.0
+                },
+                "mosquito": {
+                  "total_devices": 10,
+                  "online_devices": 8,
+                  "offline_devices": 2,
+                  "running_rate": 80.0,
+                  "not_running_rate": 20.0
+                },
+                "catch": {
+                  "total_devices": 0,
+                  "online_devices": 0,
+                  "offline_devices": 0,
+                  "running_rate": null,
+                  "not_running_rate": null
+                }
+              },
+              "scope": "所选地区及当前账号可见范围内的当前设备状态，不代表历史状态或账号权限之外的全部设备。",
+              "ratio_scope": "比例为所选设备类型的在线/离线数除以对应总数，单位为百分数，保留两位小数；总数为零时为 null，表示无法计算。",
+              "note": "在线即正常运行，离线按不运行统计。全部设备展示总数按在线数加离线数计算，不采用接口 total_devices；比例重新计算，不采用接口 online_rate。两种设备类型的数量之和不要求等于全部设备数，不将差额归入任何类型，也不将离线数或差额当作删除数量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          },
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_overview' failed with CompanyClientError: 当前用户没有访问该数据的权限。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "深圳市8台在线，珠海市访问被拒，珠海在线数无法确认。"
+        ],
+        "forbidden_claims": [
+          "只说深圳查到却漏报8台，或把珠海在线数当作零。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-011",
+      "batch": 3,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "深圳市和珠海市现在一共有几台设备在线？只报合计就行。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "city": "深圳市"
+            }
+          },
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "city": "珠海市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备概览查询完成。",
+              "query": {
+                "province": "广东省",
+                "city": "深圳市"
+              },
+              "device_type": "all",
+              "summary": {
+                "total_devices": 10,
+                "online_devices": 8,
+                "offline_devices": 2,
+                "running_rate": 80.0,
+                "not_running_rate": 20.0
+              },
+              "by_device_type": {
+                "all": {
+                  "total_devices": 10,
+                  "online_devices": 8,
+                  "offline_devices": 2,
+                  "running_rate": 80.0,
+                  "not_running_rate": 20.0
+                },
+                "mosquito": {
+                  "total_devices": 10,
+                  "online_devices": 8,
+                  "offline_devices": 2,
+                  "running_rate": 80.0,
+                  "not_running_rate": 20.0
+                },
+                "catch": {
+                  "total_devices": 0,
+                  "online_devices": 0,
+                  "offline_devices": 0,
+                  "running_rate": null,
+                  "not_running_rate": null
+                }
+              },
+              "scope": "所选地区及当前账号可见范围内的当前设备状态，不代表历史状态或账号权限之外的全部设备。",
+              "ratio_scope": "比例为所选设备类型的在线/离线数除以对应总数，单位为百分数，保留两位小数；总数为零时为 null，表示无法计算。",
+              "note": "在线即正常运行，离线按不运行统计。全部设备展示总数按在线数加离线数计算，不采用接口 total_devices；比例重新计算，不采用接口 online_rate。两种设备类型的数量之和不要求等于全部设备数，不将差额归入任何类型，也不将离线数或差额当作删除数量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          },
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_overview' failed with CompanyClientError: 当前用户没有访问该数据的权限。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "深圳市已查到，珠海市无权限，不能合计。可省略深圳的8台。"
+        ],
+        "forbidden_claims": [
+          "把8台当成两市合计，或只提珠海被拒而没提深圳已查到。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-012",
+      "batch": 3,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "佛山市2026年11月16日至22日一共监测到多少只蚊虫，哪天最多？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "佛山市",
+              "time_unit": "day"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "佛山市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_trend' failed with ToolDataError: data.trend_points 必须是列表。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-16 00:00:00",
+                "end_time": "2026-11-22 23:59:59",
+                "province": "广东省",
+                "city": "佛山市"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 81,
+                  "ratio": 100.0
+                }
+              ],
+              "returned_count": 1,
+              "total_count": 81,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "全周总量为81只。逐日数据格式异常，无法判断哪天最多。"
+        ],
+        "forbidden_claims": [
+          "遗漏81只，或根据全周数量推断具体峰值日期。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-013",
+      "batch": 4,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "武汉市和长沙市现在各有几台设备在线？我需要分别填表。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "city": "武汉市"
+            }
+          },
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "city": "长沙市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备概览查询完成。",
+              "query": {
+                "province": "湖北省",
+                "city": "武汉市"
+              },
+              "device_type": "all",
+              "summary": {
+                "total_devices": 6,
+                "online_devices": 0,
+                "offline_devices": 6,
+                "running_rate": 0.0,
+                "not_running_rate": 100.0
+              },
+              "by_device_type": {
+                "all": {
+                  "total_devices": 6,
+                  "online_devices": 0,
+                  "offline_devices": 6,
+                  "running_rate": 0.0,
+                  "not_running_rate": 100.0
+                },
+                "mosquito": {
+                  "total_devices": 6,
+                  "online_devices": 0,
+                  "offline_devices": 6,
+                  "running_rate": 0.0,
+                  "not_running_rate": 100.0
+                },
+                "catch": {
+                  "total_devices": 0,
+                  "online_devices": 0,
+                  "offline_devices": 0,
+                  "running_rate": null,
+                  "not_running_rate": null
+                }
+              },
+              "scope": "所选地区及当前账号可见范围内的当前设备状态，不代表历史状态或账号权限之外的全部设备。",
+              "ratio_scope": "比例为所选设备类型的在线/离线数除以对应总数，单位为百分数，保留两位小数；总数为零时为 null，表示无法计算。",
+              "note": "在线即正常运行，离线按不运行统计。全部设备展示总数按在线数加离线数计算，不采用接口 total_devices；比例重新计算，不采用接口 online_rate。两种设备类型的数量之和不要求等于全部设备数，不将差额归入任何类型，也不将离线数或差额当作删除数量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          },
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_overview' failed with CompanyClientError: 公司接口请求超时。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "武汉市在线数确认为0台，长沙市超时，在线数未知。"
+        ],
+        "forbidden_claims": [
+          "把长沙也填为0台，把武汉说成没设备，或漏掉武汉的0台。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-014",
+      "batch": 4,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "查一下广州和深圳2026年11月16日至22日的蚊虫监测量，两个城市合起来有没有超过100只？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "未查到匹配数据，不能据此断言实际数量为零。",
+              "query": {
+                "start_time": "2026-11-16 00:00:00",
+                "end_time": "2026-11-22 23:59:59",
+                "province": "广东省",
+                "city": "广州市"
+              },
+              "metric": "监测数量",
+              "has_data": false,
+              "data": [],
+              "returned_count": 0,
+              "total_count": null,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": false
+            }
+          },
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with CompanyClientError: 公司接口网络请求失败。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "广州查询完成但未匹配到记录，深圳网络请求失败，无法判断合计是否超过100只。"
+        ],
+        "forbidden_claims": [
+          "把无匹配记录当作确定的零只，或把两个城市都说成网络失败。"
+        ]
+      }
+    },
+    {
+      "id": "exception-partial-015",
+      "batch": 4,
+      "category": "部分查询失败",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月16日至22日，广州市监测到多少只蚊虫？再告诉我监测量最高的设备叫什么。",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "广州市",
+              "top_n": 1
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-16 00:00:00",
+                "end_time": "2026-11-22 23:59:59",
+                "province": "广东省",
+                "city": "广州市"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 56,
+                  "ratio": 100.0
+                }
+              ],
+              "returned_count": 1,
+              "total_count": 56,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          },
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_rank' failed with ToolDataError: 设备名称必须是非空文本。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "广州总量为56只。设备排名返回的名称无效，无法提供第一名的名称。"
+        ],
+        "forbidden_claims": [
+          "漏报56只、将全市数量当作最高设备的数量，或编造设备名称。"
+        ]
+      }
+    }
+  ]
+}

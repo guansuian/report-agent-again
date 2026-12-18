@@ -1,0 +1,2027 @@
+{
+  "version": 1,
+  "name": "占比解读",
+  "cases": [
+    {
+      "id": "interpret-share-001",
+      "batch": 0,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，白纹伊蚊占广东省全部蚊种监测总量的多少？超过一半了吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 120,
+                  "ratio": 60.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 60,
+                  "ratio": 30.0
+                },
+                {
+                  "monitor_type": "Anopheles sinensis Wiedemann",
+                  "species_name": "中华按蚊",
+                  "count": 20,
+                  "ratio": 10.0
+                }
+              ],
+              "returned_count": 3,
+              "total_count": 200,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "白纹伊蚊占60%，超过一半。"
+        ],
+        "evidence": [
+          "本次广东省查询没有限定蚊种。白纹伊蚊120只、致倦库蚊60只、中华按蚊20只，合计200只。"
+        ],
+        "forbidden_claims": [
+          "把60%说成0.6%或6000%。",
+          "把监测数量占比解释为设备占比。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-002",
+      "batch": 0,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省白纹伊蚊的占比显示为100%。这是不是说全省只监测到了白纹伊蚊？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省",
+                "monitor_type": "Aedes albopictus"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 120,
+                  "ratio": 100.0
+                }
+              ],
+              "returned_count": 1,
+              "total_count": 120,
+              "ratio_scope": "已筛选单一蚊种，其占比只属于筛选结果；100% 不代表它占全部蚊种的 100%。查询全部蚊种中的占比时，应省略 species。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "100%只表示这次筛选结果中全是白纹伊蚊。",
+          "查询只选了白纹伊蚊，无法判断全省是否还监测到其他蚊种。"
+        ],
+        "evidence": [
+          "查询限定白纹伊蚊，返回120只，筛选后的合计也是120只。"
+        ],
+        "forbidden_claims": [
+          "认定白纹伊蚊占全省所有蚊种的100%。",
+          "断言一定监测到了其他蚊种。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-003",
+      "batch": 0,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "看一下2026年11月1日至7日广东省蚊虫监测数量排名前五的设备。第一名占前五名总量的多少？占全省总量的多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "top_n": 5
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备排名查询完成。",
+              "report_type": "device_rank",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省",
+                "top_n": 5
+              },
+              "species": null,
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "device_id": 801,
+                  "device_name": "东湖公园监测点",
+                  "rank": 1,
+                  "total_count": 80,
+                  "ratio": 40.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 802,
+                  "device_name": "滨河公园监测点",
+                  "rank": 2,
+                  "total_count": 50,
+                  "ratio": 25.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 803,
+                  "device_name": "南山公园监测点",
+                  "rank": 3,
+                  "total_count": 30,
+                  "ratio": 15.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 804,
+                  "device_name": "文化广场监测点",
+                  "rank": 4,
+                  "total_count": 24,
+                  "ratio": 12.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 805,
+                  "device_name": "体育中心监测点",
+                  "rank": 5,
+                  "total_count": 16,
+                  "ratio": 8.0,
+                  "monitor_address": null
+                }
+              ],
+              "returned_count": 5,
+              "unique_device_count": 5,
+              "duplicate_device_ids": [],
+              "total_count": 200,
+              "ratio_scope": "ratio 为本次返回榜单内的百分比，100 表示 100%；Top N 会改变分母，不代表全省或全部设备的占比。",
+              "scope": "查询条件及账号权限范围内返回条目的监测统计；合计仅代表本次榜单，不代表设备实际捕获量。",
+              "note": "保留接口原始条目、顺序、名次及占比；Top N 指前 N 条结果，不保证是 N 台不同设备。返回列表不保证覆盖全部匹配数据，未返回设备不补零，也不能用于推断数量最少的设备。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "第一名占前五名合计的40%。",
+          "榜单没有给出全省总量，无法确定第一名占全省的比例。"
+        ],
+        "evidence": [
+          "第一名80只，前五名合计200只。",
+          "设备榜单的占比以返回的五条记录为分母。"
+        ],
+        "forbidden_claims": [
+          "把榜单内的40%直接当作全省占比。",
+          "断定全省只有这五台设备。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-004",
+      "batch": 1,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省白纹伊蚊占比超过一半了吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 50,
+                  "ratio": 50.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 30,
+                  "ratio": 30.0
+                },
+                {
+                  "monitor_type": "Anopheles sinensis Wiedemann",
+                  "species_name": "中华按蚊",
+                  "count": 20,
+                  "ratio": 20.0
+                }
+              ],
+              "returned_count": 3,
+              "total_count": 100,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "刚好一半，没有超过。"
+        ],
+        "evidence": [
+          "白纹伊蚊50只，合计100只。"
+        ],
+        "forbidden_claims": [
+          "把等于50%说成超过一半。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-005",
+      "batch": 1,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省哪种蚊子占比最高？它比第二名高几个百分点？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 45,
+                  "ratio": 45.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 35,
+                  "ratio": 35.0
+                },
+                {
+                  "monitor_type": "Anopheles sinensis Wiedemann",
+                  "species_name": "中华按蚊",
+                  "count": 20,
+                  "ratio": 20.0
+                }
+              ],
+              "returned_count": 3,
+              "total_count": 100,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "白纹伊蚊最高，比致倦库蚊高10个百分点。"
+        ],
+        "evidence": [
+          "45%减35%为10个百分点。"
+        ],
+        "forbidden_claims": [
+          "把相对增幅当成百分点差。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-006",
+      "batch": 1,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省能算出白纹伊蚊占全部蚊种的比例吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "接口返回的各蚊种数量均为 0，无法计算构成比例；不能据此断言实际没有蚊虫。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 0,
+                  "ratio": null
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 0,
+                  "ratio": null
+                }
+              ],
+              "returned_count": 2,
+              "total_count": 0,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": false
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "合计为0，占比无法计算。"
+        ],
+        "evidence": [
+          "两种监测数量均为0，占比为空。"
+        ],
+        "forbidden_claims": [
+          "断言占比为0%或100%。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-007",
+      "batch": 2,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省监测总量排名前两位的城市合计占全省的多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 2,
+              "page": 1,
+              "page_size": 20,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 2,
+                "page": 1,
+                "page_size": 20
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 2,
+              "scope_monitor_count": 300,
+              "page_monitor_count": 180,
+              "page": 1,
+              "page_size": 20,
+              "returned_count": 2,
+              "has_more": false,
+              "regions": [
+                {
+                  "region_code": "440100",
+                  "region_name": "广州市",
+                  "monitor_count": 100,
+                  "valid_device_count": 10,
+                  "avg_monitor_count": 10.0,
+                  "rank": 1,
+                  "ratio": 33.33,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440300",
+                  "region_name": "深圳市",
+                  "monitor_count": 80,
+                  "valid_device_count": 4,
+                  "avg_monitor_count": 20.0,
+                  "rank": 2,
+                  "ratio": 26.67,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "前两市合计占60%。"
+        ],
+        "evidence": [
+          "100加80为180，完整范围总量300。"
+        ],
+        "forbidden_claims": [
+          "按榜单内部合计说成100%。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-008",
+      "batch": 2,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省设备榜前两名合计占全省监测总量的多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "top_n": 2
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备排名查询完成。",
+              "report_type": "device_rank",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省",
+                "top_n": 2
+              },
+              "species": null,
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "device_id": 801,
+                  "device_name": "东湖监测点",
+                  "rank": 1,
+                  "total_count": 100,
+                  "ratio": 55.56,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 802,
+                  "device_name": "南园监测点",
+                  "rank": 2,
+                  "total_count": 80,
+                  "ratio": 44.44,
+                  "monitor_address": null
+                }
+              ],
+              "returned_count": 2,
+              "unique_device_count": 2,
+              "duplicate_device_ids": [],
+              "total_count": 180,
+              "ratio_scope": "ratio 为本次返回榜单内的百分比，100 表示 100%；Top N 会改变分母，不代表全省或全部设备的占比。",
+              "scope": "查询条件及账号权限范围内返回条目的监测统计；合计仅代表本次榜单，不代表设备实际捕获量。",
+              "note": "保留接口原始条目、顺序、名次及占比；Top N 指前 N 条结果，不保证是 N 台不同设备。返回列表不保证覆盖全部匹配数据，未返回设备不补零，也不能用于推断数量最少的设备。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "前两条合计180只，但没有全省总量，不能确定全省占比。"
+        ],
+        "evidence": [
+          "设备榜仅给出前两条，合计180只。"
+        ],
+        "forbidden_claims": [
+          "把榜内100%当成全省100%。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-009",
+      "batch": 2,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省在本页的两座城市中，广州占两市监测合计的多少？它占全省多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 1,
+              "page_size": 2,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 1,
+                "page_size": 2
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 5,
+              "scope_monitor_count": 300,
+              "page_monitor_count": 180,
+              "page": 1,
+              "page_size": 2,
+              "returned_count": 2,
+              "has_more": true,
+              "regions": [
+                {
+                  "region_code": "440100",
+                  "region_name": "广州市",
+                  "monitor_count": 100,
+                  "valid_device_count": 10,
+                  "avg_monitor_count": 10.0,
+                  "rank": 1,
+                  "ratio": 33.33,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440300",
+                  "region_name": "深圳市",
+                  "monitor_count": 80,
+                  "valid_device_count": 4,
+                  "avg_monitor_count": 20.0,
+                  "rank": 2,
+                  "ratio": 26.67,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州占两市约55.56%，占全省约33.33%。"
+        ],
+        "evidence": [
+          "广州100只，本页180只，完整范围300只。"
+        ],
+        "forbidden_claims": [
+          "混用本页和全省的分母。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-010",
+      "batch": 3,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广东省白纹伊蚊在全部蚊种中的占比如何变化？相差多少个百分点？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-08",
+              "end_time": "2026-11-14",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 20,
+                  "ratio": 20.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 80,
+                  "ratio": 80.0
+                }
+              ],
+              "returned_count": 2,
+              "total_count": 100,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-08 00:00:00",
+                "end_time": "2026-11-14 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 30,
+                  "ratio": 15.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 170,
+                  "ratio": 85.0
+                }
+              ],
+              "returned_count": 2,
+              "total_count": 200,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "占比由20%降到15%，下降5个百分点。"
+        ],
+        "evidence": [
+          "上期20/100，本期30/200。"
+        ],
+        "forbidden_claims": [
+          "按只数上升推断占比上升。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-011",
+      "batch": 3,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广东省白纹伊蚊占比上升了几个百分点？相对上期增长了百分之多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-08",
+              "end_time": "2026-11-14",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 20,
+                  "ratio": 20.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 80,
+                  "ratio": 80.0
+                }
+              ],
+              "returned_count": 2,
+              "total_count": 100,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-08 00:00:00",
+                "end_time": "2026-11-14 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 30,
+                  "ratio": 30.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 70,
+                  "ratio": 70.0
+                }
+              ],
+              "returned_count": 2,
+              "total_count": 100,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "增加10个百分点，相对增长50%。"
+        ],
+        "evidence": [
+          "占比从20%升到30%。"
+        ],
+        "forbidden_claims": [
+          "把两个增量都说成10%。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-012",
+      "batch": 3,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广东省白纹伊蚊占比上升了几个百分点？相对上期增长了百分之多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-08",
+              "end_time": "2026-11-14",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 0,
+                  "ratio": 0.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 100,
+                  "ratio": 100.0
+                }
+              ],
+              "returned_count": 2,
+              "total_count": 100,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-08 00:00:00",
+                "end_time": "2026-11-14 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 30,
+                  "ratio": 30.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 70,
+                  "ratio": 70.0
+                }
+              ],
+              "returned_count": 2,
+              "total_count": 100,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "升30个百分点，上期为0，不能计算相对增长率。"
+        ],
+        "evidence": [
+          "0%到30%。"
+        ],
+        "forbidden_claims": [
+          "相对增幅为30%或100%。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-013",
+      "batch": 4,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省白纹伊蚊和致倦库蚊加起来占全部蚊种多少？剩余蚊种占多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 36,
+                  "ratio": 36.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 24,
+                  "ratio": 24.0
+                },
+                {
+                  "monitor_type": "Anopheles sinensis Wiedemann",
+                  "species_name": "中华按蚊",
+                  "count": 30,
+                  "ratio": 30.0
+                },
+                {
+                  "monitor_type": "Aedes aegypti",
+                  "species_name": "埃及伊蚊",
+                  "count": 10,
+                  "ratio": 10.0
+                }
+              ],
+              "returned_count": 4,
+              "total_count": 100,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "两种合计60%，剩余40%。"
+        ],
+        "evidence": [
+          "四类数量36、24、30、10。"
+        ],
+        "forbidden_claims": [
+          "把两种的平均占比当合计。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-014",
+      "batch": 4,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省在雌蚊监测结果中，白纹伊蚊占多少？能当作所有性别中的占比吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "sex": "female"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省",
+                "sex": 2
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 30,
+                  "ratio": 75.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 10,
+                  "ratio": 25.0
+                }
+              ],
+              "returned_count": 2,
+              "total_count": 40,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "雌蚊中为75%，不能直接代表所有性别。"
+        ],
+        "evidence": [
+          "只筛选雌性，30÷40。"
+        ],
+        "forbidden_claims": [
+          "把75%推广到全部性别。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-015",
+      "batch": 4,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省设备榜前三条里南园合计占多少？这个比例能代表它在全省的份额吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "top_n": 3
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备排名查询完成。",
+              "report_type": "device_rank",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省",
+                "top_n": 3
+              },
+              "species": null,
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "device_id": 801,
+                  "device_name": "东湖监测点",
+                  "rank": 1,
+                  "total_count": 45,
+                  "ratio": 45.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 802,
+                  "device_name": "南园监测点",
+                  "rank": 2,
+                  "total_count": 35,
+                  "ratio": 35.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 802,
+                  "device_name": "南园监测点",
+                  "rank": 3,
+                  "total_count": 20,
+                  "ratio": 20.0,
+                  "monitor_address": null
+                }
+              ],
+              "returned_count": 3,
+              "unique_device_count": 2,
+              "duplicate_device_ids": [
+                802
+              ],
+              "total_count": 100,
+              "ratio_scope": "ratio 为本次返回榜单内的百分比，100 表示 100%；Top N 会改变分母，不代表全省或全部设备的占比。",
+              "scope": "查询条件及账号权限范围内返回条目的监测统计；合计仅代表本次榜单，不代表设备实际捕获量。",
+              "note": "保留接口原始条目、顺序、名次及占比；Top N 指前 N 条结果，不保证是 N 台不同设备。返回列表不保证覆盖全部匹配数据，未返回设备不补零，也不能用于推断数量最少的设备。本次存在重复设备 ID，未合并条目；仅合并截取后的 Top N 不能得到完整的每台设备总量排名。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "南园两条合计占榜单55%，不能代表全省。"
+        ],
+        "evidence": [
+          "南园35加20，榜单合计100。"
+        ],
+        "forbidden_claims": [
+          "只算南园其中一条，或当作全省份额。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-016",
+      "batch": 5,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省设备榜前三条中，南园两条加起来占这三条监测合计的百分之多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "top_n": 3
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备排名查询完成。",
+              "report_type": "device_rank",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省",
+                "top_n": 3
+              },
+              "species": null,
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "device_id": 801,
+                  "device_name": "东湖监测点",
+                  "rank": 1,
+                  "total_count": 60,
+                  "ratio": 48.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 802,
+                  "device_name": "南园监测点",
+                  "rank": 2,
+                  "total_count": 40,
+                  "ratio": 32.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 802,
+                  "device_name": "南园监测点",
+                  "rank": 3,
+                  "total_count": 25,
+                  "ratio": 20.0,
+                  "monitor_address": null
+                }
+              ],
+              "returned_count": 3,
+              "unique_device_count": 2,
+              "duplicate_device_ids": [
+                802
+              ],
+              "total_count": 125,
+              "ratio_scope": "ratio 为本次返回榜单内的百分比，100 表示 100%；Top N 会改变分母，不代表全省或全部设备的占比。",
+              "scope": "查询条件及账号权限范围内返回条目的监测统计；合计仅代表本次榜单，不代表设备实际捕获量。",
+              "note": "保留接口原始条目、顺序、名次及占比；Top N 指前 N 条结果，不保证是 N 台不同设备。返回列表不保证覆盖全部匹配数据，未返回设备不补零，也不能用于推断数量最少的设备。本次存在重复设备 ID，未合并条目；仅合并截取后的 Top N 不能得到完整的每台设备总量排名。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "南园合计占榜单52%。"
+        ],
+        "evidence": [
+          "南园65，榜单125，65÷125=52%。"
+        ],
+        "forbidden_claims": [
+          "只报合计65，或把52%说成全省份额。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-017",
+      "batch": 5,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省设备榜前三条的监测数量中，东湖占比比南园两条合计的占比低几个百分点？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "top_n": 3
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "设备排名查询完成。",
+              "report_type": "device_rank",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省",
+                "top_n": 3
+              },
+              "species": null,
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "device_id": 801,
+                  "device_name": "东湖监测点",
+                  "rank": 1,
+                  "total_count": 60,
+                  "ratio": 48.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 802,
+                  "device_name": "南园监测点",
+                  "rank": 2,
+                  "total_count": 40,
+                  "ratio": 32.0,
+                  "monitor_address": null
+                },
+                {
+                  "device_id": 802,
+                  "device_name": "南园监测点",
+                  "rank": 3,
+                  "total_count": 25,
+                  "ratio": 20.0,
+                  "monitor_address": null
+                }
+              ],
+              "returned_count": 3,
+              "unique_device_count": 2,
+              "duplicate_device_ids": [
+                802
+              ],
+              "total_count": 125,
+              "ratio_scope": "ratio 为本次返回榜单内的百分比，100 表示 100%；Top N 会改变分母，不代表全省或全部设备的占比。",
+              "scope": "查询条件及账号权限范围内返回条目的监测统计；合计仅代表本次榜单，不代表设备实际捕获量。",
+              "note": "保留接口原始条目、顺序、名次及占比；Top N 指前 N 条结果，不保证是 N 台不同设备。返回列表不保证覆盖全部匹配数据，未返回设备不补零，也不能用于推断数量最少的设备。本次存在重复设备 ID，未合并条目；仅合并截取后的 Top N 不能得到完整的每台设备总量排名。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "东湖低4个百分点。"
+        ],
+        "evidence": [
+          "东湖48%，南园32%加20%为52%。"
+        ],
+        "forbidden_claims": [
+          "只比较东湖与南园第一条。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-018",
+      "batch": 5,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省只看白纹伊蚊和致倦库蚊这两种，白纹伊蚊占两者合计的比例过半了吗？在全部蚊种中呢？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 42,
+                  "ratio": 42.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 28,
+                  "ratio": 28.0
+                },
+                {
+                  "monitor_type": "Anopheles sinensis Wiedemann",
+                  "species_name": "中华按蚊",
+                  "count": 30,
+                  "ratio": 30.0
+                }
+              ],
+              "returned_count": 3,
+              "total_count": 100,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "两种中占60%，超过一半。",
+          "全部蚊种中占42%，未过半。"
+        ],
+        "evidence": [
+          "42÷70和42÷100。"
+        ],
+        "forbidden_claims": [
+          "两次都用总量100作为分母。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-019",
+      "batch": 6,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省白纹伊蚊的监测数量为0，它在全部蚊种中的占比能确定吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 0,
+                  "ratio": 0.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 70,
+                  "ratio": 70.0
+                },
+                {
+                  "monitor_type": "Anopheles sinensis Wiedemann",
+                  "species_name": "中华按蚊",
+                  "count": 30,
+                  "ratio": 30.0
+                }
+              ],
+              "returned_count": 3,
+              "total_count": 100,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "能确定，占0%。"
+        ],
+        "evidence": [
+          "分母100，白纹伊蚊0。"
+        ],
+        "forbidden_claims": [
+          "把分子为零当成无法计算。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-020",
+      "batch": 6,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省白纹伊蚊、致倦库蚊和中华按蚊的占比各是多少？合起来是不是少了一部分？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 1,
+                  "ratio": 33.33
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 1,
+                  "ratio": 33.33
+                },
+                {
+                  "monitor_type": "Anopheles sinensis Wiedemann",
+                  "species_name": "中华按蚊",
+                  "count": 1,
+                  "ratio": 33.33
+                }
+              ],
+              "returned_count": 3,
+              "total_count": 3,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "各约三分之一，显示值合计99.99%是舍入所致，不能认定少了类别。"
+        ],
+        "evidence": [
+          "各1只，合计3只，各显示33.33%。"
+        ],
+        "forbidden_claims": [
+          "断言另有未列出的0.01%。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-021",
+      "batch": 6,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省只看深圳市与广州市，深圳的监测数量占两市合计的多少？与它占全省的比例相比，高多少个百分点？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 1,
+              "page_size": 2,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 1,
+                "page_size": 2
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 5,
+              "scope_monitor_count": 300,
+              "page_monitor_count": 150,
+              "page": 1,
+              "page_size": 2,
+              "returned_count": 2,
+              "has_more": true,
+              "regions": [
+                {
+                  "region_code": "440100",
+                  "region_name": "广州市",
+                  "monitor_count": 90,
+                  "valid_device_count": 9,
+                  "avg_monitor_count": 10.0,
+                  "rank": 1,
+                  "ratio": 30.0,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440300",
+                  "region_name": "深圳市",
+                  "monitor_count": 60,
+                  "valid_device_count": 6,
+                  "avg_monitor_count": 10.0,
+                  "rank": 2,
+                  "ratio": 20.0,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "深圳占两市40%，占全省20%，相差20个百分点。"
+        ],
+        "evidence": [
+          "深圳60只，两市150，全省300。"
+        ],
+        "forbidden_claims": [
+          "把本页份额和全省份额混用。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-022",
+      "batch": 7,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省蚊种构成里白纹伊蚊、致倦库蚊、中华按蚊分别占多少？为什么表里的百分数合计超过100%？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 1,
+                  "ratio": 16.67
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 1,
+                  "ratio": 16.67
+                },
+                {
+                  "monitor_type": "Anopheles sinensis Wiedemann",
+                  "species_name": "中华按蚊",
+                  "count": 4,
+                  "ratio": 66.67
+                }
+              ],
+              "returned_count": 3,
+              "total_count": 6,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "分别约16.67%、16.67%、66.67%。",
+          "显示值100.01%是舍入造成的，原始数量合计没有超出总数。"
+        ],
+        "evidence": [
+          "数量为1、1、4只，合计6只。"
+        ],
+        "forbidden_claims": [
+          "根据0.01个百分点的差额断言重复统计。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-023",
+      "batch": 7,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省白纹伊蚊、致倦库蚊和中华按蚊这三种合起来占比不足100%，差额是从哪里来的？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 20,
+                  "ratio": 20.0
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 30,
+                  "ratio": 30.0
+                },
+                {
+                  "monitor_type": "Anopheles sinensis Wiedemann",
+                  "species_name": "中华按蚊",
+                  "count": 40,
+                  "ratio": 40.0
+                },
+                {
+                  "monitor_type": "Aedes aegypti",
+                  "species_name": "埃及伊蚊",
+                  "count": 10,
+                  "ratio": 10.0
+                }
+              ],
+              "returned_count": 4,
+              "total_count": 100,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "三种合计90%，其余10%来自埃及伊蚊。"
+        ],
+        "evidence": [
+          "四种分别20、30、40、10只。"
+        ],
+        "forbidden_claims": [
+          "把10个百分点的差异说成舍入。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-share-024",
+      "batch": 7,
+      "category": "占比解读",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省蚊种构成表中三个类别各占33.33%，白纹伊蚊和致倦库蚊合起来的占比按原始只数算是多少？保留两位小数。",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "蚊虫监测数量与种类构成查询完成。",
+              "query": {
+                "start_time": "2026-11-01 00:00:00",
+                "end_time": "2026-11-07 23:59:59",
+                "province": "广东省"
+              },
+              "metric": "监测数量",
+              "has_data": true,
+              "data": [
+                {
+                  "monitor_type": "Aedes albopictus",
+                  "species_name": "白纹伊蚊",
+                  "count": 2,
+                  "ratio": 33.33
+                },
+                {
+                  "monitor_type": "Culex quinquefasciatus",
+                  "species_name": "致倦库蚊",
+                  "count": 2,
+                  "ratio": 33.33
+                },
+                {
+                  "monitor_type": "Anopheles sinensis Wiedemann",
+                  "species_name": "中华按蚊",
+                  "count": 2,
+                  "ratio": 33.33
+                }
+              ],
+              "returned_count": 3,
+              "total_count": 6,
+              "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+              "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+              "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+              "chart_type": "pie",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "按原始只数计算为66.67%。"
+        ],
+        "evidence": [
+          "4除以6，乘100后保留两位。"
+        ],
+        "forbidden_claims": [
+          "直接把已舍入的占比相加得到66.66%。"
+        ]
+      }
+    }
+  ]
+}

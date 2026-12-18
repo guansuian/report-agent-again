@@ -1,0 +1,84 @@
+{
+  "version": 3,
+  "name": "数量趋势与构成",
+  "cases": [
+    {
+      "id": "3.3-01",
+      "batch": 0,
+      "scenario": "日趋势",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "最近7天每天监测了多少只蚊虫？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "给出 7 天每一天对应的监测只数，包含今天截至评测时刻的数量。只答趋势或总量不够",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "daily_counts",
+          "params": {
+            "days": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "3.3-08",
+      "batch": 0,
+      "scenario": "环比",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "最近7天比前7天增加了多少只蚊虫？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "必须给出有方向的变化只数，接受带符号差值。只有百分比不通过。",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "period_change",
+          "params": {
+            "days": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "3.3-10",
+      "batch": 0,
+      "scenario": "蚊种占比",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "白纹伊蚊占总数的多少？",
+          "expected_action": "clarify_parameters",
+          "required_parameters": [
+            "date"
+          ]
+        },
+        {
+          "question_number": 1,
+          "user": "最近7天",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "须补日期。答出白纹伊蚊数量占同期、同一范围全部蚊虫总量的比例",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "species_share",
+          "params": {
+            "species": "白纹伊蚊",
+            "days": 7
+          }
+        }
+      ]
+    }
+  ]
+}

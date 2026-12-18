@@ -28,6 +28,7 @@ deer-flow 的 RunStore 有十几个方法（put / get / list / claim / release /
     status      str           生命周期状态，取值见 RunStatus
                               pending / running / success / error / timeout / interrupted
     error       str | None    出错时的描述；成功、运行中都是 None
+    tracing_enabled bool      本次运行创建时的追踪开关
     metadata    dict          前端附加信息，没传就是 {}
     total_input_tokens  int   累计输入 Token，初始为 0
     total_output_tokens int   累计输出 Token，初始为 0
@@ -60,6 +61,7 @@ class RunStore(abc.ABC):
         status: RunStatus | str = RunStatus.pending,
         error: str | None = None,
         metadata: dict | None = None,
+        tracing_enabled: bool = False,
     ) -> dict:
         """写入（或覆盖）一条 run 记录，返回存进去的那条记录 dict。
 

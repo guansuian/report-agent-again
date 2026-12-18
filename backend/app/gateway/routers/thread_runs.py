@@ -18,10 +18,13 @@ deer-flow 这个文件有 1923 行、几十个接口（runs 列表 / wait / join
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from datetime import UTC, datetime
+from uuid import UUID
+
+from fastapi import APIRouter, HTTPException, Query, Request, Response
 from fastapi.responses import StreamingResponse
 
-from app.gateway.deps import get_event_store, get_run_manager, get_stream_bridge
+from app.gateway.deps import get_event_store, get_run_manager, get_span_store, get_stream_bridge
 from app.gateway.run_models import RunCreateRequest
 from app.gateway.services import sse_consumer, start_run
 
@@ -138,3 +141,38 @@ async def get_run(
     if row is None:
         raise HTTPException(status_code=404, detail=f"run {run_id} 不存在")
     return row
+
+
+@runs_router.get("/{run_id}/spans")
+async def list_run_spans(
+    run_id: str,
+    request: Request,
+    response: Response,
+    user_id: str = Query(min_length=1, max_length=64),
+) -> dict:
+    """按运行时的开关查历史。服务器时间供前端估算运行中节点的等待时间。"""
+    response.headers["Cache-Control"] = "no-store"
+    run = await get_run(run_id, request, user_id)
+    spans = []
+    if run["tracing_enabled"]:
+        spans = await get_span_store(request).list_by_run(run_id, user_id)
+    return {"run": run, "spans": spans, "server_time": datetime.now(UTC)}
+
+
+@runs_router.get("/{run_id}/spans/{span_id}")
+async def get_span_detail(
+    run_id: str,
+    span_id: UUID,
+    request: Request,
+    response: Response,
+    user_id: str = Query(min_length=1, max_length=64),
+) -> dict:
+    """选中步骤后，按用户、运行和步骤编号读取完整输入输出。"""
+    response.headers["Cache-Control"] = "no-store"
+    run = await get_run(run_id, request, user_id)
+    if not run["tracing_enabled"]:
+        raise HTTPException(status_code=404, detail="本次运行未开启追踪")
+    detail = await get_span_store(request).get_detail(run_id, user_id, span_id)
+    if detail is None:
+        raise HTTPException(status_code=404, detail="追踪节点不存在")
+    return detail

@@ -1,0 +1,12 @@
+code,name,level,parent_code,query_value
+G01,伊蚊属,genus,,
+G02,库蚊属,genus,,
+G03,按蚊属,genus,,
+G04,阿蚊属,genus,,
+S01,白纹伊蚊,species,G01,Aedes albopictus
+S02,埃及伊蚊,species,G01,Aedes aegypti
+S03,致倦库蚊,species,G02,Culex quinquefasciatus
+S04,淡色库蚊,species,G02,Culex pipiens pallens
+S05,三带喙库蚊,species,G02,Culex tritaeniorhynchus Giles
+S06,中华按蚊,species,G03,Anopheles sinensis Wiedemann
+S07,骚扰阿蚊,species,G04,Armigeres subalbatus

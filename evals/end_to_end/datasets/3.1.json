@@ -1,0 +1,94 @@
+{
+  "version": 3,
+  "name": "数据基础查询",
+  "cases": [
+    {
+      "id": "3.1-05",
+      "batch": 0,
+      "scenario": "时间+区域",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "深圳市最近7天监测了多少只蚊虫？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "给出深圳近 7 天全部蚊虫的监测总只数",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "total",
+          "params": {
+            "city": "深圳市",
+            "days": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "3.1-10",
+      "batch": 0,
+      "scenario": "时间+区域+蚊种+性别",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "深圳市最近7天雌性白纹伊蚊有多少只？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "给出深圳近 7 天雌性白纹伊蚊的总只数，蚊种和性别两个条件同时生效",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "total",
+          "params": {
+            "city": "深圳市",
+            "days": 7,
+            "species": "白纹伊蚊",
+            "sex": "female"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4-01",
+      "batch": 0,
+      "scenario": "条件继承",
+      "dialogue": [
+        {
+          "question_number": 1,
+          "user": "广东最近7天多少只蚊虫？",
+          "expected_action": "answer"
+        },
+        {
+          "question_number": 2,
+          "user": "那福建呢？",
+          "expected_action": "answer"
+        }
+      ],
+      "scoring_criteria": "原文多轮。答对广东和福建各自的总只数，第二轮仅替换地区，沿用近 7 天",
+      "reference": [
+        {
+          "step": 1,
+          "question_number": 1,
+          "method": "total",
+          "params": {
+            "province": "广东省",
+            "days": 7
+          }
+        },
+        {
+          "step": 2,
+          "question_number": 2,
+          "method": "total",
+          "params": {
+            "province": "福建省",
+            "days": 7
+          }
+        }
+      ]
+    }
+  ]
+}

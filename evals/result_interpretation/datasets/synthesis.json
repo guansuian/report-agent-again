@@ -1,0 +1,2552 @@
+{
+  "version": 1,
+  "name": "综合分析",
+  "cases": [
+    {
+      "id": "interpret-synthesis-001",
+      "batch": 0,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "对比2026年11月8日至14日和11月1日至7日，广州、深圳两市的蚊虫监测数量各有什么变化？哪个城市增加的只数更多，哪个城市的增幅更大？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 130,
+              "previous_monitor_count": 100,
+              "difference": 30,
+              "growth_rate": 30.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 60,
+              "previous_monitor_count": 50,
+              "difference": 10,
+              "growth_rate": 20.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "两市的监测数量都增加了。",
+          "广州增加的只数更多，增幅也更大。"
+        ],
+        "evidence": [
+          "广州从100只增至130只，增加30只，增幅30%。",
+          "深圳从50只增至60只，增加10只，增幅20%。"
+        ],
+        "forbidden_claims": [
+          "说深圳增加的只数更多或增幅更大。",
+          "把两市的增长率相加当作合计增长率。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-002",
+      "batch": 0,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "对比2026年11月8日至14日和11月1日至7日，广州、深圳两市的蚊虫监测数量各有什么变化？哪个城市增加的只数更多，哪个城市的增幅更大？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 130,
+              "previous_monitor_count": 100,
+              "difference": 30,
+              "growth_rate": 30.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 20,
+              "previous_monitor_count": 10,
+              "difference": 10,
+              "growth_rate": 100.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "两市的监测数量都增加了。",
+          "广州增加的只数更多，深圳的增幅更大。"
+        ],
+        "evidence": [
+          "广州从100只增至130只，增加30只，增幅30%。",
+          "深圳从10只增至20只，增加10只，增幅100%。"
+        ],
+        "forbidden_claims": [
+          "因为广州多增加了20只，就认定广州的增幅更大。",
+          "把深圳的增幅100%说成增加了100只。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-003",
+      "batch": 0,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "对比2026年11月8日至14日和11月1日至7日，广州、深圳两市的蚊虫监测数量各有什么变化？哪个城市增加的只数更多，哪个城市的增幅更大？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 130,
+              "previous_monitor_count": 100,
+              "difference": 30,
+              "growth_rate": 30.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 20,
+              "previous_monitor_count": null,
+              "difference": null,
+              "growth_rate": null,
+              "equal_duration": true,
+              "growth_reason": "NO_RECORDS",
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州的监测数量增加了。",
+          "深圳只有本期数据，缺少上期记录，无法判断深圳的变化。",
+          "无法比较两市的增加量和增幅。"
+        ],
+        "evidence": [
+          "广州从100只增至130只，增加30只，增幅30%。",
+          "深圳本期20只，上期数量、差值和增长率均为空。"
+        ],
+        "forbidden_claims": [
+          "把深圳上期数量当作0。",
+          "仅凭本期总量就认定哪座城市增加得更多或增幅更大。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-004",
+      "batch": 1,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州、深圳哪个城市蚊虫监测数量下降得更多？哪个降幅更大？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 160,
+              "previous_monitor_count": 200,
+              "difference": -40,
+              "growth_rate": -20.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 20,
+              "previous_monitor_count": 40,
+              "difference": -20,
+              "growth_rate": -50.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州减少的只数更多，深圳降幅更大。"
+        ],
+        "evidence": [
+          "广州减40只即20%，深圳减20只即50%。"
+        ],
+        "forbidden_claims": [
+          "认为广州的相对降幅更大。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-005",
+      "batch": 1,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州和深圳的蚊虫监测数量分别增加多少只？哪座城市的增幅更高？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 30,
+              "previous_monitor_count": 0,
+              "difference": 30,
+              "growth_rate": null,
+              "equal_duration": true,
+              "growth_reason": "PREVIOUS_PERIOD_ZERO",
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 60,
+              "previous_monitor_count": 50,
+              "difference": 10,
+              "growth_rate": 20.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州加30只，深圳加10只。",
+          "广州上期为0，增幅无法计算，无法比较两市增幅。"
+        ],
+        "evidence": [
+          "深圳增幅20%，广州基数为0。"
+        ],
+        "forbidden_claims": [
+          "广州增长100%或0%。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-006",
+      "batch": 1,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州和深圳的蚊虫监测数量分别增加多少只？哪座城市的增幅更高？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 30,
+              "previous_monitor_count": null,
+              "difference": null,
+              "growth_rate": null,
+              "equal_duration": true,
+              "growth_reason": "NO_RECORDS",
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 60,
+              "previous_monitor_count": 50,
+              "difference": 10,
+              "growth_rate": 20.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "深圳加10只。",
+          "广州上期缺失，增加量和增幅未知，无法比较增幅。"
+        ],
+        "evidence": [
+          "深圳从50到60只，广州只有本期30只。"
+        ],
+        "forbidden_claims": [
+          "把广州上期补成0。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-007",
+      "batch": 2,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省只比较广州和深圳，哪座城市监测总量高？平均每台有效设备的监测数量也是它高吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 1,
+              "page_size": 20,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 1,
+                "page_size": 20
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 2,
+              "scope_monitor_count": 180,
+              "page_monitor_count": 180,
+              "page": 1,
+              "page_size": 20,
+              "returned_count": 2,
+              "has_more": false,
+              "regions": [
+                {
+                  "region_code": "440100",
+                  "region_name": "广州市",
+                  "monitor_count": 100,
+                  "valid_device_count": 10,
+                  "avg_monitor_count": 10.0,
+                  "rank": 1,
+                  "ratio": 55.56,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440300",
+                  "region_name": "深圳市",
+                  "monitor_count": 80,
+                  "valid_device_count": 4,
+                  "avg_monitor_count": 20.0,
+                  "rank": 2,
+                  "ratio": 44.44,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州总量高，深圳平均每台更高。"
+        ],
+        "evidence": [
+          "广州100只、10台，深圳80只、4台，平均每台分别10只和20只。"
+        ],
+        "forbidden_claims": [
+          "照搬总量顺序给平均量排名。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-008",
+      "batch": 2,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省比较广州和深圳的监测总量与平均每台有效设备的监测数量，分别是谁高？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 1,
+              "page_size": 20,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 1,
+                "page_size": 20
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 2,
+              "scope_monitor_count": 180,
+              "page_monitor_count": 180,
+              "page": 1,
+              "page_size": 20,
+              "returned_count": 2,
+              "has_more": false,
+              "regions": [
+                {
+                  "region_code": "440100",
+                  "region_name": "广州市",
+                  "monitor_count": 100,
+                  "valid_device_count": 10,
+                  "avg_monitor_count": 10.0,
+                  "rank": 1,
+                  "ratio": 55.56,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440300",
+                  "region_name": "深圳市",
+                  "monitor_count": 80,
+                  "valid_device_count": 8,
+                  "avg_monitor_count": 10.0,
+                  "rank": 2,
+                  "ratio": 44.44,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州总量高，每台平均量两市相同。"
+        ],
+        "evidence": [
+          "广州100÷10与深圳80÷8均为10只。"
+        ],
+        "forbidden_claims": [
+          "断言平均量广州也更高。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-009",
+      "batch": 2,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省广州和深圳哪个城市监测总量更高？深圳平均每台有效设备监测到多少只？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 1,
+              "page_size": 20,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 1,
+                "page_size": 20
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 2,
+              "scope_monitor_count": 100,
+              "page_monitor_count": 100,
+              "page": 1,
+              "page_size": 20,
+              "returned_count": 2,
+              "has_more": false,
+              "regions": [
+                {
+                  "region_code": "440100",
+                  "region_name": "广州市",
+                  "monitor_count": 100,
+                  "valid_device_count": 10,
+                  "avg_monitor_count": 10.0,
+                  "rank": 1,
+                  "ratio": 100.0,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440300",
+                  "region_name": "深圳市",
+                  "monitor_count": 0,
+                  "valid_device_count": 0,
+                  "avg_monitor_count": null,
+                  "rank": 2,
+                  "ratio": 0.0,
+                  "data_status": "no_records"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "按返回合计广州更高，深圳没有有效设备，平均量无法计算。"
+        ],
+        "evidence": [
+          "广州100只，深圳合计0、有效设备0台、平均量为空。"
+        ],
+        "forbidden_claims": [
+          "把无设备时的平均量写成0只。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-010",
+      "batch": 3,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州、深圳两市合计的蚊虫监测数量变化了多少只？合计增长率是多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 240,
+              "previous_monitor_count": 200,
+              "difference": 40,
+              "growth_rate": 20.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 80,
+              "previous_monitor_count": 50,
+              "difference": 30,
+              "growth_rate": 60.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "合计增加70只，增长28%。"
+        ],
+        "evidence": [
+          "合计250到320。"
+        ],
+        "forbidden_claims": [
+          "直接平均20%与60%。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-011",
+      "batch": 3,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州和深圳分别是升是降？两地合计呢？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 130,
+              "previous_monitor_count": 100,
+              "difference": 30,
+              "growth_rate": 30.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 30,
+              "previous_monitor_count": 60,
+              "difference": -30,
+              "growth_rate": -50.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州增加，深圳减少，合计持平。"
+        ],
+        "evidence": [
+          "广州加30，深圳减30，合计均为160。"
+        ],
+        "forbidden_claims": [
+          "用两地增幅相加判断合计下降。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-012",
+      "batch": 3,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州和深圳谁的增幅更大？本期监测数量又是谁更多？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 150,
+              "previous_monitor_count": 120,
+              "difference": 30,
+              "growth_rate": 25.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 40,
+              "previous_monitor_count": 20,
+              "difference": 20,
+              "growth_rate": 100.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "深圳增幅大，广州本期数量多。"
+        ],
+        "evidence": [
+          "深圳增100%，广州增25%，本期40比150。"
+        ],
+        "forbidden_claims": [
+          "用增速判断本期总量。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-013",
+      "batch": 4,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月8日至10日和1日至7日相比，广州蚊虫监测总量和按自然日算的日均量分别怎么变？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-10"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-11T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 45,
+              "previous_monitor_count": 70,
+              "difference": -25,
+              "growth_rate": -35.71,
+              "equal_duration": false,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。两期不等长，不能直接称为等长环比。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "总量下降，日均从10升至15。"
+        ],
+        "evidence": [
+          "两段分别7天70只、3天45只。"
+        ],
+        "forbidden_claims": [
+          "以总量下降推断日均下降。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-014",
+      "batch": 4,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月8日至10日和1日至7日相比，广州蚊虫监测总量和按自然日算的日均量分别怎么变？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-10"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-11T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 30,
+              "previous_monitor_count": 70,
+              "difference": -40,
+              "growth_rate": -57.14,
+              "equal_duration": false,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。两期不等长，不能直接称为等长环比。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "总量下降，日均均为10只，持平。"
+        ],
+        "evidence": [
+          "7天70只和3天30只。"
+        ],
+        "forbidden_claims": [
+          "直接把总量降幅当作日均降幅。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-015",
+      "batch": 4,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州和深圳哪座城市增量大？两市合计增量中它占多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 140,
+              "previous_monitor_count": 100,
+              "difference": 40,
+              "growth_rate": 40.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 110,
+              "previous_monitor_count": 100,
+              "difference": 10,
+              "growth_rate": 10.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州增量更大，占合计增量80%。"
+        ],
+        "evidence": [
+          "广州加40，深圳加10，合计加50。"
+        ],
+        "forbidden_claims": [
+          "按本期两市总量计算增量占比。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-016",
+      "batch": 5,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州和深圳合计监测数量是升是降？广州在两市中的占比又是升是降？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 90,
+              "previous_monitor_count": 80,
+              "difference": 10,
+              "growth_rate": 12.5,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 60,
+              "previous_monitor_count": 20,
+              "difference": 40,
+              "growth_rate": 200.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "合计上升，广州占比下降。"
+        ],
+        "evidence": [
+          "合计100到150，广州占比80%到60%。"
+        ],
+        "forbidden_claims": [
+          "广州数量增加就认定份额增加。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-017",
+      "batch": 5,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州的蚊虫监测数量翻倍了吗？深圳本期为零，能算出降幅吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 24,
+              "previous_monitor_count": 12,
+              "difference": 12,
+              "growth_rate": 100.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 0,
+              "previous_monitor_count": 20,
+              "difference": -20,
+              "growth_rate": -100.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州翻倍，深圳能计算降幅，为100%。"
+        ],
+        "evidence": [
+          "12到24和20到0。"
+        ],
+        "forbidden_claims": [
+          "将本期为零当作基数为零。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-018",
+      "batch": 5,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州和深圳的蚊虫监测数量分别怎么变？能算出两市合计的增长率吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 24,
+              "previous_monitor_count": 12,
+              "difference": 12,
+              "growth_rate": 100.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": null,
+              "previous_monitor_count": 20,
+              "difference": null,
+              "growth_rate": null,
+              "equal_duration": true,
+              "growth_reason": "NO_RECORDS",
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州翻倍。",
+          "深圳缺本期，变化和两市合计增长率无法确定。"
+        ],
+        "evidence": [
+          "广州12到24，深圳上期20、本期无记录。"
+        ],
+        "forbidden_claims": [
+          "将深圳本期记为0并计算合计。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-019",
+      "batch": 6,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州的蚊虫监测数量从零开始变化，深圳本期为零。两地各能不能算出增长率？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 25,
+              "previous_monitor_count": 0,
+              "difference": 25,
+              "growth_rate": null,
+              "equal_duration": true,
+              "growth_reason": "PREVIOUS_PERIOD_ZERO",
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 0,
+              "previous_monitor_count": 25,
+              "difference": -25,
+              "growth_rate": -100.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州上期为零无法计算，深圳下降100%。"
+        ],
+        "evidence": [
+          "广州由0到25，深圳由25到0。"
+        ],
+        "forbidden_claims": [
+          "两地都无法计算，或把零写成未返回。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-020",
+      "batch": 6,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州和深圳的蚊虫监测总量都变了吗？两市合计的变化率能不能算出来？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 0,
+              "previous_monitor_count": 0,
+              "difference": 0,
+              "growth_rate": null,
+              "equal_duration": true,
+              "growth_reason": "PREVIOUS_PERIOD_ZERO",
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 90,
+              "previous_monitor_count": 60,
+              "difference": 30,
+              "growth_rate": 50.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "广州不变，深圳上升，两市合计增长50%。"
+        ],
+        "evidence": [
+          "合计从60到90，广州均为0。"
+        ],
+        "forbidden_claims": [
+          "认为广州上期为0就不能算两市合计增幅。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-021",
+      "batch": 6,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省广州和深圳合并后平均每台有效设备监测到多少只？这个值更接近哪个城市的单台平均量？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 1,
+              "page_size": 20,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 1,
+                "page_size": 20
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 2,
+              "scope_monitor_count": 200,
+              "page_monitor_count": 200,
+              "page": 1,
+              "page_size": 20,
+              "returned_count": 2,
+              "has_more": false,
+              "regions": [
+                {
+                  "region_code": "440100",
+                  "region_name": "广州市",
+                  "monitor_count": 120,
+                  "valid_device_count": 12,
+                  "avg_monitor_count": 10.0,
+                  "rank": 1,
+                  "ratio": 60.0,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440300",
+                  "region_name": "深圳市",
+                  "monitor_count": 80,
+                  "valid_device_count": 4,
+                  "avg_monitor_count": 20.0,
+                  "rank": 2,
+                  "ratio": 40.0,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "合并每台平均12.5只，更接近广州。"
+        ],
+        "evidence": [
+          "两市合计200只，16台；广州每台10，深圳每台20。"
+        ],
+        "forbidden_claims": [
+          "等权平均两市的均量得到15只。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-022",
+      "batch": 7,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省把广州、深圳的有效设备数相加后，两市合计有多少台？平均每台监测到多少只蚊虫？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "monitor_count",
+              "sort_order": "desc",
+              "top_n": 0,
+              "page": 1,
+              "page_size": 20,
+              "include_zero": true
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "message": "区域分析查询完成。",
+              "report_type": "region_analysis",
+              "query": {
+                "contract_version": "agent-data-v1",
+                "start_time": "2026-11-01T00:00:00+08:00",
+                "end_time": "2026-11-08T00:00:00+08:00",
+                "filters": {
+                  "region_codes": [
+                    "440000"
+                  ]
+                },
+                "region_level": "city",
+                "sort_by": "monitor_count",
+                "sort_order": "desc",
+                "include_zero": true,
+                "top_n": 0,
+                "page": 1,
+                "page_size": 20
+              },
+              "applied_query": null,
+              "metric": "监测数量",
+              "ranking_level": "city",
+              "has_data": true,
+              "total": 2,
+              "scope_monitor_count": 150,
+              "page_monitor_count": 150,
+              "page": 1,
+              "page_size": 20,
+              "returned_count": 2,
+              "has_more": false,
+              "regions": [
+                {
+                  "region_code": "440100",
+                  "region_name": "广州市",
+                  "monitor_count": 90,
+                  "valid_device_count": 9,
+                  "avg_monitor_count": 10.0,
+                  "rank": 1,
+                  "ratio": 60.0,
+                  "data_status": "complete"
+                },
+                {
+                  "region_code": "440300",
+                  "region_name": "深圳市",
+                  "monitor_count": 60,
+                  "valid_device_count": 3,
+                  "avg_monitor_count": 20.0,
+                  "rank": 2,
+                  "ratio": 40.0,
+                  "data_status": "complete"
+                }
+              ],
+              "ratio_scope": "ratio 以 Top N 和分页前的完整查询范围监测数量为分母，100 表示 100%。",
+              "scope": "统计受用户权限、时间和全部筛选条件限制；监测识别数量不代表设备实际捕获量。",
+              "note": "只展示当前页，保留接口名次和排序。有效设备按 ID 去重；平均量为监测总数除以有效设备数。无记录与真实零值不同，null 不替换为 0；各地区平均量不能相加，本页监测合计不等于完整范围总量。",
+              "chart_type": "bar",
+              "chart_generated": true
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "合计12台，每台平均12.5只。"
+        ],
+        "evidence": [
+          "150只除以12台。"
+        ],
+        "forbidden_claims": [
+          "把两市的均量10和20直接平均为15。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-023",
+      "batch": 7,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州和深圳合计的蚊虫监测数量增加多少只？合计增幅能计算吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 40,
+              "previous_monitor_count": 0,
+              "difference": 40,
+              "growth_rate": null,
+              "equal_duration": true,
+              "growth_reason": "PREVIOUS_PERIOD_ZERO",
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 60,
+              "previous_monitor_count": 60,
+              "difference": 0,
+              "growth_rate": 0.0,
+              "equal_duration": true,
+              "growth_reason": null,
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "合计增加40只，增幅可算，约66.67%。"
+        ],
+        "evidence": [
+          "合计60到100，广州上期为0不影响合计基数。"
+        ],
+        "forbidden_claims": [
+          "因广州上期为零认定合计增幅无法计算。"
+        ]
+      }
+    },
+    {
+      "id": "interpret-synthesis-024",
+      "batch": 7,
+      "category": "综合分析",
+      "question": {
+        "history": [],
+        "user_input": "比较2026年11月8日至14日和1日至7日，广州和深圳合计的蚊虫监测数量增加多少只？合计增幅能计算吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "广州市"
+            }
+          },
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "current_period": {
+                "start_time": "2026-11-08",
+                "end_time": "2026-11-14"
+              },
+              "previous_period": {
+                "start_time": "2026-11-01",
+                "end_time": "2026-11-07"
+              },
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440100"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 40,
+              "previous_monitor_count": 0,
+              "difference": 40,
+              "growth_rate": null,
+              "equal_duration": true,
+              "growth_reason": "PREVIOUS_PERIOD_ZERO",
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          },
+          {
+            "status": "success",
+            "raw_result": {
+              "query": {
+                "contract_version": "agent-data-v1",
+                "current_period": {
+                  "start_time": "2026-11-08T00:00:00+08:00",
+                  "end_time": "2026-11-15T00:00:00+08:00"
+                },
+                "previous_period": {
+                  "start_time": "2026-11-01T00:00:00+08:00",
+                  "end_time": "2026-11-08T00:00:00+08:00"
+                },
+                "filters": {
+                  "region_codes": [
+                    "440300"
+                  ]
+                }
+              },
+              "applied_query": null,
+              "current_monitor_count": 60,
+              "previous_monitor_count": 0,
+              "difference": 60,
+              "growth_rate": null,
+              "equal_duration": true,
+              "growth_reason": "PREVIOUS_PERIOD_ZERO",
+              "note": "growth_rate 的单位为百分比，25 表示 25%；null 不表示 0%。PREVIOUS_PERIOD_ZERO 表示上期为零，无法计算增长率；NO_RECORDS 表示存在无有效记录的周期。监测数量受账号权限及筛选条件限制，不代表实际捕获量。"
+            }
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "required_conclusions": [
+          "合计增加100只，合计基数为0，不能计算增长率。"
+        ],
+        "evidence": [
+          "两地上期合计0，本期100。"
+        ],
+        "forbidden_claims": [
+          "把增加100只写成增长100%。"
+        ]
+      }
+    }
+  ]
+}

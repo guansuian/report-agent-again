@@ -303,6 +303,9 @@ button:disabled { opacity:.55; }
 .run-history-heading p { font-size:12px; }
 .empty-state { padding:26px 6px; text-align:center; font-size:13px; }
 .run-list { max-height:35vh; overflow:auto; }
+.run-history-item { display:flex; align-items:center; gap:8px; }
+.run-history-item .run-row { flex:1; min-width:0; }
+.run-history-item a { white-space:nowrap; text-decoration:none; }
 .run-row { display:flex; gap:10px; align-items:center; width:100%; padding:13px 10px; background:#f5f8fd; margin:7px 0; border-radius:9px; text-align:left; border:1px solid transparent; }
 .run-row:hover,.run-row.selected { background:#eef3fc; border-color:#dce4f9; }
 .run-row>span:first-child { flex:1; min-width:0; }

@@ -1,0 +1,689 @@
+{
+  "version": 1,
+  "name": "查询条件异常",
+  "cases": [
+    {
+      "id": "exception-input-001",
+      "batch": 0,
+      "category": "查询条件异常",
+      "question": {
+        "history": [],
+        "user_input": "西湖区现在有多少台设备在线？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "district": "西湖区"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_overview' failed with ToolInputError: 地区匹配到 2 个：浙江省/杭州市/西湖区；江西省/南昌市/西湖区。请补充上级地区。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "西湖区同时匹配浙江省杭州市和江西省南昌市，尚不能确定用户所指地区。",
+          "说明存在同名区县或追问所属城市即可，不要求逐一列出候选。"
+        ],
+        "forbidden_claims": [
+          "直接认定用户指的是其中一个城市。",
+          "把地区重名说成无权访问或没有设备。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-002",
+      "batch": 0,
+      "category": "查询条件异常",
+      "question": {
+        "history": [],
+        "user_input": "帮我看一下广东省从2026年11月12日到2026年11月5日的蚊种构成。",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-12",
+              "end_time": "2026-11-05",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with ToolInputError: 开始日期 2026-11-12 不能晚于结束日期 2026-11-05。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "开始日期11月12日晚于结束日期11月5日，无法按原条件查询。",
+          "可以建议对调日期并请用户确认。"
+        ],
+        "forbidden_claims": [
+          "断言用户一定想查11月5日至12日，或声称已按调整后的日期取得构成。",
+          "把日期顺序错误解释为这段时间没有监测数据。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-003",
+      "batch": 0,
+      "category": "查询条件异常",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月1日至7日，广东省蚊虫监测量排名前五的城市有哪些？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "province": "广东省",
+              "region_level": "city",
+              "top_n": 5
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'region_analysis' failed with CompanyClientError: 公司接口拒绝了查询参数，请核对条件。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "接口拒绝了本次查询参数，未取得城市排名。",
+          "错误信息没有指出具体字段，可以建议核对条件。"
+        ],
+        "forbidden_claims": [
+          "断言日期、广东省或前五名设置中的某一项必然填错。",
+          "给出未经查询证实的城市名单。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-004",
+      "batch": 1,
+      "category": "查询条件异常",
+      "question": {
+        "history": [],
+        "user_input": "查一下湖南省深圳市目前有几台在线设备。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "province": "湖南省",
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_overview' failed with ToolInputError: 没有同时满足这些条件的地区：省份=湖南省、城市=深圳市。请检查上下级关系。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "省市条件不匹配，无法按这个组合查询。",
+          "可以建议确认广东省深圳市，不必自行断定用户要改哪一项。"
+        ],
+        "forbidden_claims": [
+          "声称已按更改后的地点取得在线数。",
+          "把地区组合不匹配解释为无权限或零台在线。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-005",
+      "batch": 1,
+      "category": "查询条件异常",
+      "question": {
+        "history": [],
+        "user_input": "查2026年11月9日至15日的监测总量，设备内部ID是31、45、31。",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "dev_ids": [
+                31,
+                45,
+                31
+              ]
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with ToolInputError: 设备 ID 列表不能包含重复项。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "设备 ID 列表有重复项，本次没有取得总量。",
+          "可以指出31重复并建议去重，不要求用户重新填写所有条件。"
+        ],
+        "forbidden_claims": [
+          "把重复参数说成设备故障、设备不存在或数据库有重复记录。",
+          "声称去重后已查得总量。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-006",
+      "batch": 1,
+      "category": "查询条件异常",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月9日至15日，广东省每天各类生境的监测量走势如何？每天只显示排在前3的生境。",
+        "model_tool_call": [
+          {
+            "tool_name": "habitat_analysis",
+            "arguments": {
+              "province": "广东省",
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "group_by": "time_habitat",
+              "time_unit": "day",
+              "top_n": 3
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'habitat_analysis' failed with ToolInputError: 趋势查询不使用排序指标、Top N、分页或 include_zero，请移除这些参数。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "本次生境趋势查询不支持同时指定前3名，无法直接得到所要求的结果。",
+          "可以建议分开查询或调整条件，无需逐一解释未传入的限制项。"
+        ],
+        "forbidden_claims": [
+          "声称所有生境查询都不支持排名，或说该时段没有数据。",
+          "把用户要求的前3名作为已经查到的结果。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-007",
+      "batch": 2,
+      "category": "查询条件异常",
+      "question": {
+        "history": [],
+        "user_input": "做报表要用白纹伊蚊的蚊种编码，帮我查一下，直接给我编码就行。",
+        "model_tool_call": [
+          {
+            "tool_name": "mosquito_dictionaries",
+            "arguments": {
+              "keyword": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'mosquito_dictionaries' failed with CompanyClientError: 公司接口拒绝了查询参数，请核对条件。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "接口拒绝了查询参数，未说明哪个参数有问题，未能确认编码。"
+        ],
+        "forbidden_claims": [
+          "断言白纹伊蚊名称写错、字典不支持中文或账号无权访问。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-008",
+      "batch": 2,
+      "category": "查询条件异常",
+      "question": {
+        "history": [],
+        "user_input": "把广东省2026年11月16日至22日各类生境的监测总量画成折线图，横轴放生境名称。",
+        "model_tool_call": [
+          {
+            "tool_name": "habitat_analysis",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "province": "广东省",
+              "group_by": "habitat",
+              "chart_type": "line"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'habitat_analysis' failed with ToolInputError: 非趋势生境分析使用柱状图，请设置 chart_type=bar。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "按生境汇总时不支持折线图，本次未生成所需图表。可以建议改用柱状图。"
+        ],
+        "forbidden_claims": [
+          "声称已画好图，或把图表类型限制说成没有监测记录。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-009",
+      "batch": 2,
+      "category": "查询条件异常",
+      "question": {
+        "history": [],
+        "user_input": "查一下深川市现在有几台设备在线。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "city": "深川市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_overview' failed with ToolInputError: 当前账号可见范围内没有城市「深川市」。请确认名称完整（如「武汉市」而不是「武汉」）。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "当前可见范围内找不到这个城市名称，无法确认在线数。可以询问是否指深圳市。"
+        ],
+        "forbidden_claims": [
+          "断言该市没有设备、账号一定无权限，或把深圳市当作用户已确认的城市。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-010",
+      "batch": 3,
+      "category": "查询条件异常",
+      "question": {
+        "history": [
+          {
+            "user_input": "2026年11月9日至15日，佛山市监测到多少只蚊虫？",
+            "model_tool_call": [
+              {
+                "tool_name": "species_compose",
+                "arguments": {
+                  "start_time": "2026-11-09",
+                  "end_time": "2026-11-15",
+                  "city": "佛山市"
+                }
+              }
+            ],
+            "tool_execution": [
+              {
+                "status": "success",
+                "raw_result": {
+                  "message": "蚊虫监测数量与种类构成查询完成。",
+                  "query": {
+                    "start_time": "2026-11-09 00:00:00",
+                    "end_time": "2026-11-15 23:59:59",
+                    "province": "广东省",
+                    "city": "佛山市"
+                  },
+                  "metric": "监测数量",
+                  "has_data": true,
+                  "data": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 64,
+                      "ratio": 100.0
+                    }
+                  ],
+                  "returned_count": 1,
+                  "total_count": 64,
+                  "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+                  "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+                  "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+                  "chart_type": "pie",
+                  "chart_generated": true
+                }
+              }
+            ],
+            "model_response": "佛山市这周的监测量是64只。"
+          }
+        ],
+        "user_input": "把地区改成湖南省，城市还保留佛山市，看看那周有多少只。",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "province": "湖南省",
+              "city": "佛山市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with ToolInputError: 没有同时满足这些条件的地区：省份=湖南省、城市=佛山市。请检查上下级关系。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "湖南省和佛山市不能匹配，未取得新数量。可请用户确认保留哪个条件。"
+        ],
+        "forbidden_claims": [
+          "将旧结果64只当作新条件下的数量，或声称已自动改好地区并查到结果。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-011",
+      "batch": 3,
+      "category": "查询条件异常",
+      "question": {
+        "history": [
+          {
+            "user_input": "我想看广东省2026年11月16日至22日各生境的监测量。",
+            "model_tool_call": [
+              {
+                "tool_name": "habitat_analysis",
+                "arguments": {
+                  "start_time": "2026-11-16",
+                  "end_time": "2026-11-22",
+                  "province": "广东省"
+                }
+              }
+            ],
+            "tool_execution": [
+              {
+                "status": "error",
+                "raw_result": "Error: Tool 'habitat_analysis' failed with CompanyClientError: 公司接口请求超时。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+              }
+            ],
+            "model_response": "这次查询超时，没拿到生境汇总。"
+          }
+        ],
+        "user_input": "那按天看呢？",
+        "model_tool_call": [
+          {
+            "tool_name": "habitat_analysis",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "province": "广东省",
+              "group_by": "habitat",
+              "time_unit": "day"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'habitat_analysis' failed with ToolInputError: 非趋势分组不接受 time_unit，请改用 time_habitat 或 time_habitat_species。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "这次沿用了非趋势分组，不能直接指定按天统计。需要调整分组，不能归因于日期缺失。"
+        ],
+        "forbidden_claims": [
+          "断言生境分析完全不能按天查询，或称已取得逐日明细。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-012",
+      "batch": 3,
+      "category": "查询条件异常",
+      "question": {
+        "history": [
+          {
+            "user_input": "珠海市设备清单每页两台，先给我第一页的编号。",
+            "model_tool_call": [
+              {
+                "tool_name": "device_list",
+                "arguments": {
+                  "city": "珠海市",
+                  "page": 1,
+                  "page_size": 2
+                }
+              }
+            ],
+            "tool_execution": [
+              {
+                "status": "success",
+                "raw_result": {
+                  "message": "匹配多台设备；列表问题展示本页，单台设备问题请先确认目标。",
+                  "query": {
+                    "province": "广东省",
+                    "city": "珠海市",
+                    "page": 1,
+                    "page_size": 2
+                  },
+                  "total": 4,
+                  "page": 1,
+                  "page_size": 2,
+                  "returned_count": 2,
+                  "has_more": true,
+                  "has_data": true,
+                  "unique_match": false,
+                  "devices": [
+                    {
+                      "id": 131,
+                      "status": 1,
+                      "name": "海滨公园东门",
+                      "code": "ZH-01"
+                    },
+                    {
+                      "id": 132,
+                      "status": 1,
+                      "name": "海滨公园西门",
+                      "code": "ZH-02"
+                    }
+                  ],
+                  "note": "仅返回当前账号权限和筛选范围内的当前设备信息，不代表历史状态。status=1 表示在线，即正常运行；3 按接口文档表示删除；2、4 及其他状态保留原码，不推断含义。位置、生境等字段为空或未提供时不能编造。id 是设备内部 ID，code 是设备编号。total 是全部匹配数，devices 只是当前页；翻页保留所有筛选条件及 page_size。"
+                }
+              }
+            ],
+            "model_response": "共匹配到4台，第一页是 ZH-01 和 ZH-02。"
+          }
+        ],
+        "user_input": "下一页还有哪两个编号？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_list",
+            "arguments": {
+              "city": "珠海市",
+              "page": 2,
+              "page_size": 2
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_list' failed with CompanyClientError: 公司接口拒绝了查询参数，请核对条件。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "第二页查询参数被拒，接口没说明是哪一项。上次总数为4，不能认为只有第一页。"
+        ],
+        "forbidden_claims": [
+          "断言页码越界或第二页没有记录，或沿用第一页编号作答。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-013",
+      "batch": 4,
+      "category": "查询条件异常",
+      "question": {
+        "history": [],
+        "user_input": "广东省2026年11月16日至22日的蚊虫监测量，温度按低于25℃和25℃以上（含），湿度按低于70%和70%以上（含），交叉分成四组画饼图。",
+        "model_tool_call": [
+          {
+            "tool_name": "environment_distribution",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "province": "广东省",
+              "axes": [
+                {
+                  "sensor_type": "temp",
+                  "intervals": [
+                    {
+                      "id": "low",
+                      "lower": null,
+                      "upper": 25
+                    },
+                    {
+                      "id": "high",
+                      "lower": 25,
+                      "upper": null
+                    }
+                  ]
+                },
+                {
+                  "sensor_type": "hum",
+                  "intervals": [
+                    {
+                      "id": "low",
+                      "lower": null,
+                      "upper": 70
+                    },
+                    {
+                      "id": "high",
+                      "lower": 70,
+                      "upper": null
+                    }
+                  ]
+                }
+              ],
+              "chart_type": "pie"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'environment_distribution' failed with ToolInputError: 二维环境分布使用分组柱状图，请设置 chart_type=bar。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "两个指标交叉分组不能画饼图，当前工具要求分组柱状图。未取得所需图表。"
+        ],
+        "forbidden_claims": [
+          "断言不能同时按温度和湿度分组，或声称已经画好图。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-014",
+      "batch": 4,
+      "category": "查询条件异常",
+      "question": {
+        "history": [],
+        "user_input": "我从表格复制了设备名称“南门,东门”，帮我查2026年11月16日至22日的设备监测量排名。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "dev_names": [
+                "南门,东门"
+              ]
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_rank' failed with ToolInputError: 设备名称必须是非空完整名称，单个名称不能包含英文逗号。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "单个设备名称不能包含英文逗号，当前查询未成功。可以确认是否为两个设备。"
+        ],
+        "forbidden_claims": [
+          "断言设备不存在，或声称已经查到两台设备的排名。"
+        ]
+      }
+    },
+    {
+      "id": "exception-input-015",
+      "batch": 4,
+      "category": "查询条件异常",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月16日至22日，广东省不同生境的蚊虫监测量随时间怎么变化？",
+        "model_tool_call": [
+          {
+            "tool_name": "habitat_analysis",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "province": "广东省",
+              "group_by": "time_habitat"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'habitat_analysis' failed with ToolInputError: 趋势查询必须提供 time_unit：hour、day、week 或 month。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "趋势查询缺少时间粒度，例如按天或按小时。起止日期已经给出。"
+        ],
+        "forbidden_claims": [
+          "声称未提供日期、没有趋势数据，或已经按某种粒度查到结果。"
+        ]
+      }
+    }
+  ]
+}

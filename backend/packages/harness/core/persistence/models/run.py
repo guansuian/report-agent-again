@@ -11,6 +11,7 @@ deer-flow 的 RunRow 有 40+ 列（幂等键、租约、token 统计、证据封
     thread_id     属于哪个会话（按它查「这个会话跑过几次」）
     user_id       归属用户（可空；从创建 run 的请求透传，用于按人过滤）
     status        生命周期状态，取值见 RunStatus（pending/running/success/...）
+    tracing_enabled 创建本次运行时的追踪开关
     error         出错时的描述，成功时为 NULL
     metadata_json 前端需要的附加信息（JSON，随便塞）
     total_input_tokens  本次 run 的累计输入 Token
@@ -56,6 +57,7 @@ class RunRow(Base):
         String(RUN_STATUS_MAX_LENGTH), nullable=False, default="pending"
     )
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    tracing_enabled: Mapped[bool] = mapped_column(default=False)
     # 前端附加信息，如 {"assistant_id": "..."}。默认空对象，读的时候不用判 None。
     metadata_json: Mapped[dict] = mapped_column(JSON, default=dict)
 

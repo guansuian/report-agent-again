@@ -20,6 +20,7 @@ from core.runtime.request_context import RequestUser
 from core.runtime.runs.manager import RunManager
 from core.runtime.runs.worker import RunContext
 from core.runtime.stream_bridge.base import StreamBridge
+from core.tracing.store import SpanStore
 
 
 def _require(attr: str, label: str) -> Callable[[Request], Any]:
@@ -42,6 +43,7 @@ def _require(attr: str, label: str) -> Callable[[Request], Any]:
 # key = app.state 上的属性名；value = 取不到时给前端的提示。
 get_stream_bridge: Callable[[Request], StreamBridge] = _require("stream_bridge", "流桥")
 get_run_manager: Callable[[Request], RunManager] = _require("run_manager", "run 登记处")
+get_span_store: Callable[[Request], SpanStore] = _require("span_store", "链路追踪存储")
 get_event_store: Callable[[Request], RunEventStore] = _require("event_store", "事件存储")
 get_checkpointer: Callable[[Request], BaseCheckpointSaver] = _require("checkpointer", "会话记忆")
 get_thread_store: Callable[[Request], ThreadMetaStore] = _require("thread_store", "会话存储")

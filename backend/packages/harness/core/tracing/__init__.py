@@ -1,4 +1,1 @@
-"""追踪（observability）—— 对应真实 deer-flow 的 deerflow/tracing/。
-
-负责把一次运行的 LLM 调用 / 工具调用 / 节点流转上报到 Langfuse 或 LangSmith。
-"""
+"""本地链路追踪。每个业务 Run 使用独立的记录器，和聊天历史分开保存。"""

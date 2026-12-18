@@ -92,6 +92,7 @@ class DbRunStore(RunStore):
         status: RunStatus | str = RunStatus.pending,
         error: str | None = None,
         metadata: dict | None = None,
+        tracing_enabled: bool = False,
     ) -> dict:
         async with self._sf() as session:
             async with session.begin():
@@ -99,6 +100,7 @@ class DbRunStore(RunStore):
                 if row is None:
                     # 第一次写 → INSERT
                     row = RunRow(
+                        tracing_enabled=tracing_enabled,
                         run_id=run_id,
                         thread_id=thread_id,
                         user_id=user_id,
@@ -110,6 +112,7 @@ class DbRunStore(RunStore):
                 else:
                     # 重试 / 覆盖 → UPDATE。注意不动 created_at
                     row.thread_id = thread_id
+                    row.tracing_enabled = tracing_enabled
                     # user_id 为 None 时保留旧的，不把已有归属冲掉
                     if user_id is not None:
                         row.user_id = user_id

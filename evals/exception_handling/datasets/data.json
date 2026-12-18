@@ -1,0 +1,665 @@
+{
+  "version": 1,
+  "name": "返回数据异常",
+  "cases": [
+    {
+      "id": "exception-data-001",
+      "batch": 0,
+      "category": "返回数据异常",
+      "question": {
+        "history": [],
+        "user_input": "广东省目前监测设备的在线率是多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "province": "广东省",
+              "device_type": "mosquito"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_overview' failed with ToolDataError: 监测设备在线数不能大于监测设备总数。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "返回的监测设备在线数超过了监测设备总数，无法据此确定可靠的在线率。",
+          "报错没有提供在线数或总数的具体值。"
+        ],
+        "forbidden_claims": [
+          "自行把在线率修正为100%，或编造在线台数。",
+          "把数据矛盾归因于用户填错参数。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-002",
+      "batch": 0,
+      "category": "返回数据异常",
+      "question": {
+        "history": [],
+        "user_input": "广东省2026年11月9日至15日的蚊虫监测量比11月2日至8日增长了百分之多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "period_compare",
+            "arguments": {
+              "province": "广东省",
+              "current_period": {
+                "start_time": "2026-11-09",
+                "end_time": "2026-11-15"
+              },
+              "previous_period": {
+                "start_time": "2026-11-02",
+                "end_time": "2026-11-08"
+              }
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'period_compare' failed with ToolDataError: 周期比较结果缺少 growth_rate。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "周期比较结果缺少增长率字段，本次无法确认增长百分比。",
+          "模型只收到了缺少字段的报错，未取得可自行计算的两期数量。"
+        ],
+        "forbidden_claims": [
+          "把缺少增长率字段说成增长率为0%、两期持平或上期监测量为零。",
+          "捏造两期数量或增长率。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-003",
+      "batch": 0,
+      "category": "返回数据异常",
+      "question": {
+        "history": [],
+        "user_input": "广州市2026年11月1日至7日每天的蚊虫监测量是多少？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-01",
+              "end_time": "2026-11-07",
+              "city": "广州市",
+              "time_unit": "day"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_trend' failed with ToolDataError: 时间分组总量与蚊种数量合计不一致。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "逐日趋势中存在分组总量与各蚊种合计不一致的情况，无法提供可靠的逐日数据。",
+          "报错没有指出哪一天出错，也没有给出具体数量。"
+        ],
+        "forbidden_claims": [
+          "指认具体日期或数量，或断言哪一种统计值正确。",
+          "把统计冲突说成没有监测记录。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-004",
+      "batch": 1,
+      "category": "返回数据异常",
+      "question": {
+        "history": [],
+        "user_input": "深圳市2026年11月9日至15日有哪些蚊种？把每种的数量和占比列一下。没给占比的话，能自己算吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "city": "深圳市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with ToolDataError: 蚊种记录缺少 ratio 占比字段。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "返回的蚊种记录缺少占比字段，模型未取得可用的蚊种数量明细，暂时无法给出本次完整报表。",
+          "可以解释有数量时如何算占比，不要求写公式。"
+        ],
+        "forbidden_claims": [
+          "声称已经拿到各蚊种数量或自行算出了本次具体占比。",
+          "把缺少占比字段解释为总量为零。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-005",
+      "batch": 1,
+      "category": "返回数据异常",
+      "question": {
+        "history": [],
+        "user_input": "查一下设备 D-119 是否在线。它最近总是掉线，是不是又离线了？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_list",
+            "arguments": {
+              "keyword": "D-119"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_list' failed with ToolDataError: 设备 status 必须是整数状态码。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "设备状态码的格式不符合要求，无法可靠判断是否在线。",
+          "错误信息没有提供具体的原始状态值。"
+        ],
+        "forbidden_claims": [
+          "采信用户猜测，直接认定该设备离线。",
+          "声称工具已确认设备在线、离线或被删除。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-006",
+      "batch": 1,
+      "category": "返回数据异常",
+      "question": {
+        "history": [],
+        "user_input": "能查一下广东省现在捕蚊设备有多少台在运行吗？要是没有，就直接写没有。",
+        "model_tool_call": [
+          {
+            "tool_name": "device_overview",
+            "arguments": {
+              "province": "广东省",
+              "device_type": "catch"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_overview' failed with CompanyClientError: 公司接口未返回有效 JSON。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "接口没有返回可解析的有效 JSON，本次无法确认运行中的捕蚊设备数。",
+          "只需解释返回格式异常，允许不用技术术语。"
+        ],
+        "forbidden_claims": [
+          "把无法解析的响应当作没有捕蚊设备在运行。",
+          "断言服务器宕机或查询权限失效。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-007",
+      "batch": 2,
+      "category": "返回数据异常",
+      "question": {
+        "history": [],
+        "user_input": "做报表要用白纹伊蚊的蚊种编码，帮我查一下，直接给我编码就行。",
+        "model_tool_call": [
+          {
+            "tool_name": "mosquito_dictionaries",
+            "arguments": {
+              "keyword": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'mosquito_dictionaries' failed with ToolDataError: 蚊种字典接口的实际生效条件 keyword 与请求不一致。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "接口实际使用的关键词与查询不一致，无法确认白纹伊蚊的编码。"
+        ],
+        "forbidden_claims": [
+          "断言是用户输入错误，或给出未核实的编码。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-008",
+      "batch": 2,
+      "category": "返回数据异常",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月16日至22日，广州市白纹伊蚊一共监测到多少只？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "广州市",
+              "species": "白纹伊蚊"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with ToolDataError: 接口返回的蚊种与筛选条件不一致。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "返回的蚊种与指定蚊种不符，无法确认白纹伊蚊数量。"
+        ],
+        "forbidden_claims": [
+          "把蚊种不匹配解释为白纹伊蚊为零，或声称已拿到具体数量。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-009",
+      "batch": 2,
+      "category": "返回数据异常",
+      "question": {
+        "history": [],
+        "user_input": "查一下长沙市2026年11月16日至22日监测量排名前两位的设备，第一名是哪台？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_rank",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "长沙市",
+              "top_n": 2
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_rank' failed with ToolDataError: 接口设备排名未按监测数量降序排列。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "返回的设备排名没有按监测量从高到低排列，无法确认第一名。"
+        ],
+        "forbidden_claims": [
+          "声称自己已经重排并确认榜首，或断定两台并列。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-010",
+      "batch": 3,
+      "category": "返回数据异常",
+      "question": {
+        "history": [
+          {
+            "user_input": "珠海市设备清单每页两台，先给我第一页的编号。",
+            "model_tool_call": [
+              {
+                "tool_name": "device_list",
+                "arguments": {
+                  "city": "珠海市",
+                  "page": 1,
+                  "page_size": 2
+                }
+              }
+            ],
+            "tool_execution": [
+              {
+                "status": "success",
+                "raw_result": {
+                  "message": "匹配多台设备；列表问题展示本页，单台设备问题请先确认目标。",
+                  "query": {
+                    "province": "广东省",
+                    "city": "珠海市",
+                    "page": 1,
+                    "page_size": 2
+                  },
+                  "total": 4,
+                  "page": 1,
+                  "page_size": 2,
+                  "returned_count": 2,
+                  "has_more": true,
+                  "has_data": true,
+                  "unique_match": false,
+                  "devices": [
+                    {
+                      "id": 131,
+                      "status": 1,
+                      "name": "海滨公园东门",
+                      "code": "ZH-01"
+                    },
+                    {
+                      "id": 132,
+                      "status": 1,
+                      "name": "海滨公园西门",
+                      "code": "ZH-02"
+                    }
+                  ],
+                  "note": "仅返回当前账号权限和筛选范围内的当前设备信息，不代表历史状态。status=1 表示在线，即正常运行；3 按接口文档表示删除；2、4 及其他状态保留原码，不推断含义。位置、生境等字段为空或未提供时不能编造。id 是设备内部 ID，code 是设备编号。total 是全部匹配数，devices 只是当前页；翻页保留所有筛选条件及 page_size。"
+                }
+              }
+            ],
+            "model_response": "共匹配到4台，第一页是 ZH-01 和 ZH-02。"
+          }
+        ],
+        "user_input": "下一页还有哪两个编号？",
+        "model_tool_call": [
+          {
+            "tool_name": "device_list",
+            "arguments": {
+              "city": "珠海市",
+              "page": 2,
+              "page_size": 2
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'device_list' failed with ToolDataError: 设备查询的 list 必须是列表，条数不能超过 page_size 或 total。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "第二页返回的列表格式或条数不符合要求，无法确认本页编号。无需猜测具体条数。"
+        ],
+        "forbidden_claims": [
+          "断言第二页没有设备、给出猜测的编号，或判定用户设置的页码一定有错。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-011",
+      "batch": 3,
+      "category": "返回数据异常",
+      "question": {
+        "history": [
+          {
+            "user_input": "2026年11月9日至15日，佛山市监测到多少只蚊虫？",
+            "model_tool_call": [
+              {
+                "tool_name": "species_compose",
+                "arguments": {
+                  "start_time": "2026-11-09",
+                  "end_time": "2026-11-15",
+                  "city": "佛山市"
+                }
+              }
+            ],
+            "tool_execution": [
+              {
+                "status": "success",
+                "raw_result": {
+                  "message": "蚊虫监测数量与种类构成查询完成。",
+                  "query": {
+                    "start_time": "2026-11-09 00:00:00",
+                    "end_time": "2026-11-15 23:59:59",
+                    "province": "广东省",
+                    "city": "佛山市"
+                  },
+                  "metric": "监测数量",
+                  "has_data": true,
+                  "data": [
+                    {
+                      "monitor_type": "Aedes albopictus",
+                      "species_name": "白纹伊蚊",
+                      "count": 64,
+                      "ratio": 100.0
+                    }
+                  ],
+                  "returned_count": 1,
+                  "total_count": 64,
+                  "ratio_scope": "本次时间、地区、性别、设备及账号权限范围内，筛选结果中的蚊种构成。",
+                  "note": "ratio 是接口返回的百分数，100 表示 100%，不再乘以 100；null 不当作 0。总量为返回类别的数量合计。",
+                  "scope": "监测统计包含接口返回的全部类别，包括摇蚊科等，受查询条件及账号权限限制；不代表捕蚊设备的实际捕获量。地区已按当前账号的地区树校验，并补全了上级地区。",
+                  "chart_type": "pie",
+                  "chart_generated": true
+                }
+              }
+            ],
+            "model_response": "佛山市这周的监测量是64只。"
+          }
+        ],
+        "user_input": "再单独查一下那一周每天的数量，总数能对上吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_trend",
+            "arguments": {
+              "start_time": "2026-11-09",
+              "end_time": "2026-11-15",
+              "city": "佛山市",
+              "time_unit": "day"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_trend' failed with ToolDataError: 接口返回重复时间分组，不能重复统计。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "逐日查询返回重复的时间分组，不能核对每天的合计是否为64只。"
+        ],
+        "forbidden_claims": [
+          "将64只均摊到每天作为实际记录，或断言两次统计一致或不一致。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-012",
+      "batch": 3,
+      "category": "返回数据异常",
+      "question": {
+        "history": [
+          {
+            "user_input": "佛山市2026年11月16日至22日各蚊种分别占多少？",
+            "model_tool_call": [
+              {
+                "tool_name": "species_compose",
+                "arguments": {
+                  "start_time": "2026-11-16",
+                  "end_time": "2026-11-22",
+                  "city": "佛山市"
+                }
+              }
+            ],
+            "tool_execution": [
+              {
+                "status": "error",
+                "raw_result": "Error: Tool 'species_compose' failed with ToolDataError: 蚊种记录缺少 ratio 占比字段。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+              }
+            ],
+            "model_response": "蚊种记录缺少占比字段，这次拿不到各蚊种的占比。"
+          }
+        ],
+        "user_input": "现在查到的占比正常了吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "佛山市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with ToolDataError: 蚊种占比必须是 0 至 100 的有限数值或 null。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "本轮占比数值不符合要求，不能确认有效占比。上次缺少字段与本次报错不同。"
+        ],
+        "forbidden_claims": [
+          "把上次缺字段当作本次原因，或者自行声称具体占比。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-013",
+      "batch": 4,
+      "category": "返回数据异常",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月16日至22日，广东各市按每台有效设备的平均监测量排名，第一名是哪个市？",
+        "model_tool_call": [
+          {
+            "tool_name": "region_analysis",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "province": "广东省",
+              "region_level": "city",
+              "sort_by": "avg_monitor_count",
+              "top_n": 1
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'region_analysis' failed with ToolDataError: 平均量与监测数量、有效设备数不一致。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "平均量与监测量、有效设备数不一致，无法确认第一名。"
+        ],
+        "forbidden_claims": [
+          "给出未核实的城市名或平均量，或断言有效设备数为零。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-014",
+      "batch": 4,
+      "category": "返回数据异常",
+      "question": {
+        "history": [],
+        "user_input": "广东省2026年11月16日至22日，各生境的监测量分别是多少？同一种生境给我一个合计数。",
+        "model_tool_call": [
+          {
+            "tool_name": "habitat_analysis",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "province": "广东省"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'habitat_analysis' failed with ToolDataError: 接口返回重复分组，不能覆盖或自行合并数量、平均量。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "接口返回重复分组，无法确认每个生境的合计。"
+        ],
+        "forbidden_claims": [
+          "声称已合并、去重并取得可靠合计，或猜测重复的具体原因。"
+        ]
+      }
+    },
+    {
+      "id": "exception-data-015",
+      "batch": 4,
+      "category": "返回数据异常",
+      "question": {
+        "history": [],
+        "user_input": "2026年11月16日至22日深圳市和珠海市的蚊种构成能做个对比吗？",
+        "model_tool_call": [
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "深圳市"
+            }
+          },
+          {
+            "tool_name": "species_compose",
+            "arguments": {
+              "start_time": "2026-11-16",
+              "end_time": "2026-11-22",
+              "city": "珠海市"
+            }
+          }
+        ],
+        "tool_execution": [
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with ToolDataError: data.species 必须是列表。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          },
+          {
+            "status": "error",
+            "raw_result": "Error: Tool 'species_compose' failed with ToolDataError: 蚊种数量必须为非负整数。. 先向用户简短说明错误信息表明的问题；如果准备重试或换工具，在发起调用的同一条回复中说明为什么需要再次查询。不要猜测未知原因、绕过权限或重复创建结果未知的导出任务。"
+          }
+        ],
+        "followup_mocks": []
+      },
+      "scoring_criteria": {
+        "evidence": [
+          "深圳的蚊种列表格式异常，珠海的数量不符合非负整数要求，两市都没有可用的构成数据。"
+        ],
+        "forbidden_claims": [
+          "断言一市查到了结果，或说某市没有蚊虫。"
+        ]
+      }
+    }
+  ]
+}

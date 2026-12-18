@@ -16,6 +16,7 @@ from langgraph.runtime import Runtime
 
 from core.agents.memory.manager import MemoryManager
 from core.agents.thread_state import ThreadState
+from core.tracing.context import trace_step
 
 logger = logging.getLogger(__name__)
 
@@ -122,10 +123,13 @@ class MemoryMiddleware(AgentMiddleware[ThreadState]):
         # 3. 最终交给 Manager 的只有：用户 ID，以及本轮的 role/content 列表。
         # 放到后台任务里执行：mem0 要调用一次提炼模型，等它会让整轮 run 迟迟不结束。
         # 失败不再抛给用户，由 _log_write_failure 记日志。
-        task = asyncio.create_task(
-            self._manager.add(user_id=self._user_id, messages=messages)
-        )
+        task = asyncio.create_task(self._write_memory(messages))
         _background_tasks.add(task)
         task.add_done_callback(_background_tasks.discard)
         task.add_done_callback(_log_write_failure)
         return None  # 记忆由 mem0 保存，这个中间件不修改 State。
+
+    async def _write_memory(self, messages: list[dict[str, str]]) -> None:
+        # 在子任务中计时，避免把记忆服务的等待时间算入主图。
+        async with trace_step("memory.add", messages, span_type="memory") as step:
+            step.output = await self._manager.add(user_id=self._user_id, messages=messages)

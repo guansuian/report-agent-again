@@ -62,6 +62,7 @@ class RunRecord:
     user_id: str | None = None                     # 归属用户（可空；用于按人过滤）
     status: RunStatus = RunStatus.pending          # 生命周期状态，RunManager 会改它
     error: str | None = None                       # 出错时的描述，success 时为 None
+    tracing_enabled: bool = False
     metadata: dict[str, Any] = field(default_factory=dict)  # 前端需要的附加信息
 
     # 本次 run 的用量合计，由 Journal 统计，收尾时交给 RunManager 保存。
@@ -122,6 +123,7 @@ class RunManager:
         *,
         user_id: str | None = None,
         metadata: dict[str, Any] | None = None,
+        tracing_enabled: bool = False,
     ) -> RunRecord:
         """登记一个新的 run，返回 record。
 
@@ -138,6 +140,7 @@ class RunManager:
             user_id=user_id,
             status=RunStatus.pending,
             metadata=metadata or {},
+            tracing_enabled=tracing_enabled,
         )
         try:
             await self._store.put(
@@ -147,6 +150,7 @@ class RunManager:
                 status=record.status,
                 error=record.error,
                 metadata=record.metadata,
+                tracing_enabled=record.tracing_enabled,
             )
         except Exception:
             # 落库失败 = 创建失败：不登记内存，把异常抛给调用方

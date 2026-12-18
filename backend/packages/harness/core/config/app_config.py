@@ -105,6 +105,13 @@ class DatabaseConfig(BaseModel):
         return url
 
 
+class TracingConfig(BaseModel):
+    """按运行记录节点、模型、工具和中间件的输入输出。"""
+
+    model_config = ConfigDict(extra="forbid")
+    enabled: bool = False
+
+
 class AppConfig(BaseModel):
     """汇总所有配置的根对象。真实 deer-flow 有几十个字段，这里只留主链路用到的。"""
 
@@ -119,6 +126,7 @@ class AppConfig(BaseModel):
     summarization: SummarizationConfig = Field(default_factory=SummarizationConfig)
     suggestions: SuggestionsConfig = Field(default_factory=SuggestionsConfig)
     tool_artifacts: ToolArtifactConfig = Field(default_factory=ToolArtifactConfig)
+    tracing: TracingConfig = Field(default_factory=TracingConfig)
 
     # 下面这些布尔开关，在真实实现里分别对应一个独立配置文件的 ``.enabled`` 字段
     token_usage_enabled: bool = True

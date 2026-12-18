@@ -47,6 +47,8 @@ from langgraph.prebuilt.tool_node import ToolCallRequest
 from langgraph.runtime import Runtime
 from langgraph.types import Command
 
+from core.tracing.context import trace_step
+
 logger = logging.getLogger(__name__)
 
 ASK_CLARIFICATION_TOOL_NAME = "ask_clarification"
@@ -240,12 +242,14 @@ class ClarificationMiddleware(AgentMiddleware[AgentState]):
         """拼出 ToolMessage.content —— 这段文字是**给模型看**的。
 
         下一轮模型就在历史里读到它，知道自己问过什么。前端读的是 artifact，
-        两者服务不同读者，所以分开写。有 fields 时优先用字段列表（表单），
-        没有字段才轮到 options（按钮）。
+        两者服务不同读者，所以分开写。顶层选项和表单字段可以同时出现。
         """
         parts = [str(args.get("question") or "")]
         if args.get("context"):
             parts.append(f"（{args['context']}）")
+        if options:
+            parts.append("")
+            parts.extend(f"{index}. {option}" for index, option in enumerate(options, 1))
         if fields:
             parts.append("")
             for index, field in enumerate(fields, 1):
@@ -260,9 +264,6 @@ class ClarificationMiddleware(AgentMiddleware[AgentState]):
                 parts.append(line)
             parts.append("")
             parts.append("请按每个字段填写后回复。")
-        elif options:
-            parts.append("")
-            parts.extend(f"{index}. {option}" for index, option in enumerate(options, 1))
         return "\n".join(parts).strip()
 
     def _build_payload(
@@ -283,7 +284,7 @@ class ClarificationMiddleware(AgentMiddleware[AgentState]):
             clarification_type   问题类型，前端可据此换图标 / 标题
             question             问题原文
             input_mode           前端该画什么控件：form（表单）/ choice_with_other（按钮+输入框）/ free_text（只输入框）
-            context/options/fields  可选字段，有才带；fields 优先于 options
+            context/options/fields  可选字段，有才带；表单也可以包含顶层选项
         """
         if fields:
             version, input_mode = 2, "form"
@@ -305,7 +306,7 @@ class ClarificationMiddleware(AgentMiddleware[AgentState]):
             payload["context"] = str(args["context"])
         if input_mode == "form":
             payload["fields"] = fields
-        elif options:
+        if options:
             payload["options"] = [
                 {"id": f"option-{index}", "label": option, "value": option}
                 for index, option in enumerate(options, 1)
@@ -428,6 +429,9 @@ class ClarificationMiddleware(AgentMiddleware[AgentState]):
         handler: Callable[[ToolCallRequest], Awaitable[ToolMessage | Command]],
     ) -> ToolMessage | Command:
         """异步版 —— astream 走的是这条。"""
-        if request.tool_call.get("name") != ASK_CLARIFICATION_TOOL_NAME:
-            return await handler(request)
-        return self._handle(request)
+        async with trace_step("ClarificationMiddleware", request) as step:
+            if request.tool_call.get("name") == ASK_CLARIFICATION_TOOL_NAME:
+                step.output = self._handle(request)
+                return step.output
+            step.output = request.tool_call
+        return await handler(request)
